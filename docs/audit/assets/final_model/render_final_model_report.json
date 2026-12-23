@@ -1,0 +1,296 @@
+{
+  "generated_at": "2026-12-20T14:10:01.525544+08:00",
+  "model_path": "runs/trackA_ablation/Exp0_Baseline/weights/best.pt",
+  "model_sha256": "cf1f1525a2b96f8ac6fe0451ae40252dc593dcd04ba58e214449748c16c096a7",
+  "conf": 0.5,
+  "iou": 0.45,
+  "max_det": 300,
+  "imgsz": 640,
+  "colors": {
+    "R_mask": "#22c55e",
+    "W_mask": "#f59e0b",
+    "N_mask": "#ef4444"
+  },
+  "label_format": "类别 置信度 (class_name confidence)",
+  "entries": [
+    {
+      "role": "golden_sample",
+      "caption": "sample.jpg · original leaking sample",
+      "caption_sub": "golden_v2 cross-generation vector · predictions: {'N_mask': 5}",
+      "source_path": "artifacts/golden_v2/sample.jpg",
+      "source_sha256": "a4a893e10944124ecf2d809fb521ba1251bb60866b4a95cc1e91f75b58c1af1b",
+      "output_file": "sample.jpg",
+      "detections": [
+        {
+          "bbox": [
+            472.698,
+            523.471,
+            913.592,
+            919.16
+          ],
+          "confidence": 0.90591,
+          "class_id": 2,
+          "class_name": "N_mask"
+        },
+        {
+          "bbox": [
+            659.02,
+            94.548,
+            803.342,
+            272.906
+          ],
+          "confidence": 0.858254,
+          "class_id": 2,
+          "class_name": "N_mask"
+        },
+        {
+          "bbox": [
+            125.724,
+            33.314,
+            220.219,
+            149.681
+          ],
+          "confidence": 0.854793,
+          "class_id": 2,
+          "class_name": "N_mask"
+        },
+        {
+          "bbox": [
+            89.225,
+            719.907,
+            288.755,
+            917.439
+          ],
+          "confidence": 0.854099,
+          "class_id": 2,
+          "class_name": "N_mask"
+        },
+        {
+          "bbox": [
+            148.281,
+            392.827,
+            238.255,
+            509.32
+          ],
+          "confidence": 0.82103,
+          "class_id": 2,
+          "class_name": "N_mask"
+        }
+      ],
+      "predicted_counts": {
+        "N_mask": 5
+      },
+      "all_five_bare_faces_n_mask": true
+    },
+    {
+      "role": "R_mask_sample_1",
+      "caption": "r_mask_01.jpg · annotation R_mask #1",
+      "caption_sub": "source main_test100.jpg · predictions: {'R_mask': 3}",
+      "target_class": "R_mask",
+      "target_instances_total": 4,
+      "qualifying_instances_area_ge_2pct": 3,
+      "all_annotated_instances": 4,
+      "source_path": "E:/graduation_project/all-maskdataset/combined_v3/images/test/main_test100.jpg",
+      "source_sha256": "78ba6357624d5352d06e40862a5f3567ae9c881cb54cd44ba4166761aeaa6848",
+      "output_file": "r_mask_01.jpg",
+      "detections": [
+        {
+          "bbox": [
+            215.367,
+            20.192,
+            254.985,
+            62.055
+          ],
+          "confidence": 0.87106,
+          "class_id": 0,
+          "class_name": "R_mask"
+        },
+        {
+          "bbox": [
+            72.969,
+            38.512,
+            102.256,
+            64.666
+          ],
+          "confidence": 0.777891,
+          "class_id": 0,
+          "class_name": "R_mask"
+        },
+        {
+          "bbox": [
+            156.894,
+            43.6,
+            184.474,
+            67.436
+          ],
+          "confidence": 0.769696,
+          "class_id": 0,
+          "class_name": "R_mask"
+        }
+      ],
+      "predicted_counts": {
+        "R_mask": 3
+      },
+      "predicted_target_class_instances": 3
+    },
+    {
+      "role": "R_mask_sample_2",
+      "caption": "r_mask_02.jpg · annotation R_mask #2",
+      "caption_sub": "source main_test1000.jpg · predictions: {'R_mask': 1}",
+      "target_class": "R_mask",
+      "target_instances_total": 1,
+      "qualifying_instances_area_ge_2pct": 1,
+      "all_annotated_instances": 1,
+      "source_path": "E:/graduation_project/all-maskdataset/combined_v3/images/test/main_test1000.jpg",
+      "source_sha256": "8e3657ac79e9776166fb1be57608a5b93fd87c00dd0862d599afbb01603cd4db",
+      "output_file": "r_mask_02.jpg",
+      "detections": [
+        {
+          "bbox": [
+            75.794,
+            24.966,
+            713.311,
+            785.204
+          ],
+          "confidence": 0.885192,
+          "class_id": 0,
+          "class_name": "R_mask"
+        }
+      ],
+      "predicted_counts": {
+        "R_mask": 1
+      },
+      "predicted_target_class_instances": 1
+    },
+    {
+      "role": "W_mask_sample_1",
+      "caption": "w_mask_01.jpg · annotation W_mask #1",
+      "caption_sub": "source main_test152.jpg · predictions: {'R_mask': 1, 'N_mask': 1}",
+      "target_class": "W_mask",
+      "target_instances_total": 1,
+      "qualifying_instances_area_ge_2pct": 1,
+      "all_annotated_instances": 2,
+      "source_path": "E:/graduation_project/all-maskdataset/combined_v3/images/test/main_test152.jpg",
+      "source_sha256": "a2812ef5b8e6d066734d3e35eb370d6ec8c1941c18d38810f7d4599021f1bf6e",
+      "output_file": "w_mask_01.jpg",
+      "detections": [
+        {
+          "bbox": [
+            182.833,
+            32.258,
+            224.702,
+            88.87
+          ],
+          "confidence": 0.86321,
+          "class_id": 0,
+          "class_name": "R_mask"
+        },
+        {
+          "bbox": [
+            100.628,
+            48.102,
+            140.73,
+            96.032
+          ],
+          "confidence": 0.805324,
+          "class_id": 2,
+          "class_name": "N_mask"
+        }
+      ],
+      "predicted_counts": {
+        "R_mask": 1,
+        "N_mask": 1
+      },
+      "predicted_target_class_instances": 0
+    },
+    {
+      "role": "W_mask_sample_2",
+      "caption": "w_mask_02.jpg · annotation W_mask #2",
+      "caption_sub": "source main_test218.jpg · predictions: {'W_mask': 1}",
+      "target_class": "W_mask",
+      "target_instances_total": 1,
+      "qualifying_instances_area_ge_2pct": 1,
+      "all_annotated_instances": 1,
+      "source_path": "E:/graduation_project/all-maskdataset/combined_v3/images/test/main_test218.jpg",
+      "source_sha256": "63f67a4fcce52731559baee77b76084abe867087d90b3ce203d3ff827a433fa7",
+      "output_file": "w_mask_02.jpg",
+      "detections": [
+        {
+          "bbox": [
+            74.976,
+            35.316,
+            138.48,
+            123.185
+          ],
+          "confidence": 0.893022,
+          "class_id": 1,
+          "class_name": "W_mask"
+        }
+      ],
+      "predicted_counts": {
+        "W_mask": 1
+      },
+      "predicted_target_class_instances": 1
+    },
+    {
+      "role": "N_mask_sample_1",
+      "caption": "n_mask_01.jpg · annotation N_mask #1",
+      "caption_sub": "source main_test102.jpg · predictions: {'N_mask': 1}",
+      "target_class": "N_mask",
+      "target_instances_total": 1,
+      "qualifying_instances_area_ge_2pct": 1,
+      "all_annotated_instances": 1,
+      "source_path": "E:/graduation_project/all-maskdataset/combined_v3/images/test/main_test102.jpg",
+      "source_sha256": "d3d6a81eef6cdc458960b4b1135f776edd2c763f10d987e523435150abc47efe",
+      "output_file": "n_mask_01.jpg",
+      "detections": [
+        {
+          "bbox": [
+            399.992,
+            252.353,
+            624.232,
+            542.061
+          ],
+          "confidence": 0.808518,
+          "class_id": 2,
+          "class_name": "N_mask"
+        }
+      ],
+      "predicted_counts": {
+        "N_mask": 1
+      },
+      "predicted_target_class_instances": 1
+    },
+    {
+      "role": "N_mask_sample_2",
+      "caption": "n_mask_02.jpg · annotation N_mask #2",
+      "caption_sub": "source main_test103.jpg · predictions: {'N_mask': 1}",
+      "target_class": "N_mask",
+      "target_instances_total": 1,
+      "qualifying_instances_area_ge_2pct": 1,
+      "all_annotated_instances": 1,
+      "source_path": "E:/graduation_project/all-maskdataset/combined_v3/images/test/main_test103.jpg",
+      "source_sha256": "3237b49ca52f638b8c478e6ba51f62a7c4a09f7eeb5c8647a523ab2c7589c5e0",
+      "output_file": "n_mask_02.jpg",
+      "detections": [
+        {
+          "bbox": [
+            111.745,
+            34.812,
+            222.433,
+            178.724
+          ],
+          "confidence": 0.882302,
+          "class_id": 2,
+          "class_name": "N_mask"
+        }
+      ],
+      "predicted_counts": {
+        "N_mask": 1
+      },
+      "predicted_target_class_instances": 1
+    }
+  ],
+  "skipped_candidates": [],
+  "overview": "overview.jpg"
+}

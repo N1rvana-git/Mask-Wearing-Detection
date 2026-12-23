@@ -1,0 +1,44 @@
+# Phase 5 - training, evaluation, export and quantization stack.
+#
+# This is the *only* place that pulls the heavy PyTorch/Ultralytics/ONNX-tooling
+# dependencies. Do not install it into the cloud fallback image; that image uses
+# requirements-inference.txt (no torch, no ultralytics, no onnxslim).
+#
+# Usage (training / export machine):
+#   pip install -r requirements-train.txt
+torch>=1.7.0
+torchvision>=0.8.0
+torchaudio>=0.7.0
+ultralytics>=8.0.0
+
+# Export / quantization / ONNX tooling
+onnx>=1.14.0
+onnxslim>=0.1.0
+onnxruntime>=1.15.0
+onnxconverter-common==1.16.0  # FP16 conversion in scripts/export_edge_onnx.py (Phase 2/8)
+
+# Image + data processing used by training/eval/export scripts
+opencv-python>=4.5.0
+Pillow>=8.0.0
+numpy>=1.21.0
+matplotlib>=3.3.0
+seaborn>=0.11.0
+scikit-image>=0.18.0
+pandas>=1.3.0
+scipy>=1.7.0
+
+# Experiment tracking / visualization
+plotly>=5.0.0
+streamlit>=1.0.0
+tqdm>=4.60.0
+PyYAML>=5.4.0
+tensorboard>=2.7.0
+
+# Serving helpers used by legacy training-side scripts
+gunicorn>=20.1.0
+waitress>=2.0.0
+
+# Test / lint tooling for the training workspace
+pytest>=6.2.0
+black>=21.0.0
+flake8>=3.9.0

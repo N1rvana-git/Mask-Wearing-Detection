@@ -1,0 +1,82 @@
+/* Minimal harness styling: this page exists to produce evidence, not product UI. */
+:root {
+  color-scheme: dark;
+  --bg: #0d1117;
+  --fg: #c9d1d9;
+  --muted: #8b949e;
+  --accent: #58a6ff;
+  --ok: #3fb950;
+  --bad: #f85149;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  background: var(--bg);
+  color: var(--fg);
+  font: 13px/1.5 ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+}
+
+h1 {
+  font-size: 16px;
+  margin: 0 0 8px;
+  color: var(--accent);
+}
+
+.note {
+  margin: 0 0 16px;
+  color: var(--muted);
+  max-width: 1000px;
+}
+
+code {
+  color: #ffa657;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+button {
+  background: #21262d;
+  color: var(--fg);
+  border: 1px solid #30363d;
+  border-radius: 4px;
+  padding: 5px 12px;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--accent);
+}
+
+#status {
+  color: var(--muted);
+}
+
+#status.ok {
+  color: var(--ok);
+}
+
+#status.bad {
+  color: var(--bad);
+}
+
+#log {
+  margin: 0;
+  padding: 12px;
+  max-height: 72vh;
+  overflow: auto;
+  background: #010409;
+  border: 1px solid #30363d;
+  border-radius: 4px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}

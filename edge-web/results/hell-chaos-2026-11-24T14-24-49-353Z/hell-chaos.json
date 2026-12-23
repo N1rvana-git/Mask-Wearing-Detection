@@ -1,0 +1,424 @@
+{
+  "startedAt": "2026-11-24T14:25:19.216Z",
+  "headless": true,
+  "levels": [
+    {
+      "level": 5,
+      "title": "WebGPU 断崖降级自愈",
+      "passed": false,
+      "checks": [
+        {
+          "name": "adapter-null: degraded to WASM fp32_sim",
+          "ok": false,
+          "detail": "{\"backend\":\"webgpu\",\"model\":\"fp16\",\"file\":\"yolo11n_mask_fp16.onnx\"}"
+        },
+        {
+          "name": "adapter-null: never runs FP16 on WASM",
+          "ok": false,
+          "detail": "yolo11n_mask_fp16.onnx"
+        },
+        {
+          "name": "adapter-null: fallback reason recorded",
+          "ok": false,
+          "detail": "null"
+        },
+        {
+          "name": "adapter-null: half-built session released",
+          "ok": true,
+          "detail": "{\"closed\":14,\"sent\":14,\"pumps\":1}"
+        },
+        {
+          "name": "adapter-null: 0 unhandled rejections",
+          "ok": true,
+          "detail": "{\"unhandled\":[],\"pageErrors\":[]}"
+        },
+        {
+          "name": "adapter-throw: degraded to WASM fp32_sim",
+          "ok": false,
+          "detail": "{\"backend\":\"webgpu\",\"model\":\"fp16\",\"file\":\"yolo11n_mask_fp16.onnx\"}"
+        },
+        {
+          "name": "adapter-throw: never runs FP16 on WASM",
+          "ok": false,
+          "detail": "yolo11n_mask_fp16.onnx"
+        },
+        {
+          "name": "adapter-throw: fallback reason recorded",
+          "ok": false,
+          "detail": "null"
+        },
+        {
+          "name": "adapter-throw: half-built session released",
+          "ok": true,
+          "detail": "{\"closed\":15,\"sent\":15,\"pumps\":1}"
+        },
+        {
+          "name": "adapter-throw: 0 unhandled rejections",
+          "ok": true,
+          "detail": "{\"unhandled\":[],\"pageErrors\":[]}"
+        },
+        {
+          "name": "device-throw: degraded to WASM fp32_sim",
+          "ok": false,
+          "detail": "{\"backend\":\"webgpu\",\"model\":\"fp16\",\"file\":\"yolo11n_mask_fp16.onnx\"}"
+        },
+        {
+          "name": "device-throw: never runs FP16 on WASM",
+          "ok": false,
+          "detail": "yolo11n_mask_fp16.onnx"
+        },
+        {
+          "name": "device-throw: fallback reason recorded",
+          "ok": false,
+          "detail": "null"
+        },
+        {
+          "name": "device-throw: half-built session released",
+          "ok": true,
+          "detail": "{\"closed\":15,\"sent\":15,\"pumps\":1}"
+        },
+        {
+          "name": "device-throw: 0 unhandled rejections",
+          "ok": true,
+          "detail": "{\"unhandled\":[],\"pageErrors\":[]}"
+        }
+      ],
+      "data": [
+        {
+          "scenario": {
+            "id": "adapter-null",
+            "description": "navigator.gpu.requestAdapter() -> null"
+          },
+          "result": {
+            "ready": {
+              "type": "ready",
+              "backend": "webgpu",
+              "model": "fp16",
+              "modelFile": "yolo11n_mask_fp16.onnx",
+              "modelSource": "network",
+              "modelSha256Verified": true,
+              "fallbackReason": null,
+              "initMs": 8247.200000047684,
+              "engineInitMs": 7901.484999895096,
+              "sessionMs": 4852.484999895096,
+              "warmupMs": 2067.25,
+              "warmupRounds": 2,
+              "crossOriginIsolated": true,
+              "wasmThreads": 4,
+              "hardwareConcurrency": 16,
+              "smoothingQuality": "low",
+              "adapterInfo": "nvidia:ampere"
+            },
+            "stop": {
+              "disposed": {
+                "closedBitmaps": 14,
+                "pendingAtDispose": 0,
+                "inFlightAtDispose": 1,
+                "closeAudit": {
+                  "processed": 5,
+                  "superseded": 9,
+                  "notReady": 0,
+                  "disposed": 0,
+                  "guard": 0
+                },
+                "maxConcurrentPumps": 1,
+                "messageAudit": {
+                  "framesReceived": 14,
+                  "resultsPosted": 5,
+                  "errorsPosted": 0,
+                  "droppedPosted": 9
+                }
+              },
+              "heapBytesAfter": 3323674,
+              "framesSent": 14,
+              "results": 3,
+              "droppedFrames": 8
+            },
+            "unhandled": [],
+            "state": {
+              "running": false,
+              "busy": false,
+              "backend": null,
+              "ready": null,
+              "source": "synthetic",
+              "mirror": false,
+              "projection": null,
+              "statusLog": [
+                "[loading-runtime] 准备启动 …",
+                "[compiling] worker webgpu probe: adapter ok",
+                "[loading-runtime] /ort/ort.webgpu.min.mjs",
+                "[loading-runtime] loading self-hosted ONNX Runtime ...",
+                "[loading-runtime] ORT runtime ready (10 exports)",
+                "[loading-runtime] webgpu probe: adapter ok",
+                "[downloading] /models/yolo11n_mask_fp16.onnx",
+                "[downloading] loading model /models/yolo11n_mask_fp16.onnx",
+                "[downloading] model network in 945.5 ms (5336396 B, sha256 verified)",
+                "[compiling] webgpu",
+                "[compiling] creating webgpu session ...",
+                "[compiling] webgpu session ready in 4852.5 ms",
+                "[warming-up] 2",
+                "[ready] WebGPU FP16 ready",
+                "[ready] 正在停止并释放资源 …",
+                "[ready] 已停止，资源已释放"
+              ],
+              "lifecycle": {
+                "starts": 1,
+                "stops": 1,
+                "workersDisposed": 1,
+                "workerTerminated": 0,
+                "sourceStops": 1
+              },
+              "clientAudit": {
+                "counters": {
+                  "results": 5,
+                  "dropped": 9,
+                  "errors": 0,
+                  "status": 34,
+                  "ready": 1,
+                  "disposed": 1
+                },
+                "receivedFrameIds": [
+                  0,
+                  4,
+                  7,
+                  9,
+                  13
+                ]
+              }
+            }
+          },
+          "console": {
+            "consoleErrors": [],
+            "pageErrors": [],
+            "requestFailures": []
+          }
+        },
+        {
+          "scenario": {
+            "id": "adapter-throw",
+            "description": "navigator.gpu.requestAdapter() throws"
+          },
+          "result": {
+            "ready": {
+              "type": "ready",
+              "backend": "webgpu",
+              "model": "fp16",
+              "modelFile": "yolo11n_mask_fp16.onnx",
+              "modelSource": "network",
+              "modelSha256Verified": true,
+              "fallbackReason": null,
+              "initMs": 6045.044999837875,
+              "engineInitMs": 5816.910000085831,
+              "sessionMs": 3410.8650000095367,
+              "warmupMs": 1919.0150001049042,
+              "warmupRounds": 2,
+              "crossOriginIsolated": true,
+              "wasmThreads": 4,
+              "hardwareConcurrency": 16,
+              "smoothingQuality": "low",
+              "adapterInfo": "nvidia:ampere"
+            },
+            "stop": {
+              "disposed": {
+                "closedBitmaps": 15,
+                "pendingAtDispose": 1,
+                "inFlightAtDispose": 1,
+                "closeAudit": {
+                  "processed": 5,
+                  "superseded": 9,
+                  "notReady": 0,
+                  "disposed": 1,
+                  "guard": 0
+                },
+                "maxConcurrentPumps": 1,
+                "messageAudit": {
+                  "framesReceived": 15,
+                  "resultsPosted": 5,
+                  "errorsPosted": 0,
+                  "droppedPosted": 10
+                }
+              },
+              "heapBytesAfter": 3237457,
+              "framesSent": 15,
+              "results": 4,
+              "droppedFrames": 9
+            },
+            "unhandled": [],
+            "state": {
+              "running": false,
+              "busy": false,
+              "backend": null,
+              "ready": null,
+              "source": "synthetic",
+              "mirror": false,
+              "projection": null,
+              "statusLog": [
+                "[loading-runtime] 准备启动 …",
+                "[compiling] worker webgpu probe: adapter ok",
+                "[loading-runtime] /ort/ort.webgpu.min.mjs",
+                "[loading-runtime] loading self-hosted ONNX Runtime ...",
+                "[loading-runtime] ORT runtime ready (10 exports)",
+                "[loading-runtime] webgpu probe: adapter ok",
+                "[downloading] /models/yolo11n_mask_fp16.onnx",
+                "[downloading] loading model /models/yolo11n_mask_fp16.onnx",
+                "[downloading] model network in 450.7 ms (5336396 B, sha256 verified)",
+                "[compiling] webgpu",
+                "[compiling] creating webgpu session ...",
+                "[compiling] webgpu session ready in 3410.9 ms",
+                "[warming-up] 2",
+                "[ready] WebGPU FP16 ready",
+                "[ready] 正在停止并释放资源 …",
+                "[ready] 已停止，资源已释放"
+              ],
+              "lifecycle": {
+                "starts": 1,
+                "stops": 1,
+                "workersDisposed": 1,
+                "workerTerminated": 0,
+                "sourceStops": 1
+              },
+              "clientAudit": {
+                "counters": {
+                  "results": 5,
+                  "dropped": 10,
+                  "errors": 0,
+                  "status": 34,
+                  "ready": 1,
+                  "disposed": 1
+                },
+                "receivedFrameIds": [
+                  0,
+                  3,
+                  6,
+                  9,
+                  13
+                ]
+              }
+            }
+          },
+          "console": {
+            "consoleErrors": [],
+            "pageErrors": [],
+            "requestFailures": []
+          }
+        },
+        {
+          "scenario": {
+            "id": "device-throw",
+            "description": "adapter exists but requestDevice() throws"
+          },
+          "result": {
+            "ready": {
+              "type": "ready",
+              "backend": "webgpu",
+              "model": "fp16",
+              "modelFile": "yolo11n_mask_fp16.onnx",
+              "modelSource": "network",
+              "modelSha256Verified": true,
+              "fallbackReason": null,
+              "initMs": 6302.895000219345,
+              "engineInitMs": 6093.6849999427795,
+              "sessionMs": 3789.545000076294,
+              "warmupMs": 1634.4599997997284,
+              "warmupRounds": 2,
+              "crossOriginIsolated": true,
+              "wasmThreads": 4,
+              "hardwareConcurrency": 16,
+              "smoothingQuality": "low",
+              "adapterInfo": "nvidia:ampere"
+            },
+            "stop": {
+              "disposed": {
+                "closedBitmaps": 15,
+                "pendingAtDispose": 1,
+                "inFlightAtDispose": 1,
+                "closeAudit": {
+                  "processed": 7,
+                  "superseded": 7,
+                  "notReady": 0,
+                  "disposed": 1,
+                  "guard": 0
+                },
+                "maxConcurrentPumps": 1,
+                "messageAudit": {
+                  "framesReceived": 15,
+                  "resultsPosted": 7,
+                  "errorsPosted": 0,
+                  "droppedPosted": 8
+                }
+              },
+              "heapBytesAfter": 3258320,
+              "framesSent": 15,
+              "results": 6,
+              "droppedFrames": 6
+            },
+            "unhandled": [],
+            "state": {
+              "running": false,
+              "busy": false,
+              "backend": null,
+              "ready": null,
+              "source": "synthetic",
+              "mirror": false,
+              "projection": null,
+              "statusLog": [
+                "[loading-runtime] 准备启动 …",
+                "[compiling] worker webgpu probe: adapter ok",
+                "[loading-runtime] /ort/ort.webgpu.min.mjs",
+                "[loading-runtime] loading self-hosted ONNX Runtime ...",
+                "[loading-runtime] ORT runtime ready (10 exports)",
+                "[loading-runtime] webgpu probe: adapter ok",
+                "[downloading] /models/yolo11n_mask_fp16.onnx",
+                "[downloading] loading model /models/yolo11n_mask_fp16.onnx",
+                "[downloading] model network in 628.0 ms (5336396 B, sha256 verified)",
+                "[compiling] webgpu",
+                "[compiling] creating webgpu session ...",
+                "[compiling] webgpu session ready in 3789.5 ms",
+                "[warming-up] 2",
+                "[ready] WebGPU FP16 ready",
+                "[ready] 正在停止并释放资源 …",
+                "[ready] 已停止，资源已释放"
+              ],
+              "lifecycle": {
+                "starts": 1,
+                "stops": 1,
+                "workersDisposed": 1,
+                "workerTerminated": 0,
+                "sourceStops": 1
+              },
+              "clientAudit": {
+                "counters": {
+                  "results": 7,
+                  "dropped": 8,
+                  "errors": 0,
+                  "status": 34,
+                  "ready": 1,
+                  "disposed": 1
+                },
+                "receivedFrameIds": [
+                  0,
+                  2,
+                  4,
+                  6,
+                  8,
+                  10,
+                  12
+                ]
+              }
+            }
+          },
+          "console": {
+            "consoleErrors": [],
+            "pageErrors": [],
+            "requestFailures": []
+          }
+        }
+      ]
+    }
+  ],
+  "passed": false,
+  "artifacts": {
+    "outDir": "E:\\graduation_project\\Mask-Wearing-Detection\\edge-web\\results\\hell-chaos-2026-11-24T14-24-49-353Z",
+    "serverLog": "E:\\graduation_project\\Mask-Wearing-Detection\\edge-web\\results\\hell-chaos-2026-11-24T14-24-49-353Z\\vite-server.log"
+  }
+}

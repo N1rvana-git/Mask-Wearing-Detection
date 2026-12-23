@@ -1,0 +1,80 @@
+maskdataset/
+datasets/
+data/images/
+data/labels/
+data/yolo_dataset/
+data/yolo_dataset_small/
+data/quick_dataset/
+data/quick_runs/
+models/quick_runs/
+models/test_runs/
+models/runs/
+weights/
+runs/
+logs/
+uploads/
+__pycache__/
+*.pyc
+*.pkl
+*.pt
+*.onnx
+*.engine
+*.weights
+*.log
+*.tmp
+*.bak
+.venv/
+venv/
+**/.venv/
+**/venv/
+.venv-*/
+*.jpg
+*.jpeg
+*.png
+*.txt
+last_run_stdout.txt
+b64.txt
+**/runs/
+.vscode/
+.idea/
+project.private.config.json
+*.DS_Store
+*.swp
+*.swo
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.rar
+data/combined_dataset/
+epoch/
+*.exe
+deployment/nginx/ssl/
+
+# Phase 5 dependency split files must be versioned despite the global *.txt rule
+!requirements*.txt
+# === Phase 9（所有者决定）：只入库可复核的证据；模型、日志、含真实人脸的图片一律不入库 ===
+# (a) 黄金契约：仅放行 v2 的 3 张黄金图，其余 *.jpg 保持忽略
+!artifacts/golden_v2/
+!artifacts/golden_v2/*.jpg
+# (b) README 展示图：仅放行最终模型总览图
+!docs/audit/assets/final_model/overview.jpg
+# (c) Track A 消融证据：只入库 CSV/YAML/JSON/JSONL；权重、ONNX、日志、曲线图、训练/验证拼图、探针数据集保持忽略
+!runs/
+runs/*
+!runs/trackA_ablation/
+runs/trackA_ablation/*/weights/
+runs/trackA_ablation/logs/
+runs/trackA_ablation/probe_dataset/
+# (d) 私人笔记、含本机绝对路径的配置、内部编排指令、无扩展名的人脸对比图不入库（文件保留在磁盘上）
+可能会提问.md
+data/mask_detection_combined_abs.yaml
+docs/phase*指令.md
+docs/diagrams
+# (e) edge-web 运行记录：保留 JSON 证据，丢弃开发期废弃日志
+edge-web/results/superseded/
+# (f) pip / pytest 本机临时目录
+pip-build-tracker-*/
+pip-ephem-wheel-cache-*/
+pip-install-*/
+pytest-of-*/

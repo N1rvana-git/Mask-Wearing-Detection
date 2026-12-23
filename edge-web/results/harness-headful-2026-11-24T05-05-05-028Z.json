@@ -1,0 +1,1616 @@
+{
+  "mode": "headful",
+  "headless": false,
+  "startedAt": "2026-11-24T05:04:03.368Z",
+  "pageError": null,
+  "result": {
+    "schemaVersion": 1,
+    "startedAt": "2026-11-24T05:04:06.302Z",
+    "finishedAt": "2026-11-24T05:05:03.771Z",
+    "durationMs": 57469.48000001907,
+    "done": true,
+    "error": null,
+    "environment": {
+      "href": "http://127.0.0.1:5273/?autorun=1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+      "crossOriginIsolated": true,
+      "hardwareConcurrency": 16,
+      "webgpuApiAvailable": true,
+      "cacheApiAvailable": true,
+      "secureContext": true,
+      "devicePixelRatio": 1.0000000149011612
+    },
+    "image": {
+      "width": 1024,
+      "height": 930,
+      "sha256": "a4a893e10944124ecf2d809fb521ba1251bb60866b4a95cc1e91f75b58c1af1b",
+      "shaMatches": true,
+      "byteLength": 99321,
+      "letterbox": {
+        "origWidth": 1024,
+        "origHeight": 930,
+        "scale": 0.625,
+        "newWidth": 640,
+        "newHeight": 581,
+        "padX": 0,
+        "padY": 29.5,
+        "left": 0,
+        "top": 29,
+        "inputSize": 640,
+        "padValue": 114
+      }
+    },
+    "golden": {
+      "scale": 0.625,
+      "left": 0,
+      "top": 29,
+      "padValue": 114,
+      "tensorMean": 0.46325257,
+      "tensorStd": 0.26387277,
+      "confThreshold": 0.5,
+      "iouThreshold": 0.45,
+      "maxDet": 300,
+      "classNames": [
+        "R_mask",
+        "W_mask",
+        "N_mask"
+      ]
+    },
+    "combos": [
+      {
+        "id": "combo1-webgpu-fp16",
+        "status": "ok",
+        "error": null,
+        "backendRequested": "webgpu",
+        "backendActual": "webgpu",
+        "model": "fp16",
+        "file": "yolo11n_mask_fp16.onnx",
+        "sha256Expected": "a924abcf0bc5aeddc8db3fbc62c1f4dbd6fd706c4d8ae39e0c920fec52a12bb4",
+        "statusLines": [
+          "loading self-hosted ONNX Runtime ...",
+          "ORT runtime ready (10 exports)",
+          "webgpu probe: adapter ok",
+          "loading model /models/yolo11n_mask_fp16.onnx",
+          "model cache in 15.1 ms (5336396 B, sha256 verified)",
+          "creating webgpu session ...",
+          "webgpu session ready in 2985.0 ms"
+        ],
+        "diagnostics": {
+          "backend": "webgpu",
+          "preferredBackend": "webgpu",
+          "fallbackReason": null,
+          "webgpu": {
+            "available": true,
+            "adapter": {
+              "vendor": "nvidia",
+              "architecture": "ampere",
+              "device": "",
+              "description": ""
+            },
+            "error": null
+          },
+          "wasm": {
+            "crossOriginIsolated": true,
+            "simd": true,
+            "numThreads": 4,
+            "proxy": false,
+            "wasmPaths": "/ort/",
+            "hardwareConcurrency": 16
+          },
+          "model": {
+            "fileName": "yolo11n_mask_fp16.onnx?sha256=a924abcf0bc5aeddc8db3fbc62c1f4dbd6fd706c4d8ae39e0c920fec52a12bb4",
+            "source": "cache",
+            "loadMs": 15.009999990463257,
+            "bytes": 5336396,
+            "sha256": "a924abcf0bc5aeddc8db3fbc62c1f4dbd6fd706c4d8ae39e0c920fec52a12bb4",
+            "sha256Verified": true
+          },
+          "sessionMs": 2985.015000104904,
+          "warmupMs": 2308.694999933243,
+          "warmupRounds": 2,
+          "initMs": 5586.244999885559,
+          "inputName": "images",
+          "outputName": "output0",
+          "inputShape": [
+            1,
+            3,
+            640,
+            640
+          ],
+          "outputShape": [
+            1,
+            7,
+            8400
+          ],
+          "ortRuntimeUrl": "/ort/ort.webgpu.min.mjs"
+        },
+        "webgpuProbe": {
+          "available": true,
+          "adapter": {
+            "vendor": "nvidia",
+            "architecture": "ampere",
+            "device": "",
+            "description": ""
+          },
+          "error": null
+        },
+        "cache": {
+          "cacheAvailable": true,
+          "cleared": false,
+          "cold": {
+            "source": "network",
+            "loadMs": 544.8650000095367,
+            "bytesLength": 5336396,
+            "contentLength": 5336396,
+            "sha256Verified": true,
+            "sha256": "a924abcf0bc5aeddc8db3fbc62c1f4dbd6fd706c4d8ae39e0c920fec52a12bb4",
+            "transferSize": 5336696
+          },
+          "hot": {
+            "source": "cache",
+            "loadMs": 38.984999895095825,
+            "bytesLength": 5336396,
+            "contentLength": 5336396,
+            "sha256Verified": true,
+            "sha256": "a924abcf0bc5aeddc8db3fbc62c1f4dbd6fd706c4d8ae39e0c920fec52a12bb4",
+            "transferSize": 5336696
+          },
+          "progressSamples": 595,
+          "progressFirst": {
+            "loaded": 65593,
+            "total": 5336396
+          },
+          "progressLast": {
+            "loaded": 5336396,
+            "total": 5336396
+          }
+        },
+        "tensor": {
+          "golden": {
+            "mean": 0.46325257,
+            "std": 0.26387277,
+            "first10": [
+              0.44705883,
+              0.44705883,
+              0.44705883,
+              0.44705883,
+              0.44705883,
+              0.44705883,
+              0.44705883,
+              0.44705883,
+              0.44705883,
+              0.44705883
+            ]
+          },
+          "measured": {
+            "mean": 0.4621993045438421,
+            "std": 0.26389555421159944,
+            "first10": [
+              0.4470588266849518,
+              0.4470588266849518,
+              0.4470588266849518,
+              0.4470588266849518,
+              0.4470588266849518,
+              0.4470588266849518,
+              0.4470588266849518,
+              0.4470588266849518,
+              0.4470588266849518,
+              0.4470588266849518
+            ],
+            "min": 0,
+            "max": 1
+          },
+          "deltaMean": -0.0010532654561578592,
+          "deltaStd": 0.000022784211599458093,
+          "first10MaxAbsDiff": 3.3150482359189937e-9
+        },
+        "accuracy": {
+          "detections": [
+            {
+              "bbox": [
+                479.2,
+                512.8,
+                892,
+                912.8
+              ],
+              "confidence": 0.852051,
+              "classId": 0,
+              "className": "R_mask"
+            },
+            {
+              "bbox": [
+                86,
+                716,
+                292.4,
+                914.4
+              ],
+              "confidence": 0.742188,
+              "classId": 0,
+              "className": "R_mask"
+            },
+            {
+              "bbox": [
+                655.4,
+                107.1,
+                802.2,
+                272.1
+              ],
+              "confidence": 0.568848,
+              "classId": 2,
+              "className": "N_mask"
+            },
+            {
+              "bbox": [
+                148.6,
+                397.2,
+                238,
+                510
+              ],
+              "confidence": 0.563965,
+              "classId": 0,
+              "className": "R_mask"
+            }
+          ],
+          "timings": {
+            "preprocessMs": 6.150000095367432,
+            "inferMs": 50.87999987602234,
+            "postprocessMs": 5.485000133514404,
+            "totalMs": 63.09500002861023
+          },
+          "comparison": {
+            "rows": [
+              {
+                "row": 1,
+                "status": "matched",
+                "refIndex": 1,
+                "candIndex": 1,
+                "refClassName": "R_mask",
+                "candClassName": "R_mask",
+                "classMatch": true,
+                "iou": 1,
+                "refBbox": [
+                  479.2,
+                  512.8,
+                  892,
+                  912.8
+                ],
+                "candBbox": [
+                  479.2,
+                  512.8,
+                  892,
+                  912.8
+                ],
+                "maxCoordDevPx": 0,
+                "centerDevPx": 0,
+                "confDev": 0.0029289999999999594,
+                "refConfidence": 0.85498,
+                "candConfidence": 0.852051
+              },
+              {
+                "row": 2,
+                "status": "matched",
+                "refIndex": 2,
+                "candIndex": 2,
+                "refClassName": "R_mask",
+                "candClassName": "R_mask",
+                "classMatch": true,
+                "iou": 0.9955531853516522,
+                "refBbox": [
+                  85.7,
+                  716.25,
+                  292.3,
+                  914.15
+                ],
+                "candBbox": [
+                  86,
+                  716,
+                  292.4,
+                  914.4
+                ],
+                "maxCoordDevPx": 0.29999999999999716,
+                "centerDevPx": 0.19999999999998863,
+                "confDev": 0.0004889999999999617,
+                "refConfidence": 0.741699,
+                "candConfidence": 0.742188
+              },
+              {
+                "row": 3,
+                "status": "matched",
+                "refIndex": 3,
+                "candIndex": 3,
+                "refClassName": "N_mask",
+                "candClassName": "N_mask",
+                "classMatch": true,
+                "iou": 0.9941959797343918,
+                "refBbox": [
+                  655.15,
+                  106.8,
+                  802.45,
+                  272
+                ],
+                "candBbox": [
+                  655.4,
+                  107.1,
+                  802.2,
+                  272.1
+                ],
+                "maxCoordDevPx": 0.29999999999999716,
+                "centerDevPx": 0.20000000000001705,
+                "confDev": 0.019043000000000032,
+                "refConfidence": 0.587891,
+                "candConfidence": 0.568848
+              },
+              {
+                "row": 4,
+                "status": "matched",
+                "refIndex": 4,
+                "candIndex": 4,
+                "refClassName": "R_mask",
+                "candClassName": "R_mask",
+                "classMatch": true,
+                "iou": 0.9960018963337548,
+                "refBbox": [
+                  148.5,
+                  397.1,
+                  238.1,
+                  510.1
+                ],
+                "candBbox": [
+                  148.6,
+                  397.2,
+                  238,
+                  510
+                ],
+                "maxCoordDevPx": 0.10000000000002274,
+                "centerDevPx": 0,
+                "confDev": 0.033692000000000055,
+                "refConfidence": 0.530273,
+                "candConfidence": 0.563965
+              }
+            ],
+            "summary": {
+              "refCount": 4,
+              "candCount": 4,
+              "matched": 4,
+              "matchRate": 1,
+              "onlyInReference": 0,
+              "onlyInCandidate": 0,
+              "classMismatch": 0,
+              "meanIou": 0.9964377653549498,
+              "minIou": 0.9941959797343918,
+              "maxCoordDevPx": 0.29999999999999716,
+              "maxCenterDevPx": 0.20000000000001705,
+              "maxConfDev": 0.033692000000000055,
+              "worstBoxRefIndex": 2
+            }
+          }
+        },
+        "thresholdAudit": {
+          "maxConfidenceByClass": {
+            "R_mask": 0.85205078125,
+            "W_mask": 0.1456298828125,
+            "N_mask": 0.56884765625
+          },
+          "rows": [
+            {
+              "confThreshold": 0.4,
+              "total": 4,
+              "perClass": {
+                "R_mask": 3,
+                "W_mask": 0,
+                "N_mask": 1
+              },
+              "nMaskBoxes": [
+                {
+                  "bbox": [
+                    655.4,
+                    107.1,
+                    802.2,
+                    272.1
+                  ],
+                  "confidence": 0.568848
+                }
+              ]
+            },
+            {
+              "confThreshold": 0.45,
+              "total": 4,
+              "perClass": {
+                "R_mask": 3,
+                "W_mask": 0,
+                "N_mask": 1
+              },
+              "nMaskBoxes": [
+                {
+                  "bbox": [
+                    655.4,
+                    107.1,
+                    802.2,
+                    272.1
+                  ],
+                  "confidence": 0.568848
+                }
+              ]
+            },
+            {
+              "confThreshold": 0.5,
+              "total": 4,
+              "perClass": {
+                "R_mask": 3,
+                "W_mask": 0,
+                "N_mask": 1
+              },
+              "nMaskBoxes": [
+                {
+                  "bbox": [
+                    655.4,
+                    107.1,
+                    802.2,
+                    272.1
+                  ],
+                  "confidence": 0.568848
+                }
+              ]
+            },
+            {
+              "confThreshold": 0.55,
+              "total": 4,
+              "perClass": {
+                "R_mask": 3,
+                "W_mask": 0,
+                "N_mask": 1
+              },
+              "nMaskBoxes": [
+                {
+                  "bbox": [
+                    655.4,
+                    107.1,
+                    802.2,
+                    272.1
+                  ],
+                  "confidence": 0.568848
+                }
+              ]
+            },
+            {
+              "confThreshold": 0.6,
+              "total": 2,
+              "perClass": {
+                "R_mask": 2,
+                "W_mask": 0,
+                "N_mask": 0
+              },
+              "nMaskBoxes": []
+            }
+          ]
+        },
+        "stress": {
+          "frames": 100,
+          "preprocess": {
+            "count": 100,
+            "mean": 9.184399988651275,
+            "p50": 8.625,
+            "p95": 12.02999997138977,
+            "min": 7.205000162124634,
+            "max": 16.949999809265137
+          },
+          "infer": {
+            "count": 100,
+            "mean": 44.60610001564026,
+            "p50": 45.420000076293945,
+            "p95": 62.3050000667572,
+            "min": 22.634999990463257,
+            "max": 72.88000011444092
+          },
+          "postprocess": {
+            "count": 100,
+            "mean": 0.19680000305175782,
+            "p50": 0.1549999713897705,
+            "p95": 0.309999942779541,
+            "min": 0.125,
+            "max": 1.2949998378753662
+          },
+          "total": {
+            "count": 100,
+            "mean": 54.03985000371933,
+            "p50": 55.03499984741211,
+            "p95": 72.4449999332428,
+            "min": 33.110000133514404,
+            "max": 85.82999992370605
+          },
+          "wallMs": 5445.929999828339,
+          "fps": 18.504862614000118,
+          "detectionCounts": [
+            4
+          ],
+          "detectionCountStable": true
+        },
+        "memory": {
+          "supported": true,
+          "snapshots": [
+            {
+              "label": "before",
+              "atFrame": null,
+              "usedJSHeapSize": 22144435,
+              "totalJSHeapSize": 27476611,
+              "jsHeapSizeLimit": 4395630592,
+              "gcForced": true
+            },
+            {
+              "label": "frame50",
+              "atFrame": 50,
+              "usedJSHeapSize": 18615519,
+              "totalJSHeapSize": 23799359,
+              "jsHeapSizeLimit": 4395630592,
+              "gcForced": true
+            },
+            {
+              "label": "frame100",
+              "atFrame": 100,
+              "usedJSHeapSize": 24252267,
+              "totalJSHeapSize": 30993023,
+              "jsHeapSizeLimit": 4395630592,
+              "gcForced": true
+            },
+            {
+              "label": "afterDispose",
+              "atFrame": null,
+              "usedJSHeapSize": 16516931,
+              "totalJSHeapSize": 23263423,
+              "jsHeapSizeLimit": 4395630592,
+              "gcForced": true
+            }
+          ],
+          "heapGrowthBytes": 2107832,
+          "heapGrowthAfterDisposeBytes": -5627504
+        },
+        "releaseVerified": true
+      },
+      {
+        "id": "combo2-wasm-fp32_sim",
+        "status": "ok",
+        "error": null,
+        "backendRequested": "wasm",
+        "backendActual": "wasm",
+        "model": "fp32_sim",
+        "file": "yolo11n_mask_fp32_sim.onnx",
+        "sha256Expected": "dce739e92f972ee952beb0f76d51e3037972052d8933e47d0238da699c5056e0",
+        "statusLines": [
+          "loading self-hosted ONNX Runtime ...",
+          "ORT runtime ready (10 exports)",
+          "webgpu probe: adapter ok",
+          "loading model /models/yolo11n_mask_fp32_sim.onnx",
+          "model cache in 65.0 ms (10605716 B, sha256 verified)",
+          "wasm session ready in 177.5 ms"
+        ],
+        "diagnostics": {
+          "backend": "wasm",
+          "preferredBackend": "wasm",
+          "fallbackReason": null,
+          "webgpu": {
+            "available": true,
+            "adapter": {
+              "vendor": "nvidia",
+              "architecture": "ampere",
+              "device": "",
+              "description": ""
+            },
+            "error": null
+          },
+          "wasm": {
+            "crossOriginIsolated": true,
+            "simd": true,
+            "numThreads": 4,
+            "proxy": false,
+            "wasmPaths": "/ort/",
+            "hardwareConcurrency": 16
+          },
+          "model": {
+            "fileName": "yolo11n_mask_fp32_sim.onnx?sha256=dce739e92f972ee952beb0f76d51e3037972052d8933e47d0238da699c5056e0",
+            "source": "cache",
+            "loadMs": 64.91000008583069,
+            "bytes": 10605716,
+            "sha256": "dce739e92f972ee952beb0f76d51e3037972052d8933e47d0238da699c5056e0",
+            "sha256Verified": true
+          },
+          "sessionMs": 177.49499988555908,
+          "warmupMs": 557.7849998474121,
+          "warmupRounds": 1,
+          "initMs": 806.7349998950958,
+          "inputName": "images",
+          "outputName": "output0",
+          "inputShape": [
+            1,
+            3,
+            640,
+            640
+          ],
+          "outputShape": [
+            1,
+            7,
+            8400
+          ],
+          "ortRuntimeUrl": "/ort/ort.webgpu.min.mjs"
+        },
+        "webgpuProbe": {
+          "available": true,
+          "adapter": {
+            "vendor": "nvidia",
+            "architecture": "ampere",
+            "device": "",
+            "description": ""
+          },
+          "error": null
+        },
+        "cache": {
+          "cacheAvailable": true,
+          "cleared": true,
+          "cold": {
+            "source": "network",
+            "loadMs": 946.5299999713898,
+            "bytesLength": 10605716,
+            "contentLength": 10605716,
+            "sha256Verified": true,
+            "sha256": "dce739e92f972ee952beb0f76d51e3037972052d8933e47d0238da699c5056e0",
+            "transferSize": 10606016
+          },
+          "hot": {
+            "source": "cache",
+            "loadMs": 54.329999923706055,
+            "bytesLength": 10605716,
+            "contentLength": 10605716,
+            "sha256Verified": true,
+            "sha256": "dce739e92f972ee952beb0f76d51e3037972052d8933e47d0238da699c5056e0",
+            "transferSize": 10606016
+          },
+          "progressSamples": 1282,
+          "progressFirst": {
+            "loaded": 24240,
+            "total": 10605716
+          },
+          "progressLast": {
+            "loaded": 10605716,
+            "total": 10605716
+          }
+        },
+        "tensor": {
+          "golden": {
+            "mean": 0.46325257,
+            "std": 0.26387277,
+            "first10": [
+              0.44705883,
+              0.44705883,
+              0.44705883,
+              0.44705883,
+              0.44705883,
+              0.44705883,
+              0.44705883,
+              0.44705883,
+              0.44705883,
+              0.44705883
+            ]
+          },
+          "measured": {
+            "mean": 0.4621993045438421,
+            "std": 0.26389555421159944,
+            "first10": [
+              0.4470588266849518,
+              0.4470588266849518,
+              0.4470588266849518,
+              0.4470588266849518,
+              0.4470588266849518,
+              0.4470588266849518,
+              0.4470588266849518,
+              0.4470588266849518,
+              0.4470588266849518,
+              0.4470588266849518
+            ],
+            "min": 0,
+            "max": 1
+          },
+          "deltaMean": -0.0010532654561578592,
+          "deltaStd": 0.000022784211599458093,
+          "first10MaxAbsDiff": 3.3150482359189937e-9
+        },
+        "accuracy": {
+          "detections": [
+            {
+              "bbox": [
+                478.8065,
+                513.0708,
+                892.1398,
+                913.1565
+              ],
+              "confidence": 0.853356,
+              "classId": 0,
+              "className": "R_mask"
+            },
+            {
+              "bbox": [
+                85.832,
+                716.0864,
+                292.4716,
+                913.8396
+              ],
+              "confidence": 0.740947,
+              "classId": 0,
+              "className": "R_mask"
+            },
+            {
+              "bbox": [
+                655.2436,
+                106.8578,
+                802.245,
+                272.0932
+              ],
+              "confidence": 0.576212,
+              "classId": 2,
+              "className": "N_mask"
+            },
+            {
+              "bbox": [
+                148.5796,
+                396.9838,
+                238.1047,
+                509.9195
+              ],
+              "confidence": 0.54462,
+              "classId": 0,
+              "className": "R_mask"
+            }
+          ],
+          "timings": {
+            "preprocessMs": 4.740000009536743,
+            "inferMs": 295.72000002861023,
+            "postprocessMs": 0.24500012397766113,
+            "totalMs": 300.99000000953674
+          },
+          "comparison": {
+            "rows": [
+              {
+                "row": 1,
+                "status": "matched",
+                "refIndex": 1,
+                "candIndex": 1,
+                "refClassName": "R_mask",
+                "candClassName": "R_mask",
+                "classMatch": true,
+                "iou": 0.9984054519706942,
+                "refBbox": [
+                  479.107,
+                  513.0632,
+                  892.1383,
+                  912.8182
+                ],
+                "candBbox": [
+                  478.8065,
+                  513.0708,
+                  892.1398,
+                  913.1565
+                ],
+                "maxCoordDevPx": 0.3383000000000038,
+                "centerDevPx": 0.17294999999990068,
+                "confDev": 0.0016479999999999828,
+                "refConfidence": 0.855004,
+                "candConfidence": 0.853356
+              },
+              {
+                "row": 2,
+                "status": "matched",
+                "refIndex": 2,
+                "candIndex": 2,
+                "refClassName": "R_mask",
+                "candClassName": "R_mask",
+                "classMatch": true,
+                "iou": 0.9973694987024597,
+                "refBbox": [
+                  85.5928,
+                  715.9554,
+                  292.3371,
+                  913.8071
+                ],
+                "candBbox": [
+                  85.832,
+                  716.0864,
+                  292.4716,
+                  913.8396
+                ],
+                "maxCoordDevPx": 0.23919999999999675,
+                "centerDevPx": 0.18684999999999263,
+                "confDev": 0.00022100000000002673,
+                "refConfidence": 0.740726,
+                "candConfidence": 0.740947
+              },
+              {
+                "row": 3,
+                "status": "matched",
+                "refIndex": 3,
+                "candIndex": 3,
+                "refClassName": "N_mask",
+                "candClassName": "N_mask",
+                "classMatch": true,
+                "iou": 0.9976520466619637,
+                "refBbox": [
+                  654.9681,
+                  106.8639,
+                  802.3055,
+                  272.0881
+                ],
+                "candBbox": [
+                  655.2436,
+                  106.8578,
+                  802.245,
+                  272.0932
+                ],
+                "maxCoordDevPx": 0.27549999999996544,
+                "centerDevPx": 0.10750000000007276,
+                "confDev": 0.014951000000000048,
+                "refConfidence": 0.591163,
+                "candConfidence": 0.576212
+              },
+              {
+                "row": 4,
+                "status": "matched",
+                "refIndex": 4,
+                "candIndex": 4,
+                "refClassName": "R_mask",
+                "candClassName": "R_mask",
+                "classMatch": true,
+                "iou": 0.997466561977775,
+                "refBbox": [
+                  148.5014,
+                  397.0189,
+                  238.1799,
+                  509.9776
+                ],
+                "candBbox": [
+                  148.5796,
+                  396.9838,
+                  238.1047,
+                  509.9195
+                ],
+                "maxCoordDevPx": 0.0782000000000096,
+                "centerDevPx": 0.04660000000001219,
+                "confDev": 0.018970000000000042,
+                "refConfidence": 0.52565,
+                "candConfidence": 0.54462
+              }
+            ],
+            "summary": {
+              "refCount": 4,
+              "candCount": 4,
+              "matched": 4,
+              "matchRate": 1,
+              "onlyInReference": 0,
+              "onlyInCandidate": 0,
+              "classMismatch": 0,
+              "meanIou": 0.9977233898282232,
+              "minIou": 0.9973694987024597,
+              "maxCoordDevPx": 0.3383000000000038,
+              "maxCenterDevPx": 0.18684999999999263,
+              "maxConfDev": 0.018970000000000042,
+              "worstBoxRefIndex": 1
+            }
+          }
+        },
+        "thresholdAudit": {
+          "maxConfidenceByClass": {
+            "R_mask": 0.853355884552002,
+            "W_mask": 0.15344053506851196,
+            "N_mask": 0.5762118697166443
+          },
+          "rows": [
+            {
+              "confThreshold": 0.4,
+              "total": 4,
+              "perClass": {
+                "R_mask": 3,
+                "W_mask": 0,
+                "N_mask": 1
+              },
+              "nMaskBoxes": [
+                {
+                  "bbox": [
+                    655.2436,
+                    106.8578,
+                    802.245,
+                    272.0932
+                  ],
+                  "confidence": 0.576212
+                }
+              ]
+            },
+            {
+              "confThreshold": 0.45,
+              "total": 4,
+              "perClass": {
+                "R_mask": 3,
+                "W_mask": 0,
+                "N_mask": 1
+              },
+              "nMaskBoxes": [
+                {
+                  "bbox": [
+                    655.2436,
+                    106.8578,
+                    802.245,
+                    272.0932
+                  ],
+                  "confidence": 0.576212
+                }
+              ]
+            },
+            {
+              "confThreshold": 0.5,
+              "total": 4,
+              "perClass": {
+                "R_mask": 3,
+                "W_mask": 0,
+                "N_mask": 1
+              },
+              "nMaskBoxes": [
+                {
+                  "bbox": [
+                    655.2436,
+                    106.8578,
+                    802.245,
+                    272.0932
+                  ],
+                  "confidence": 0.576212
+                }
+              ]
+            },
+            {
+              "confThreshold": 0.55,
+              "total": 3,
+              "perClass": {
+                "R_mask": 2,
+                "W_mask": 0,
+                "N_mask": 1
+              },
+              "nMaskBoxes": [
+                {
+                  "bbox": [
+                    655.2436,
+                    106.8578,
+                    802.245,
+                    272.0932
+                  ],
+                  "confidence": 0.576212
+                }
+              ]
+            },
+            {
+              "confThreshold": 0.6,
+              "total": 2,
+              "perClass": {
+                "R_mask": 2,
+                "W_mask": 0,
+                "N_mask": 0
+              },
+              "nMaskBoxes": []
+            }
+          ]
+        },
+        "stress": {
+          "frames": 100,
+          "preprocess": {
+            "count": 100,
+            "mean": 9.785250000953674,
+            "p50": 9.084999799728394,
+            "p95": 12.84500002861023,
+            "min": 7.3399999141693115,
+            "max": 18.144999980926514
+          },
+          "infer": {
+            "count": 100,
+            "mean": 244.24329999923705,
+            "p50": 223.9449999332428,
+            "p95": 347.789999961853,
+            "min": 164.53999996185303,
+            "max": 529.954999923706
+          },
+          "postprocess": {
+            "count": 100,
+            "mean": 0.2409000039100647,
+            "p50": 0.18999981880187988,
+            "p95": 0.38499999046325684,
+            "min": 0.1549999713897705,
+            "max": 3.490000009536743
+          },
+          "total": {
+            "count": 100,
+            "mean": 254.3038000035286,
+            "p50": 235.80999994277954,
+            "p95": 358.97500014305115,
+            "min": 175.45000004768372,
+            "max": 539.2249999046326
+          },
+          "wallMs": 25471.590000152588,
+          "fps": 3.932304589967293,
+          "detectionCounts": [
+            4
+          ],
+          "detectionCountStable": true
+        },
+        "memory": {
+          "supported": true,
+          "snapshots": [
+            {
+              "label": "before",
+              "atFrame": null,
+              "usedJSHeapSize": 27445479,
+              "totalJSHeapSize": 34366727,
+              "jsHeapSizeLimit": 4395630592,
+              "gcForced": true
+            },
+            {
+              "label": "frame50",
+              "atFrame": 50,
+              "usedJSHeapSize": 68441167,
+              "totalJSHeapSize": 69583559,
+              "jsHeapSizeLimit": 4395630592,
+              "gcForced": true
+            },
+            {
+              "label": "frame100",
+              "atFrame": 100,
+              "usedJSHeapSize": 64701075,
+              "totalJSHeapSize": 65574215,
+              "jsHeapSizeLimit": 4395630592,
+              "gcForced": true
+            },
+            {
+              "label": "afterDispose",
+              "atFrame": null,
+              "usedJSHeapSize": 27228363,
+              "totalJSHeapSize": 28364359,
+              "jsHeapSizeLimit": 4395630592,
+              "gcForced": true
+            }
+          ],
+          "heapGrowthBytes": 37255596,
+          "heapGrowthAfterDisposeBytes": -217116
+        },
+        "releaseVerified": true
+      },
+      {
+        "id": "combo3-wasm-int8_qdq",
+        "status": "ok",
+        "error": null,
+        "backendRequested": "wasm",
+        "backendActual": "wasm",
+        "model": "int8_qdq",
+        "file": "yolo11n_mask_int8_qdq.onnx",
+        "sha256Expected": "aed7223c13b7f4033e2531a80fdcf75fab5ac658499764a5db5b163fa1b46dcf",
+        "statusLines": [
+          "loading self-hosted ONNX Runtime ...",
+          "ORT runtime ready (10 exports)",
+          "webgpu probe: adapter ok",
+          "loading model /models/yolo11n_mask_int8_qdq.onnx",
+          "model cache in 13.1 ms (4453237 B, sha256 verified)",
+          "wasm session ready in 297.4 ms"
+        ],
+        "diagnostics": {
+          "backend": "wasm",
+          "preferredBackend": "wasm",
+          "fallbackReason": null,
+          "webgpu": {
+            "available": true,
+            "adapter": {
+              "vendor": "nvidia",
+              "architecture": "ampere",
+              "device": "",
+              "description": ""
+            },
+            "error": null
+          },
+          "wasm": {
+            "crossOriginIsolated": true,
+            "simd": true,
+            "numThreads": 4,
+            "proxy": false,
+            "wasmPaths": "/ort/",
+            "hardwareConcurrency": 16
+          },
+          "model": {
+            "fileName": "yolo11n_mask_int8_qdq.onnx?sha256=aed7223c13b7f4033e2531a80fdcf75fab5ac658499764a5db5b163fa1b46dcf",
+            "source": "cache",
+            "loadMs": 13.025000095367432,
+            "bytes": 4453237,
+            "sha256": "aed7223c13b7f4033e2531a80fdcf75fab5ac658499764a5db5b163fa1b46dcf",
+            "sha256Verified": true
+          },
+          "sessionMs": 297.35000014305115,
+          "warmupMs": 240.1449999809265,
+          "warmupRounds": 1,
+          "initMs": 554.085000038147,
+          "inputName": "images",
+          "outputName": "output0",
+          "inputShape": [
+            1,
+            3,
+            640,
+            640
+          ],
+          "outputShape": [
+            1,
+            7,
+            8400
+          ],
+          "ortRuntimeUrl": "/ort/ort.webgpu.min.mjs"
+        },
+        "webgpuProbe": {
+          "available": true,
+          "adapter": {
+            "vendor": "nvidia",
+            "architecture": "ampere",
+            "device": "",
+            "description": ""
+          },
+          "error": null
+        },
+        "cache": {
+          "cacheAvailable": true,
+          "cleared": true,
+          "cold": {
+            "source": "network",
+            "loadMs": 393.50499987602234,
+            "bytesLength": 4453237,
+            "contentLength": 4453237,
+            "sha256Verified": true,
+            "sha256": "aed7223c13b7f4033e2531a80fdcf75fab5ac658499764a5db5b163fa1b46dcf",
+            "transferSize": 4453537
+          },
+          "hot": {
+            "source": "cache",
+            "loadMs": 21.05999994277954,
+            "bytesLength": 4453237,
+            "contentLength": 4453237,
+            "sha256Verified": true,
+            "sha256": "aed7223c13b7f4033e2531a80fdcf75fab5ac658499764a5db5b163fa1b46dcf",
+            "transferSize": 4453537
+          },
+          "progressSamples": 545,
+          "progressFirst": {
+            "loaded": 24241,
+            "total": 4453237
+          },
+          "progressLast": {
+            "loaded": 4453237,
+            "total": 4453237
+          }
+        },
+        "tensor": {
+          "golden": {
+            "mean": 0.46325257,
+            "std": 0.26387277,
+            "first10": [
+              0.44705883,
+              0.44705883,
+              0.44705883,
+              0.44705883,
+              0.44705883,
+              0.44705883,
+              0.44705883,
+              0.44705883,
+              0.44705883,
+              0.44705883
+            ]
+          },
+          "measured": {
+            "mean": 0.4621993045438421,
+            "std": 0.26389555421159944,
+            "first10": [
+              0.4470588266849518,
+              0.4470588266849518,
+              0.4470588266849518,
+              0.4470588266849518,
+              0.4470588266849518,
+              0.4470588266849518,
+              0.4470588266849518,
+              0.4470588266849518,
+              0.4470588266849518,
+              0.4470588266849518
+            ],
+            "min": 0,
+            "max": 1
+          },
+          "deltaMean": -0.0010532654561578592,
+          "deltaStd": 0.000022784211599458093,
+          "first10MaxAbsDiff": 3.3150482359189937e-9
+        },
+        "accuracy": {
+          "detections": [
+            {
+              "bbox": [
+                478.5576,
+                512.3464,
+                892.0738,
+                916.4313
+              ],
+              "confidence": 0.870051,
+              "classId": 0,
+              "className": "R_mask"
+            },
+            {
+              "bbox": [
+                88.1522,
+                707.1982,
+                293.0092,
+                915.8795
+              ],
+              "confidence": 0.761131,
+              "classId": 0,
+              "className": "R_mask"
+            },
+            {
+              "bbox": [
+                149.2163,
+                396.2163,
+                237.1423,
+                510.8307
+              ],
+              "confidence": 0.676622,
+              "classId": 0,
+              "className": "R_mask"
+            },
+            {
+              "bbox": [
+                654.6586,
+                105.7634,
+                801.4135,
+                272.6578
+              ],
+              "confidence": 0.528923,
+              "classId": 0,
+              "className": "R_mask"
+            }
+          ],
+          "timings": {
+            "preprocessMs": 3.864999771118164,
+            "inferMs": 163.49499988555908,
+            "postprocessMs": 0.23000001907348633,
+            "totalMs": 167.68999981880188
+          },
+          "comparison": {
+            "rows": [
+              {
+                "row": 1,
+                "status": "matched",
+                "refIndex": 1,
+                "candIndex": 1,
+                "refClassName": "R_mask",
+                "candClassName": "R_mask",
+                "classMatch": true,
+                "iou": 0.9958840326044368,
+                "refBbox": [
+                  478.5975,
+                  512.2277,
+                  891.4482,
+                  915.535
+                ],
+                "candBbox": [
+                  478.5576,
+                  512.3464,
+                  892.0738,
+                  916.4313
+                ],
+                "maxCoordDevPx": 0.8962999999999965,
+                "centerDevPx": 0.50750000000005,
+                "confDev": 0.0035359999999999836,
+                "refConfidence": 0.873587,
+                "candConfidence": 0.870051
+              },
+              {
+                "row": 2,
+                "status": "matched",
+                "refIndex": 2,
+                "candIndex": 2,
+                "refClassName": "R_mask",
+                "candClassName": "R_mask",
+                "classMatch": true,
+                "iou": 0.9904617325060214,
+                "refBbox": [
+                  87.9676,
+                  705.9752,
+                  292.4476,
+                  915.8564
+                ],
+                "candBbox": [
+                  88.1522,
+                  707.1982,
+                  293.0092,
+                  915.8795
+                ],
+                "maxCoordDevPx": 1.22300000000007,
+                "centerDevPx": 0.6230500000000347,
+                "confDev": 0.00016300000000002424,
+                "refConfidence": 0.760968,
+                "candConfidence": 0.761131
+              },
+              {
+                "row": 3,
+                "status": "matched",
+                "refIndex": 3,
+                "candIndex": 3,
+                "refClassName": "R_mask",
+                "candClassName": "R_mask",
+                "classMatch": true,
+                "iou": 0.9950931446942818,
+                "refBbox": [
+                  149.0119,
+                  396.1911,
+                  237.1888,
+                  510.6183
+                ],
+                "candBbox": [
+                  149.2163,
+                  396.2163,
+                  237.1423,
+                  510.8307
+                ],
+                "maxCoordDevPx": 0.21240000000000236,
+                "centerDevPx": 0.11880000000002156,
+                "confDev": 0.001092000000000093,
+                "refConfidence": 0.677714,
+                "candConfidence": 0.676622
+              },
+              {
+                "row": 4,
+                "status": "matched",
+                "refIndex": 4,
+                "candIndex": 4,
+                "refClassName": "N_mask",
+                "candClassName": "R_mask",
+                "classMatch": false,
+                "iou": 0.9855786241873505,
+                "refBbox": [
+                  654.2557,
+                  104.6146,
+                  801.9188,
+                  272.4066
+                ],
+                "candBbox": [
+                  654.6586,
+                  105.7634,
+                  801.4135,
+                  272.6578
+                ],
+                "maxCoordDevPx": 1.1488000000000085,
+                "centerDevPx": 0.6999999999999886,
+                "confDev": 0.024023000000000017,
+                "refConfidence": 0.5049,
+                "candConfidence": 0.528923
+              }
+            ],
+            "summary": {
+              "refCount": 4,
+              "candCount": 4,
+              "matched": 4,
+              "matchRate": 1,
+              "onlyInReference": 0,
+              "onlyInCandidate": 0,
+              "classMismatch": 1,
+              "meanIou": 0.9917543834980226,
+              "minIou": 0.9855786241873505,
+              "maxCoordDevPx": 1.22300000000007,
+              "maxCenterDevPx": 0.6999999999999886,
+              "maxConfDev": 0.024023000000000017,
+              "worstBoxRefIndex": 2
+            }
+          }
+        },
+        "thresholdAudit": {
+          "maxConfidenceByClass": {
+            "R_mask": 0.8700506687164307,
+            "W_mask": 0.03975537419319153,
+            "N_mask": 0.4474443793296814
+          },
+          "rows": [
+            {
+              "confThreshold": 0.4,
+              "total": 5,
+              "perClass": {
+                "R_mask": 5,
+                "W_mask": 0,
+                "N_mask": 0
+              },
+              "nMaskBoxes": []
+            },
+            {
+              "confThreshold": 0.45,
+              "total": 5,
+              "perClass": {
+                "R_mask": 5,
+                "W_mask": 0,
+                "N_mask": 0
+              },
+              "nMaskBoxes": []
+            },
+            {
+              "confThreshold": 0.5,
+              "total": 4,
+              "perClass": {
+                "R_mask": 4,
+                "W_mask": 0,
+                "N_mask": 0
+              },
+              "nMaskBoxes": []
+            },
+            {
+              "confThreshold": 0.55,
+              "total": 3,
+              "perClass": {
+                "R_mask": 3,
+                "W_mask": 0,
+                "N_mask": 0
+              },
+              "nMaskBoxes": []
+            },
+            {
+              "confThreshold": 0.6,
+              "total": 3,
+              "perClass": {
+                "R_mask": 3,
+                "W_mask": 0,
+                "N_mask": 0
+              },
+              "nMaskBoxes": []
+            }
+          ]
+        },
+        "stress": {
+          "frames": 100,
+          "preprocess": {
+            "count": 100,
+            "mean": 8.957149999141693,
+            "p50": 8.365000009536743,
+            "p95": 11.630000114440918,
+            "min": 7.1499998569488525,
+            "max": 12.509999990463257
+          },
+          "infer": {
+            "count": 100,
+            "mean": 147.8714999961853,
+            "p50": 143.58500003814697,
+            "p95": 182.02999997138977,
+            "min": 124.51999998092651,
+            "max": 207.6800000667572
+          },
+          "postprocess": {
+            "count": 100,
+            "mean": 0.1834999990463257,
+            "p50": 0.17999982833862305,
+            "p95": 0.22499990463256836,
+            "min": 0.14499998092651367,
+            "max": 0.2999999523162842
+          },
+          "total": {
+            "count": 100,
+            "mean": 157.04290000915526,
+            "p50": 152.50999999046326,
+            "p95": 190.4100000858307,
+            "min": 132.6800000667572,
+            "max": 216.5699999332428
+          },
+          "wallMs": 15744.680000066757,
+          "fps": 6.367686790945036,
+          "detectionCounts": [
+            4
+          ],
+          "detectionCountStable": true
+        },
+        "memory": {
+          "supported": true,
+          "snapshots": [
+            {
+              "label": "before",
+              "atFrame": null,
+              "usedJSHeapSize": 21387918,
+              "totalJSHeapSize": 24544442,
+              "jsHeapSizeLimit": 4395630592,
+              "gcForced": true
+            },
+            {
+              "label": "frame50",
+              "atFrame": 50,
+              "usedJSHeapSize": 71840198,
+              "totalJSHeapSize": 74634298,
+              "jsHeapSizeLimit": 4395630592,
+              "gcForced": true
+            },
+            {
+              "label": "frame100",
+              "atFrame": 100,
+              "usedJSHeapSize": 49360710,
+              "totalJSHeapSize": 50316090,
+              "jsHeapSizeLimit": 4395630592,
+              "gcForced": true
+            },
+            {
+              "label": "afterDispose",
+              "atFrame": null,
+              "usedJSHeapSize": 21256050,
+              "totalJSHeapSize": 22212090,
+              "jsHeapSizeLimit": 4395630592,
+              "gcForced": true
+            }
+          ],
+          "heapGrowthBytes": 27972792,
+          "heapGrowthAfterDisposeBytes": -131868
+        },
+        "releaseVerified": true
+      }
+    ]
+  },
+  "console": [
+    "[debug] [vite] connecting...",
+    "[debug] [vite] connected.",
+    "[log] Phase 3 harness start",
+    "[log] crossOriginIsolated=true hardwareConcurrency=16",
+    "[log] navigator.gpu=true caches=true",
+    "[log] combos=combo1-webgpu-fp16,combo2-wasm-fp32_sim,combo3-wasm-int8_qdq stressFrames=100",
+    "[log] image 1024x930 sha=a4a893e10944124e… matches=true letterbox scale=0.625 left=0 top=29 pad=114",
+    "[log] \n=== combo1-webgpu-fp16 : webgpu + yolo11n_mask_fp16.onnx ===",
+    "[log] [cache] evicting cache, measuring cold network load ...",
+    "[log] [cache] available=true cold=network/544.9ms transfer=5336696 B hot=cache/38.98ms progressSamples=595 sha(cold)=true",
+    "[log] [init] probing backend and creating session (webgpu) ...",
+    "[log] [init] loading self-hosted ONNX Runtime ...",
+    "[log] [init] ORT runtime ready (10 exports)",
+    "[warning] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127",
+    "[log] [init] webgpu probe: adapter ok",
+    "[log] [init] loading model /models/yolo11n_mask_fp16.onnx",
+    "[log] [init] model cache in 15.1 ms (5336396 B, sha256 verified)",
+    "[log] [init] creating webgpu session ...",
+    "[warning] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127",
+    "[log] [init] webgpu session ready in 2985.0 ms",
+    "[log] [init] backend=webgpu session=2985.0ms warmup=2308.7ms/2 rounds wasmThreads=4 simd=true coi=true modelSource=cache",
+    "[log] [golden] detections=4/4 matched=4 maxCoordDev=0.300px maxConfDev=0.0337 meanIoU=0.9964 classMismatch=0",
+    "[log] [tensor] mean=0.46219930 (Δ-0.00105327) std=0.26389555 (Δ0.00002278) first10Δmax=0.00000000",
+    "[log] [threshold] max score by class: {\"R_mask\":0.85205078125,\"W_mask\":0.1456298828125,\"N_mask\":0.56884765625} (N_mask max=0.568848)",
+    "[log] [stress] 100 frames ...",
+    "[log] [stress] done in 5445.9 ms",
+    "[log] [stress] pre=9.18ms p95=12.03ms | infer=44.61ms p95=62.31ms | post=0.20ms p95=0.31ms | total=54.04ms fps=18.5",
+    "[log] [memory] before=21.12MiB frame50=17.75MiB frame100=23.13MiB afterDispose=15.75MiB releaseVerified=true",
+    "[log] \n=== combo2-wasm-fp32_sim : wasm + yolo11n_mask_fp32_sim.onnx ===",
+    "[log] [cache] evicting cache, measuring cold network load ...",
+    "[log] [cache] available=true cold=network/946.5ms transfer=10606016 B hot=cache/54.33ms progressSamples=1282 sha(cold)=true",
+    "[log] [init] probing backend and creating session (wasm) ...",
+    "[log] [init] loading self-hosted ONNX Runtime ...",
+    "[log] [init] ORT runtime ready (10 exports)",
+    "[warning] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127",
+    "[log] [init] webgpu probe: adapter ok",
+    "[log] [init] loading model /models/yolo11n_mask_fp32_sim.onnx",
+    "[log] [init] model cache in 65.0 ms (10605716 B, sha256 verified)",
+    "[log] [init] wasm session ready in 177.5 ms",
+    "[log] [init] backend=wasm session=177.5ms warmup=557.8ms/1 rounds wasmThreads=4 simd=true coi=true modelSource=cache",
+    "[log] [golden] detections=4/4 matched=4 maxCoordDev=0.338px maxConfDev=0.0190 meanIoU=0.9977 classMismatch=0",
+    "[log] [tensor] mean=0.46219930 (Δ-0.00105327) std=0.26389555 (Δ0.00002278) first10Δmax=0.00000000",
+    "[log] [threshold] max score by class: {\"R_mask\":0.853355884552002,\"W_mask\":0.15344053506851196,\"N_mask\":0.5762118697166443} (N_mask max=0.576212)",
+    "[log] [stress] 100 frames ...",
+    "[log] [stress] done in 25471.6 ms",
+    "[log] [stress] pre=9.79ms p95=12.85ms | infer=244.24ms p95=347.79ms | post=0.24ms p95=0.38ms | total=254.30ms fps=3.9",
+    "[log] [memory] before=26.17MiB frame50=65.27MiB frame100=61.70MiB afterDispose=25.97MiB releaseVerified=true",
+    "[log] \n=== combo3-wasm-int8_qdq : wasm + yolo11n_mask_int8_qdq.onnx ===",
+    "[log] [cache] evicting cache, measuring cold network load ...",
+    "[log] [cache] available=true cold=network/393.5ms transfer=4453537 B hot=cache/21.06ms progressSamples=545 sha(cold)=true",
+    "[log] [init] probing backend and creating session (wasm) ...",
+    "[log] [init] loading self-hosted ONNX Runtime ...",
+    "[log] [init] ORT runtime ready (10 exports)",
+    "[warning] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127",
+    "[log] [init] webgpu probe: adapter ok",
+    "[log] [init] loading model /models/yolo11n_mask_int8_qdq.onnx",
+    "[log] [init] model cache in 13.1 ms (4453237 B, sha256 verified)",
+    "[log] [init] wasm session ready in 297.4 ms",
+    "[log] [init] backend=wasm session=297.4ms warmup=240.1ms/1 rounds wasmThreads=4 simd=true coi=true modelSource=cache",
+    "[log] [golden] detections=4/4 matched=4 maxCoordDev=1.223px maxConfDev=0.0240 meanIoU=0.9918 classMismatch=1",
+    "[log] [tensor] mean=0.46219930 (Δ-0.00105327) std=0.26389555 (Δ0.00002278) first10Δmax=0.00000000",
+    "[log] [threshold] max score by class: {\"R_mask\":0.8700506687164307,\"W_mask\":0.03975537419319153,\"N_mask\":0.4474443793296814} (N_mask max=0.447444)",
+    "[log] [stress] 100 frames ...",
+    "[log] [stress] done in 15744.7 ms",
+    "[log] [stress] pre=8.96ms p95=11.63ms | infer=147.87ms p95=182.03ms | post=0.18ms p95=0.22ms | total=157.04ms fps=6.4",
+    "[log] [memory] before=20.40MiB frame50=68.51MiB frame100=47.07MiB afterDispose=20.27MiB releaseVerified=true",
+    "[log] \nharness done: 3/3 combinations ok"
+  ]
+}

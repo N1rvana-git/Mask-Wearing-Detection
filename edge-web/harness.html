@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>Phase 3 · Engine 黄金基准核验（保留入口）</title>
+    <link rel="stylesheet" href="/src/harness.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Phase 3 · 端侧推理内核黄金基准核验</h1>
+      <p class="note">
+        极简核验页（非业务 UI，无摄像头 / Worker / OffscreenCanvas）：依次运行
+        <code>WebGPU + FP16</code>、<code>WASM + FP32_sim</code>、<code>WASM + INT8_qdq</code>，
+        结果写入 <code>window.__HARNESS_RESULT__</code> 并逐行显示在下方日志中。
+        自动运行入口：<code>?autorun=1</code>。Phase 4 起本页迁移至独立入口
+        <code>/harness.html</code>；<code>/?autorun=1</code> 也仍然直接进入本核验流程，
+        因此 <code>scripts/run-harness.mjs</code> 无需改动即可复跑。
+      </p>
+      <div class="row">
+        <button id="run" type="button">重新运行</button>
+        <span id="status">idle</span>
+      </div>
+      <pre id="log"></pre>
+      <p class="note"><a href="/">← 返回 Phase 4 实时检测页</a></p>
+    </main>
+    <script type="module" src="/src/harness.ts"></script>
+  </body>
+</html>

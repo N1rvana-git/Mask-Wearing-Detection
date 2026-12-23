@@ -1,0 +1,302 @@
+{
+  "generatedAt": "2026-12-20T05:50:36.985Z",
+  "baseUrl": "http://127.0.0.1:4173",
+  "mode": "headless",
+  "environment": {
+    "href": "http://127.0.0.1:4173/index.html?e2e=1",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "crossOriginIsolated": true,
+    "hasSharedArrayBuffer": true,
+    "secureContext": true,
+    "hardwareConcurrency": 16,
+    "webgpuAvailable": true
+  },
+  "workerReady": {
+    "backend": "wasm",
+    "model": "fp32_sim",
+    "modelFile": "yolo11n_mask_fp32_sim.onnx",
+    "crossOriginIsolated": true,
+    "wasmThreads": 4,
+    "initMs": 1520.4600000083447,
+    "sessionMs": 955.2700000107288,
+    "warmupMs": 262.47999998927116,
+    "smoothingQuality": "low"
+  },
+  "headerProbes": {
+    "/index.html": {
+      "path": "/index.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "cacheControl": "no-cache",
+      "coop": "same-origin",
+      "coep": "require-corp",
+      "corp": "same-origin"
+    },
+    "/assets/inference.worker-hGAnwHYm.js": {
+      "path": "/assets/inference.worker-hGAnwHYm.js",
+      "status": 200,
+      "contentType": "text/javascript; charset=utf-8",
+      "cacheControl": "public, max-age=31536000, immutable",
+      "coop": "same-origin",
+      "coep": "require-corp",
+      "corp": "same-origin"
+    },
+    "/ort/ort-wasm-simd-threaded.wasm": {
+      "path": "/ort/ort-wasm-simd-threaded.wasm",
+      "status": 200,
+      "contentType": "application/wasm",
+      "cacheControl": "public, max-age=2592000",
+      "coop": "same-origin",
+      "coep": "require-corp",
+      "corp": "same-origin"
+    },
+    "/ort/ort-wasm-simd-threaded.mjs": {
+      "path": "/ort/ort-wasm-simd-threaded.mjs",
+      "status": 200,
+      "contentType": "text/javascript; charset=utf-8",
+      "cacheControl": "public, max-age=2592000",
+      "coop": "same-origin",
+      "coep": "require-corp",
+      "corp": "same-origin"
+    },
+    "/models/yolo11n_mask_fp32_sim.onnx": {
+      "path": "/models/yolo11n_mask_fp32_sim.onnx",
+      "status": 200,
+      "contentType": "application/octet-stream",
+      "cacheControl": "public, max-age=2592000",
+      "coop": "same-origin",
+      "coep": "require-corp",
+      "corp": "same-origin"
+    },
+    "/golden/sample.jpg": {
+      "path": "/golden/sample.jpg",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "cacheControl": "no-store",
+      "coop": "same-origin",
+      "coep": "require-corp",
+      "corp": "same-origin"
+    }
+  },
+  "overlay": {
+    "canvas": {
+      "width": 872,
+      "height": 592
+    },
+    "projection": {
+      "boxes": [
+        {
+          "x1": 411.7185789247312,
+          "y1": 335.4296825806452,
+          "x2": 689.9249686021506,
+          "y2": 585.760510967742,
+          "labelX": 411.7185789247312,
+          "labelY": 335.4296825806452,
+          "label": "N_mask 91%",
+          "className": "N_mask",
+          "confidence": 0.905467
+        },
+        {
+          "x1": 189.96021677419355,
+          "y1": 21.013835698924733,
+          "x2": 250.34631741935482,
+          "y2": 95.55949419354839,
+          "labelX": 189.96021677419355,
+          "labelY": 21.013835698924733,
+          "label": "N_mask 86%",
+          "className": "N_mask",
+          "confidence": 0.860003
+        },
+        {
+          "x1": 529.9316851612903,
+          "y1": 61.56163440860215,
+          "x2": 620.9043251612903,
+          "y2": 174.15863397849463,
+          "labelX": 529.9316851612903,
+          "labelY": 61.56163440860215,
+          "label": "N_mask 85%",
+          "className": "N_mask",
+          "confidence": 0.851242
+        },
+        {
+          "x1": 165.9373023655914,
+          "y1": 457.67710967741937,
+          "x2": 295.0917144086021,
+          "y2": 583.8077384946237,
+          "labelX": 165.9373023655914,
+          "labelY": 457.67710967741937,
+          "label": "N_mask 83%",
+          "className": "N_mask",
+          "confidence": 0.83333
+        },
+        {
+          "x1": 203.65254021505376,
+          "y1": 250.20593548387097,
+          "x2": 261.63168344086023,
+          "y2": 325.64112172043014,
+          "labelX": 203.65254021505376,
+          "labelY": 250.20593548387097,
+          "label": "N_mask 82%",
+          "className": "N_mask",
+          "confidence": 0.82278
+        }
+      ],
+      "viewWidth": 872,
+      "viewHeight": 592,
+      "mirrored": false
+    },
+    "stats": {
+      "results": 1,
+      "sentFrames": 1,
+      "drops": 0
+    },
+    "pixels": {
+      "nonTransparent": 15866,
+      "colored": {
+        "R_mask": 0,
+        "W_mask": 0,
+        "N_mask": 8306
+      }
+    }
+  },
+  "stop": {
+    "stopInfo": {
+      "disposed": {
+        "closedBitmaps": 1,
+        "pendingAtDispose": 0,
+        "inFlightAtDispose": 0,
+        "closeAudit": {
+          "processed": 1,
+          "superseded": 0,
+          "notReady": 0,
+          "disposed": 0,
+          "guard": 0
+        },
+        "maxConcurrentPumps": 1,
+        "messageAudit": {
+          "framesReceived": 1,
+          "resultsPosted": 1,
+          "errorsPosted": 0,
+          "droppedPosted": 0
+        }
+      },
+      "heapBytesAfter": 5433956,
+      "framesSent": 1,
+      "results": 1,
+      "droppedFrames": 0
+    },
+    "afterStop": {
+      "running": false,
+      "ready": null,
+      "nonTransparent": 0
+    }
+  },
+  "checks": [
+    {
+      "name": "page crossOriginIsolated === true",
+      "ok": true,
+      "detail": "true"
+    },
+    {
+      "name": "Worker crossOriginIsolated === true",
+      "ok": true,
+      "detail": "true"
+    },
+    {
+      "name": "Worker WASM threads > 1",
+      "ok": true,
+      "detail": "4 threads"
+    },
+    {
+      "name": "WASM route uses fp32_sim",
+      "ok": true,
+      "detail": "wasm/fp32_sim"
+    },
+    {
+      "name": "isolation headers on index.html",
+      "ok": true,
+      "detail": "[\"same-origin\",\"require-corp\",\"same-origin\"]"
+    },
+    {
+      "name": "index.html is no-cache",
+      "ok": true,
+      "detail": "no-cache"
+    },
+    {
+      "name": "isolation headers on /assets/ worker",
+      "ok": true,
+      "detail": "[\"same-origin\",\"require-corp\",\"same-origin\"]"
+    },
+    {
+      "name": "/assets/ is immutable",
+      "ok": true,
+      "detail": "public, max-age=31536000, immutable"
+    },
+    {
+      "name": ".wasm MIME is application/wasm",
+      "ok": true,
+      "detail": "application/wasm"
+    },
+    {
+      "name": ".mjs MIME is text/javascript",
+      "ok": true,
+      "detail": "text/javascript; charset=utf-8"
+    },
+    {
+      "name": "Worker JS MIME is text/javascript",
+      "ok": true,
+      "detail": "text/javascript; charset=utf-8"
+    },
+    {
+      "name": ".onnx served as octet-stream",
+      "ok": true,
+      "detail": "application/octet-stream"
+    },
+    {
+      "name": "real image produced inference results",
+      "ok": true,
+      "detail": "1 results"
+    },
+    {
+      "name": "real face boxes projected",
+      "ok": true,
+      "detail": "5 boxes: N_mask,N_mask,N_mask,N_mask,N_mask"
+    },
+    {
+      "name": "boxed overlay actually painted (colored pixels > 0)",
+      "ok": true,
+      "detail": "{\"R_mask\":0,\"W_mask\":0,\"N_mask\":8306}, nonTransparent=15866"
+    },
+    {
+      "name": "Worker released every bitmap on stop",
+      "ok": true,
+      "detail": "1 closed / 1 sent"
+    },
+    {
+      "name": "session stopped",
+      "ok": true,
+      "detail": "running=false"
+    },
+    {
+      "name": "overlay cleared after stop",
+      "ok": true,
+      "detail": "0 painted pixels"
+    },
+    {
+      "name": "zero console errors",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "zero page errors",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "zero failed requests",
+      "ok": true,
+      "detail": "0"
+    }
+  ],
+  "passed": true
+}

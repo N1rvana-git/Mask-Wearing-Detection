@@ -1,0 +1,43 @@
+{
+  "name": "mask-edge-web",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "description": "Phase 4 browser-side mask detection: Worker inference + OffscreenCanvas + 60 FPS overlay + diagnostics HUD, with the Phase 3 golden harness preserved.",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "postinstall": "node scripts/sync-ort.mjs",
+    "prepare:ort": "node scripts/sync-ort.mjs",
+    "predev": "node scripts/sync-ort.mjs",
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "prebuild": "node scripts/sync-ort.mjs",
+    "build": "vite build",
+    "build:prod": "node scripts/bundle-dist.mjs",
+    "build:prod:harness": "node scripts/bundle-dist.mjs --with-int8",
+    "serve:static": "node scripts/serve-static.mjs --root dist --port 4173",
+    "smoke:static": "node scripts/run-static-smoke.mjs",
+    "verify:prod": "node scripts/bundle-dist.mjs && node scripts/run-static-smoke.mjs",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "harness": "node scripts/run-harness.mjs",
+    "e2e": "node scripts/run-phase4-e2e.mjs",
+    "e2e:headful": "node scripts/run-phase4-e2e.mjs --headful",
+    "e2e:preview": "node scripts/run-phase4-e2e.mjs --preview",
+    "e2e:switch": "node scripts/run-phase4-e2e.mjs --only=webgpu --duration=2000 --switch",
+    "summarize:phase4": "node scripts/summarize-phase4.mjs"
+  },
+  "dependencies": {
+    "onnxruntime-web": "1.23.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "playwright-core": "1.65.1",
+    "typescript": "5.9.3",
+    "vite": "8.3.8",
+    "vitest": "5.1.1"
+  }
+}

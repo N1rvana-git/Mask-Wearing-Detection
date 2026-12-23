@@ -1,0 +1,1184 @@
+{
+  "generatedAt": "2026-11-24T05:01:42.888106+00:00",
+  "environments": [
+    {
+      "venv": "E:\\graduation_project\\Mask-Wearing-Detection\\.venv-inference",
+      "sitePackages": "E:\\graduation_project\\Mask-Wearing-Detection\\.venv-inference\\Lib\\site-packages",
+      "distributions": 35,
+      "recordBytes": 311325122,
+      "sitePackagesBytes": 311325122,
+      "top15": [
+        {
+          "name": "opencv-python-headless",
+          "version": "5.1.0.95",
+          "bytes": 132139430
+        },
+        {
+          "name": "numpy",
+          "version": "2.4.6",
+          "bytes": 55868102
+        },
+        {
+          "name": "onnxruntime",
+          "version": "1.32.0",
+          "bytes": 55033112
+        },
+        {
+          "name": "pillow",
+          "version": "13.0.0",
+          "bytes": 16400936
+        },
+        {
+          "name": "pip",
+          "version": "24.0",
+          "bytes": 14486739
+        },
+        {
+          "name": "setuptools",
+          "version": "65.5.0",
+          "bytes": 8040953
+        },
+        {
+          "name": "pydantic_core",
+          "version": "2.50.5",
+          "bytes": 6326976
+        },
+        {
+          "name": "pydantic",
+          "version": "2.14.4",
+          "bytes": 4134343
+        },
+        {
+          "name": "protobuf",
+          "version": "7.36.2",
+          "bytes": 2752802
+        },
+        {
+          "name": "websockets",
+          "version": "17.4",
+          "bytes": 1725423
+        },
+        {
+          "name": "fastapi",
+          "version": "0.165.0",
+          "bytes": 1716475
+        },
+        {
+          "name": "anyio",
+          "version": "4.16.0",
+          "bytes": 1380446
+        },
+        {
+          "name": "Jinja2",
+          "version": "3.1.6",
+          "bytes": 1215598
+        },
+        {
+          "name": "packaging",
+          "version": "26.4",
+          "bytes": 1114231
+        },
+        {
+          "name": "click",
+          "version": "8.5.1",
+          "bytes": 1001562
+        }
+      ],
+      "heavy": [],
+      "heavyBytes": 0,
+      "packages": [
+        {
+          "name": "opencv-python-headless",
+          "version": "5.1.0.95",
+          "bytes": 132139430
+        },
+        {
+          "name": "numpy",
+          "version": "2.4.6",
+          "bytes": 55868102
+        },
+        {
+          "name": "onnxruntime",
+          "version": "1.32.0",
+          "bytes": 55033112
+        },
+        {
+          "name": "pillow",
+          "version": "13.0.0",
+          "bytes": 16400936
+        },
+        {
+          "name": "pip",
+          "version": "24.0",
+          "bytes": 14486739
+        },
+        {
+          "name": "setuptools",
+          "version": "65.5.0",
+          "bytes": 8040953
+        },
+        {
+          "name": "pydantic_core",
+          "version": "2.50.5",
+          "bytes": 6326976
+        },
+        {
+          "name": "pydantic",
+          "version": "2.14.4",
+          "bytes": 4134343
+        },
+        {
+          "name": "protobuf",
+          "version": "7.36.2",
+          "bytes": 2752802
+        },
+        {
+          "name": "websockets",
+          "version": "17.4",
+          "bytes": 1725423
+        },
+        {
+          "name": "fastapi",
+          "version": "0.165.0",
+          "bytes": 1716475
+        },
+        {
+          "name": "anyio",
+          "version": "4.16.0",
+          "bytes": 1380446
+        },
+        {
+          "name": "Jinja2",
+          "version": "3.1.6",
+          "bytes": 1215598
+        },
+        {
+          "name": "packaging",
+          "version": "26.4",
+          "bytes": 1114231
+        },
+        {
+          "name": "click",
+          "version": "8.5.1",
+          "bytes": 1001562
+        },
+        {
+          "name": "urllib3",
+          "version": "2.8.0",
+          "bytes": 964533
+        },
+        {
+          "name": "watchfiles",
+          "version": "1.3.0",
+          "bytes": 786225
+        },
+        {
+          "name": "charset-normalizer",
+          "version": "3.5.3",
+          "bytes": 771920
+        },
+        {
+          "name": "PyYAML",
+          "version": "6.0.4",
+          "bytes": 766360
+        },
+        {
+          "name": "uvicorn",
+          "version": "0.54.0",
+          "bytes": 706231
+        },
+        {
+          "name": "starlette",
+          "version": "1.10.0",
+          "bytes": 701025
+        },
+        {
+          "name": "idna",
+          "version": "3.20",
+          "bytes": 525491
+        },
+        {
+          "name": "requests",
+          "version": "2.34.2",
+          "bytes": 502063
+        },
+        {
+          "name": "opentelemetry-api",
+          "version": "1.45.2",
+          "bytes": 438345
+        },
+        {
+          "name": "typing_extensions",
+          "version": "4.16.0",
+          "bytes": 365622
+        },
+        {
+          "name": "certifi",
+          "version": "2026.11.20",
+          "bytes": 238166
+        },
+        {
+          "name": "flatbuffers",
+          "version": "25.12.19",
+          "bytes": 228747
+        },
+        {
+          "name": "httptools",
+          "version": "0.9.0",
+          "bytes": 227807
+        },
+        {
+          "name": "python-multipart",
+          "version": "0.0.34",
+          "bytes": 207502
+        },
+        {
+          "name": "h11",
+          "version": "0.16.0",
+          "bytes": 195994
+        },
+        {
+          "name": "python-dotenv",
+          "version": "1.2.4",
+          "bytes": 122953
+        },
+        {
+          "name": "typing-inspection",
+          "version": "0.4.5",
+          "bytes": 93025
+        },
+        {
+          "name": "annotated-types",
+          "version": "0.8.0",
+          "bytes": 71579
+        },
+        {
+          "name": "MarkupSafe",
+          "version": "3.0.4",
+          "bytes": 62426
+        },
+        {
+          "name": "annotated-doc",
+          "version": "0.0.7",
+          "bytes": 11980
+        }
+      ]
+    },
+    {
+      "venv": "E:\\graduation_project\\Mask-Wearing-Detection\\.venv",
+      "sitePackages": "E:\\graduation_project\\Mask-Wearing-Detection\\.venv\\Lib\\site-packages",
+      "distributions": 125,
+      "recordBytes": 6782394319,
+      "sitePackagesBytes": 6769984502,
+      "top15": [
+        {
+          "name": "torch",
+          "version": "2.1.2+cu118",
+          "bytes": 5198986658
+        },
+        {
+          "name": "onnxruntime-gpu",
+          "version": "1.24.1",
+          "bytes": 313494944
+        },
+        {
+          "name": "polars-runtime-32",
+          "version": "1.37.1",
+          "bytes": 158978101
+        },
+        {
+          "name": "scipy",
+          "version": "1.17.0",
+          "bytes": 138095971
+        },
+        {
+          "name": "pyarrow",
+          "version": "23.0.0",
+          "bytes": 88788131
+        },
+        {
+          "name": "opencv-contrib-python",
+          "version": "4.8.1.78",
+          "bytes": 85715996
+        },
+        {
+          "name": "sympy",
+          "version": "1.14.0",
+          "bytes": 75526516
+        },
+        {
+          "name": "numpy",
+          "version": "1.26.4",
+          "bytes": 71601382
+        },
+        {
+          "name": "pandas",
+          "version": "3.0.1",
+          "bytes": 67452168
+        },
+        {
+          "name": "plotly",
+          "version": "6.5.2",
+          "bytes": 61609925
+        },
+        {
+          "name": "onnxruntime-directml",
+          "version": "1.23.0",
+          "bytes": 57709562
+        },
+        {
+          "name": "scikit-learn",
+          "version": "1.8.0",
+          "bytes": 42729849
+        },
+        {
+          "name": "onnx",
+          "version": "1.20.1",
+          "bytes": 35913387
+        },
+        {
+          "name": "matplotlib",
+          "version": "3.10.8",
+          "bytes": 30934543
+        },
+        {
+          "name": "torchvision",
+          "version": "0.16.2+cu118",
+          "bytes": 29922360
+        }
+      ],
+      "heavy": [
+        {
+          "name": "torch",
+          "version": "2.1.2+cu118",
+          "bytes": 5198986658
+        },
+        {
+          "name": "scipy",
+          "version": "1.17.0",
+          "bytes": 138095971
+        },
+        {
+          "name": "pandas",
+          "version": "3.0.1",
+          "bytes": 67452168
+        },
+        {
+          "name": "plotly",
+          "version": "6.5.2",
+          "bytes": 61609925
+        },
+        {
+          "name": "scikit-learn",
+          "version": "1.8.0",
+          "bytes": 42729849
+        },
+        {
+          "name": "onnx",
+          "version": "1.20.1",
+          "bytes": 35913387
+        },
+        {
+          "name": "matplotlib",
+          "version": "3.10.8",
+          "bytes": 30934543
+        },
+        {
+          "name": "torchvision",
+          "version": "0.16.2+cu118",
+          "bytes": 29922360
+        },
+        {
+          "name": "streamlit",
+          "version": "1.53.0",
+          "bytes": 27517720
+        },
+        {
+          "name": "scikit-image",
+          "version": "0.26.0",
+          "bytes": 23977944
+        },
+        {
+          "name": "torchaudio",
+          "version": "2.1.2+cu118",
+          "bytes": 19550382
+        },
+        {
+          "name": "tensorboard",
+          "version": "2.20.0",
+          "bytes": 11100786
+        },
+        {
+          "name": "ultralytics",
+          "version": "8.4.14",
+          "bytes": 7669567
+        },
+        {
+          "name": "albumentations",
+          "version": "2.0.8",
+          "bytes": 3608548
+        },
+        {
+          "name": "seaborn",
+          "version": "0.13.2",
+          "bytes": 2324967
+        },
+        {
+          "name": "onnxslim",
+          "version": "0.1.82",
+          "bytes": 1487760
+        },
+        {
+          "name": "grad-cam",
+          "version": "1.5.5",
+          "bytes": 266260
+        },
+        {
+          "name": "ultralytics-thop",
+          "version": "2.0.18",
+          "bytes": 136548
+        },
+        {
+          "name": "tensorboard-data-server",
+          "version": "0.7.2",
+          "bytes": 4119
+        }
+      ],
+      "heavyBytes": 5703289462,
+      "packages": [
+        {
+          "name": "torch",
+          "version": "2.1.2+cu118",
+          "bytes": 5198986658
+        },
+        {
+          "name": "onnxruntime-gpu",
+          "version": "1.24.1",
+          "bytes": 313494944
+        },
+        {
+          "name": "polars-runtime-32",
+          "version": "1.37.1",
+          "bytes": 158978101
+        },
+        {
+          "name": "scipy",
+          "version": "1.17.0",
+          "bytes": 138095971
+        },
+        {
+          "name": "pyarrow",
+          "version": "23.0.0",
+          "bytes": 88788131
+        },
+        {
+          "name": "opencv-contrib-python",
+          "version": "4.8.1.78",
+          "bytes": 85715996
+        },
+        {
+          "name": "sympy",
+          "version": "1.14.0",
+          "bytes": 75526516
+        },
+        {
+          "name": "numpy",
+          "version": "1.26.4",
+          "bytes": 71601382
+        },
+        {
+          "name": "pandas",
+          "version": "3.0.1",
+          "bytes": 67452168
+        },
+        {
+          "name": "plotly",
+          "version": "6.5.2",
+          "bytes": 61609925
+        },
+        {
+          "name": "onnxruntime-directml",
+          "version": "1.23.0",
+          "bytes": 57709562
+        },
+        {
+          "name": "scikit-learn",
+          "version": "1.8.0",
+          "bytes": 42729849
+        },
+        {
+          "name": "onnx",
+          "version": "1.20.1",
+          "bytes": 35913387
+        },
+        {
+          "name": "matplotlib",
+          "version": "3.10.8",
+          "bytes": 30934543
+        },
+        {
+          "name": "torchvision",
+          "version": "0.16.2+cu118",
+          "bytes": 29922360
+        },
+        {
+          "name": "opencv-python",
+          "version": "4.13.0.90",
+          "bytes": 28789132
+        },
+        {
+          "name": "streamlit",
+          "version": "1.53.0",
+          "bytes": 27517720
+        },
+        {
+          "name": "scikit-image",
+          "version": "0.26.0",
+          "bytes": 23977944
+        },
+        {
+          "name": "torchaudio",
+          "version": "2.1.2+cu118",
+          "bytes": 19550382
+        },
+        {
+          "name": "networkx",
+          "version": "3.6.1",
+          "bytes": 16590391
+        },
+        {
+          "name": "fonttools",
+          "version": "4.61.1",
+          "bytes": 16455706
+        },
+        {
+          "name": "pillow",
+          "version": "12.0.0",
+          "bytes": 15853408
+        },
+        {
+          "name": "pydeck",
+          "version": "0.9.1",
+          "bytes": 14564660
+        },
+        {
+          "name": "grpcio",
+          "version": "1.76.0",
+          "bytes": 12006332
+        },
+        {
+          "name": "tensorboard",
+          "version": "2.20.0",
+          "bytes": 11100786
+        },
+        {
+          "name": "pip",
+          "version": "25.3",
+          "bytes": 10657999
+        },
+        {
+          "name": "altair",
+          "version": "6.0.0",
+          "bytes": 9914147
+        },
+        {
+          "name": "polars",
+          "version": "1.37.1",
+          "bytes": 8481911
+        },
+        {
+          "name": "Pygments",
+          "version": "2.19.2",
+          "bytes": 8437665
+        },
+        {
+          "name": "setuptools",
+          "version": "65.5.0",
+          "bytes": 8038723
+        },
+        {
+          "name": "ultralytics",
+          "version": "8.4.14",
+          "bytes": 7669567
+        },
+        {
+          "name": "pydantic_core",
+          "version": "2.41.5",
+          "bytes": 5795037
+        },
+        {
+          "name": "mpmath",
+          "version": "1.3.0",
+          "bytes": 4869443
+        },
+        {
+          "name": "narwhals",
+          "version": "2.15.0",
+          "bytes": 4495356
+        },
+        {
+          "name": "black",
+          "version": "26.1.0",
+          "bytes": 4454273
+        },
+        {
+          "name": "tornado",
+          "version": "6.5.4",
+          "bytes": 4105574
+        },
+        {
+          "name": "pydantic",
+          "version": "2.12.5",
+          "bytes": 3914827
+        },
+        {
+          "name": "albumentations",
+          "version": "2.0.8",
+          "bytes": 3608548
+        },
+        {
+          "name": "pytest",
+          "version": "9.0.2",
+          "bytes": 3095747
+        },
+        {
+          "name": "protobuf",
+          "version": "6.33.4",
+          "bytes": 2622793
+        },
+        {
+          "name": "ImageIO",
+          "version": "2.37.2",
+          "bytes": 2538608
+        },
+        {
+          "name": "seaborn",
+          "version": "0.13.2",
+          "bytes": 2324967
+        },
+        {
+          "name": "tifffile",
+          "version": "2026.1.14",
+          "bytes": 2136502
+        },
+        {
+          "name": "joblib",
+          "version": "1.5.3",
+          "bytes": 2108249
+        },
+        {
+          "name": "fsspec",
+          "version": "2025.12.0",
+          "bytes": 1785608
+        },
+        {
+          "name": "Werkzeug",
+          "version": "3.1.5",
+          "bytes": 1756124
+        },
+        {
+          "name": "onnxslim",
+          "version": "0.1.82",
+          "bytes": 1487760
+        },
+        {
+          "name": "GitPython",
+          "version": "3.1.46",
+          "bytes": 1468630
+        },
+        {
+          "name": "websockets",
+          "version": "16.0",
+          "bytes": 1365192
+        },
+        {
+          "name": "fastapi",
+          "version": "0.128.0",
+          "bytes": 1239031
+        },
+        {
+          "name": "Jinja2",
+          "version": "3.1.6",
+          "bytes": 1215261
+        },
+        {
+          "name": "anyio",
+          "version": "4.12.1",
+          "bytes": 1159535
+        },
+        {
+          "name": "pytz",
+          "version": "2025.2",
+          "bytes": 1087186
+        },
+        {
+          "name": "absl-py",
+          "version": "2.3.1",
+          "bytes": 1046295
+        },
+        {
+          "name": "pyparsing",
+          "version": "3.3.1",
+          "bytes": 1038067
+        },
+        {
+          "name": "jsonschema",
+          "version": "4.26.0",
+          "bytes": 1010536
+        },
+        {
+          "name": "ml_dtypes",
+          "version": "0.5.4",
+          "bytes": 916615
+        },
+        {
+          "name": "urllib3",
+          "version": "1.26.13",
+          "bytes": 904279
+        },
+        {
+          "name": "click",
+          "version": "8.3.1",
+          "bytes": 871691
+        },
+        {
+          "name": "psutil",
+          "version": "7.2.1",
+          "bytes": 859918
+        },
+        {
+          "name": "watchfiles",
+          "version": "1.1.1",
+          "bytes": 799767
+        },
+        {
+          "name": "python-dateutil",
+          "version": "2.9.0.post0",
+          "bytes": 766459
+        },
+        {
+          "name": "pyflakes",
+          "version": "3.4.0",
+          "bytes": 761691
+        },
+        {
+          "name": "PyYAML",
+          "version": "6.0.3",
+          "bytes": 760630
+        },
+        {
+          "name": "contourpy",
+          "version": "1.3.3",
+          "bytes": 754627
+        },
+        {
+          "name": "Markdown",
+          "version": "3.10",
+          "bytes": 742468
+        },
+        {
+          "name": "pyreadline3",
+          "version": "3.5.4",
+          "bytes": 718160
+        },
+        {
+          "name": "gunicorn",
+          "version": "23.0.0",
+          "bytes": 674517
+        },
+        {
+          "name": "humanfriendly",
+          "version": "10.0",
+          "bytes": 664023
+        },
+        {
+          "name": "starlette",
+          "version": "0.50.0",
+          "bytes": 652600
+        },
+        {
+          "name": "rpds-py",
+          "version": "0.30.0",
+          "bytes": 621624
+        },
+        {
+          "name": "tzdata",
+          "version": "2025.3",
+          "bytes": 591304
+        },
+        {
+          "name": "watchdog",
+          "version": "6.0.0",
+          "bytes": 565604
+        },
+        {
+          "name": "uvicorn",
+          "version": "0.40.0",
+          "bytes": 537319
+        },
+        {
+          "name": "idna",
+          "version": "3.4",
+          "bytes": 515435
+        },
+        {
+          "name": "packaging",
+          "version": "25.0",
+          "bytes": 494629
+        },
+        {
+          "name": "attrs",
+          "version": "25.4.0",
+          "bytes": 458756
+        },
+        {
+          "name": "tqdm",
+          "version": "4.67.1",
+          "bytes": 457299
+        },
+        {
+          "name": "requests",
+          "version": "2.28.1",
+          "bytes": 420213
+        },
+        {
+          "name": "stringzilla",
+          "version": "4.6.0",
+          "bytes": 412865
+        },
+        {
+          "name": "gitdb",
+          "version": "4.0.12",
+          "bytes": 409738
+        },
+        {
+          "name": "flake8",
+          "version": "7.3.0",
+          "bytes": 386726
+        },
+        {
+          "name": "typing_extensions",
+          "version": "4.15.0",
+          "bytes": 357762
+        },
+        {
+          "name": "waitress",
+          "version": "3.0.2",
+          "bytes": 351066
+        },
+        {
+          "name": "pytokens",
+          "version": "0.4.0",
+          "bytes": 333565
+        },
+        {
+          "name": "pathspec",
+          "version": "1.0.3",
+          "bytes": 306403
+        },
+        {
+          "name": "coloredlogs",
+          "version": "15.0.1",
+          "bytes": 302567
+        },
+        {
+          "name": "certifi",
+          "version": "2022.12.7",
+          "bytes": 289283
+        },
+        {
+          "name": "charset-normalizer",
+          "version": "2.1.1",
+          "bytes": 288709
+        },
+        {
+          "name": "referencing",
+          "version": "0.37.0",
+          "bytes": 284136
+        },
+        {
+          "name": "grad-cam",
+          "version": "1.5.5",
+          "bytes": 266260
+        },
+        {
+          "name": "simsimd",
+          "version": "6.5.12",
+          "bytes": 255223
+        },
+        {
+          "name": "flatbuffers",
+          "version": "25.12.19",
+          "bytes": 228647
+        },
+        {
+          "name": "pycodestyle",
+          "version": "2.14.0",
+          "bytes": 226802
+        },
+        {
+          "name": "httptools",
+          "version": "0.7.1",
+          "bytes": 215543
+        },
+        {
+          "name": "opencv-python-headless",
+          "version": "4.13.0.90",
+          "bytes": 207540
+        },
+        {
+          "name": "h11",
+          "version": "0.16.0",
+          "bytes": 195884
+        },
+        {
+          "name": "tenacity",
+          "version": "9.1.2",
+          "bytes": 187474
+        },
+        {
+          "name": "kiwisolver",
+          "version": "1.4.9",
+          "bytes": 184547
+        },
+        {
+          "name": "colorama",
+          "version": "0.4.6",
+          "bytes": 179379
+        },
+        {
+          "name": "python-multipart",
+          "version": "0.0.21",
+          "bytes": 177546
+        },
+        {
+          "name": "platformdirs",
+          "version": "4.5.1",
+          "bytes": 174937
+        },
+        {
+          "name": "smmap",
+          "version": "5.0.2",
+          "bytes": 149389
+        },
+        {
+          "name": "pluggy",
+          "version": "1.6.0",
+          "bytes": 144121
+        },
+        {
+          "name": "albucore",
+          "version": "0.0.24",
+          "bytes": 141630
+        },
+        {
+          "name": "ultralytics-thop",
+          "version": "2.0.18",
+          "bytes": 136548
+        },
+        {
+          "name": "threadpoolctl",
+          "version": "3.6.0",
+          "bytes": 131440
+        },
+        {
+          "name": "toml",
+          "version": "0.10.2",
+          "bytes": 130506
+        },
+        {
+          "name": "cachetools",
+          "version": "6.2.4",
+          "bytes": 115234
+        },
+        {
+          "name": "python-dotenv",
+          "version": "1.2.1",
+          "bytes": 112312
+        },
+        {
+          "name": "filelock",
+          "version": "3.20.0",
+          "bytes": 95038
+        },
+        {
+          "name": "typing-inspection",
+          "version": "0.4.2",
+          "bytes": 90469
+        },
+        {
+          "name": "six",
+          "version": "1.17.0",
+          "bytes": 84680
+        },
+        {
+          "name": "annotated-types",
+          "version": "0.7.0",
+          "bytes": 73297
+        },
+        {
+          "name": "ttach",
+          "version": "0.0.3",
+          "bytes": 72266
+        },
+        {
+          "name": "MarkupSafe",
+          "version": "2.1.5",
+          "bytes": 65176
+        },
+        {
+          "name": "lazy_loader",
+          "version": "0.4",
+          "bytes": 55648
+        },
+        {
+          "name": "jsonschema-specifications",
+          "version": "2025.9.1",
+          "bytes": 52408
+        },
+        {
+          "name": "blinker",
+          "version": "1.9.0",
+          "bytes": 52085
+        },
+        {
+          "name": "cycler",
+          "version": "0.12.1",
+          "bytes": 48408
+        },
+        {
+          "name": "iniconfig",
+          "version": "2.3.0",
+          "bytes": 39370
+        },
+        {
+          "name": "mccabe",
+          "version": "0.7.0",
+          "bytes": 38306
+        },
+        {
+          "name": "mypy_extensions",
+          "version": "1.1.0",
+          "bytes": 22447
+        },
+        {
+          "name": "annotated-doc",
+          "version": "0.0.4",
+          "bytes": 12077
+        },
+        {
+          "name": "tensorboard-data-server",
+          "version": "0.7.2",
+          "bytes": 4119
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "inference": "E:\\graduation_project\\Mask-Wearing-Detection\\.venv-inference",
+    "full": "E:\\graduation_project\\Mask-Wearing-Detection\\.venv",
+    "inferenceMiB": 296.9,
+    "fullMiB": 6456.36,
+    "removedMiB": 6159.46,
+    "ratio": 21.75,
+    "distributionsInference": 35,
+    "distributionsFull": 125
+  },
+  "heavyPackagesOnlyInFull": [
+    {
+      "name": "torch",
+      "version": "2.1.2+cu118",
+      "bytes": 5198986658
+    },
+    {
+      "name": "scipy",
+      "version": "1.17.0",
+      "bytes": 138095971
+    },
+    {
+      "name": "pandas",
+      "version": "3.0.1",
+      "bytes": 67452168
+    },
+    {
+      "name": "plotly",
+      "version": "6.5.2",
+      "bytes": 61609925
+    },
+    {
+      "name": "scikit-learn",
+      "version": "1.8.0",
+      "bytes": 42729849
+    },
+    {
+      "name": "onnx",
+      "version": "1.20.1",
+      "bytes": 35913387
+    },
+    {
+      "name": "matplotlib",
+      "version": "3.10.8",
+      "bytes": 30934543
+    },
+    {
+      "name": "torchvision",
+      "version": "0.16.2+cu118",
+      "bytes": 29922360
+    },
+    {
+      "name": "streamlit",
+      "version": "1.53.0",
+      "bytes": 27517720
+    },
+    {
+      "name": "scikit-image",
+      "version": "0.26.0",
+      "bytes": 23977944
+    },
+    {
+      "name": "torchaudio",
+      "version": "2.1.2+cu118",
+      "bytes": 19550382
+    },
+    {
+      "name": "tensorboard",
+      "version": "2.20.0",
+      "bytes": 11100786
+    },
+    {
+      "name": "ultralytics",
+      "version": "8.4.14",
+      "bytes": 7669567
+    },
+    {
+      "name": "albumentations",
+      "version": "2.0.8",
+      "bytes": 3608548
+    },
+    {
+      "name": "seaborn",
+      "version": "0.13.2",
+      "bytes": 2324967
+    },
+    {
+      "name": "onnxslim",
+      "version": "0.1.82",
+      "bytes": 1487760
+    },
+    {
+      "name": "grad-cam",
+      "version": "1.5.5",
+      "bytes": 266260
+    },
+    {
+      "name": "ultralytics-thop",
+      "version": "2.0.18",
+      "bytes": 136548
+    },
+    {
+      "name": "tensorboard-data-server",
+      "version": "0.7.2",
+      "bytes": 4119
+    }
+  ]
+}

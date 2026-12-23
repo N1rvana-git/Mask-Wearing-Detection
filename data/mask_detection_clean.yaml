@@ -1,0 +1,9 @@
+path: E:/graduation_project/all-maskdataset/combined_v3
+train: images/train
+val: images/val
+test: images/test
+nc: 3
+names:
+- R_mask
+- W_mask
+- N_mask

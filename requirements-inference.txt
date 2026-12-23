@@ -1,0 +1,22 @@
+# Phase 5 - cloud fallback inference runtime (WeChat mini-program backend).
+#
+# Hard rule: this file must NEVER contain torch / torchvision / torchaudio /
+# ultralytics / onnxslim. The service only needs ONNX Runtime + OpenCV + the
+# FastAPI stack. The PyTorch training/export stack lives in
+# requirements-train.txt.
+#
+# The backend degrades gracefully when torch is absent: ModelLoader keeps an
+# ONNX-only path (see backend/utils/model_loader.py) using NumPy/OpenCV.
+fastapi>=0.110.0,<1.0.0
+uvicorn[standard]>=0.23.0,<1.0.0
+python-multipart>=0.0.7,<1.0.0
+requests>=2.25.0,<3.0.0
+pydantic>=2.0.0,<3.0.0
+
+# Inference runtime: ONNX only (CPU wheels; swap for onnxruntime-gpu on a GPU host).
+onnxruntime>=1.15.0,<2.0.0
+
+# Image decoding / NMS. Headless OpenCV avoids libGL/X11 in the container.
+numpy>=1.21.0,<3.0.0
+opencv-python-headless>=4.8.0,<6.0.0
+Pillow>=8.0.0,<14.0.0

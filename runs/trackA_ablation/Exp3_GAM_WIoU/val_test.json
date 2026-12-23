@@ -1,0 +1,47 @@
+{
+  "exp": 3,
+  "group": "Exp3_GAM_WIoU",
+  "best_pt_sha256": "6e8c0483065d539fb0a6f53a542f115c5a212816c8f4adc9f4e6443f484ffeda",
+  "best_pt_mtime": "2026-12-20T05:23:30.168883+08:00",
+  "split": "test",
+  "imgsz": 640,
+  "batch": 8,
+  "device": "0",
+  "data_yaml": "E:\\graduation_project\\Mask-Wearing-Detection\\data\\mask_detection_clean.yaml",
+  "images": 1046,
+  "labels": 1046,
+  "all": {
+    "precision": 0.8731834253608349,
+    "recall": 0.7717348932401776,
+    "mAP50": 0.8565182433221509,
+    "mAP50-95": 0.46792337641668486
+  },
+  "per_class": {
+    "R_mask": {
+      "precision": 0.9535022557108969,
+      "recall": 0.94554108894017,
+      "mAP50": 0.9695509946059808,
+      "mAP50-95": 0.5499378779013787
+    },
+    "W_mask": {
+      "precision": 0.7881653355956962,
+      "recall": 0.5987414729098268,
+      "mAP50": 0.7317575097973478,
+      "mAP50-95": 0.40173499334918394
+    },
+    "N_mask": {
+      "precision": 0.8778826847759114,
+      "recall": 0.770922117870536,
+      "mAP50": 0.8682462255631244,
+      "mAP50-95": 0.4520972579994916
+    }
+  },
+  "plots": [
+    "val_test/confusion_matrix.png",
+    "val_test/BoxPR_curve.png",
+    "val_test/BoxF1_curve.png",
+    "val_test/BoxP_curve.png",
+    "val_test/BoxR_curve.png",
+    "val_test/confusion_matrix_normalized.png"
+  ]
+}

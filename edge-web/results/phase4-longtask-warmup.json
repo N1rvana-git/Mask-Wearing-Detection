@@ -1,0 +1,32 @@
+{
+  "first": {
+    "label": "first-webgpu-start",
+    "longTasks": {
+      "supported": true,
+      "count": 0,
+      "totalMs": 0,
+      "maxMs": 0,
+      "recentMs": []
+    },
+    "results": 35
+  },
+  "second": {
+    "label": "second-webgpu-start",
+    "longTasks": {
+      "supported": true,
+      "count": 1,
+      "totalMs": 1286,
+      "maxMs": 1286,
+      "recentMs": [
+        1286
+      ]
+    },
+    "results": 30
+  },
+  "allLongTasks": [
+    {
+      "start": 9390,
+      "duration": 1286
+    }
+  ]
+}

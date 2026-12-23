@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-23T14:08:07.720855+08:00",
+  "image": {
+    "filename": "sample.jpg",
+    "original_path": "data/combined_dataset/images/val/m1_13_Interview_Interview_On_Location_13_1014.jpg",
+    "width": 1024,
+    "height": 930,
+    "sha256": "a4a893e10944124ecf2d809fb521ba1251bb60866b4a95cc1e91f75b58c1af1b"
+  },
+  "preprocess": {
+    "mode": "letterbox",
+    "input_size": [
+      640,
+      640
+    ],
+    "pad_value": 114,
+    "scale": 0.625,
+    "pad_x": 0.0,
+    "pad_y": 29.5,
+    "left": 0,
+    "top": 29,
+    "color_order": "RGB",
+    "normalize": "/255.0 -> [0,1]",
+    "tensor_shape": [
+      1,
+      3,
+      640,
+      640
+    ],
+    "tensor_dtype": "float32",
+    "tensor_mean": 0.46325257,
+    "tensor_std": 0.26387277,
+    "tensor_first10": [
+      0.44705883,
+      0.44705883,
+      0.44705883,
+      0.44705883,
+      0.44705883,
+      0.44705883,
+      0.44705883,
+      0.44705883,
+      0.44705883,
+      0.44705883
+    ],
+    "notes": "letterbox: r = min(640/w, 640/h); new_w=round(w*r), new_h=round(h*r); left=int(round((640-new_w)/2 - 0.1)), top=int(round((640-new_h)/2 - 0.1)); canvas filled with 114 then resize(dst, INTER_LINEAR) pasted at (left, top)"
+  },
+  "postprocess": {
+    "conf_threshold": 0.5,
+    "iou_threshold": 0.45,
+    "max_det": 300,
+    "class_agnostic_nms": true,
+    "nms_backend_alignment": "cv2.dnn.NMSBoxes (backend/api/detection.py) is class-agnostic -> matched",
+    "class_names": [
+      "R_mask",
+      "W_mask",
+      "N_mask"
+    ],
+    "box_format": "xyxy in original image pixels (float, clipped to [0,width]/[0,height])",
+    "decode": "raw [1,7,8400] -> transpose -> [8400,7]; scores=sigmoid already applied; conf=max(class scores); class=argmax(class scores); letterbox inverse: x=(x_640-left)/scale, clipped"
+  },
+  "models": {
+    "fp32_sim": {
+      "file": "artifacts/edge/yolo11n_mask_fp32_sim.onnx",
+      "sha256": "dce739e92f972ee952beb0f76d51e3037972052d8933e47d0238da699c5056e0",
+      "bytes": 10605716,
+      "raw_output_shape": [
+        1,
+        7,
+        8400
+      ],
+      "raw_output_dtype": "float32",
+      "raw_output_stats": {
+        "min": 0.0,
+        "max": 637.814758,
+        "mean": 109.615913
+      },
+      "detections": [
+        {
+          "bbox": [
+            479.107,
+            513.0632,
+            892.1383,
+            912.8182
+          ],
+          "confidence": 0.855004,
+          "class_id": 0,
+          "class_name": "R_mask"
+        },
+        {
+          "bbox": [
+            85.5928,
+            715.9554,
+            292.3371,
+            913.8071
+          ],
+          "confidence": 0.740726,
+          "class_id": 0,
+          "class_name": "R_mask"
+        },
+        {
+          "bbox": [
+            654.9681,
+            106.8639,
+            802.3055,
+            272.0881
+          ],
+          "confidence": 0.591163,
+          "class_id": 2,
+          "class_name": "N_mask"
+        },
+        {
+          "bbox": [
+            148.5014,
+            397.0189,
+            238.1799,
+            509.9776
+          ],
+          "confidence": 0.52565,
+          "class_id": 0,
+          "class_name": "R_mask"
+        }
+      ]
+    },
+    "fp16": {
+      "file": "artifacts/edge/yolo11n_mask_fp16.onnx",
+      "sha256": "a924abcf0bc5aeddc8db3fbc62c1f4dbd6fd706c4d8ae39e0c920fec52a12bb4",
+      "bytes": 5336396,
+      "raw_output_shape": [
+        1,
+        7,
+        8400
+      ],
+      "raw_output_dtype": "float32",
+      "raw_output_stats": {
+        "min": 0.0,
+        "max": 638.0,
+        "mean": 109.632973
+      },
+      "detections": [
+        {
+          "bbox": [
+            479.2,
+            512.8,
+            892.0,
+            912.8
+          ],
+          "confidence": 0.85498,
+          "class_id": 0,
+          "class_name": "R_mask"
+        },
+        {
+          "bbox": [
+            85.7,
+            716.25,
+            292.3,
+            914.15
+          ],
+          "confidence": 0.741699,
+          "class_id": 0,
+          "class_name": "R_mask"
+        },
+        {
+          "bbox": [
+            655.15,
+            106.8,
+            802.45,
+            272.0
+          ],
+          "confidence": 0.587891,
+          "class_id": 2,
+          "class_name": "N_mask"
+        },
+        {
+          "bbox": [
+            148.5,
+            397.1,
+            238.1,
+            510.1
+          ],
+          "confidence": 0.530273,
+          "class_id": 0,
+          "class_name": "R_mask"
+        }
+      ]
+    },
+    "int8_qdq": {
+      "file": "artifacts/edge/yolo11n_mask_int8_qdq.onnx",
+      "sha256": "aed7223c13b7f4033e2531a80fdcf75fab5ac658499764a5db5b163fa1b46dcf",
+      "bytes": 4453237,
+      "raw_output_shape": [
+        1,
+        7,
+        8400
+      ],
+      "raw_output_dtype": "float32",
+      "raw_output_stats": {
+        "min": 0.0,
+        "max": 637.713013,
+        "mean": 110.231247
+      },
+      "detections": [
+        {
+          "bbox": [
+            478.5975,
+            512.2277,
+            891.4482,
+            915.535
+          ],
+          "confidence": 0.873587,
+          "class_id": 0,
+          "class_name": "R_mask"
+        },
+        {
+          "bbox": [
+            87.9676,
+            705.9752,
+            292.4476,
+            915.8564
+          ],
+          "confidence": 0.760968,
+          "class_id": 0,
+          "class_name": "R_mask"
+        },
+        {
+          "bbox": [
+            149.0119,
+            396.1911,
+            237.1888,
+            510.6183
+          ],
+          "confidence": 0.677714,
+          "class_id": 0,
+          "class_name": "R_mask"
+        },
+        {
+          "bbox": [
+            654.2557,
+            104.6146,
+            801.9188,
+            272.4066
+          ],
+          "confidence": 0.5049,
+          "class_id": 2,
+          "class_name": "N_mask"
+        }
+      ]
+    }
+  },
+  "documented_deltas": {
+    "fp16": {
+      "reference_boxes": 19,
+      "candidate_boxes": 19,
+      "matched_boxes": 19,
+      "match_rate": 1.0,
+      "mean_iou": 0.9978891280876898,
+      "min_iou": 0.9940233702597375,
+      "max_coord_dev_px": 0.3672000000000253,
+      "max_center_dev_px": 0.31875000000002274,
+      "max_conf_dev": 0.004623000000000044,
+      "class_mismatch": 0,
+      "only_in_reference": 0,
+      "only_in_candidate": 0
+    },
+    "int8_qdq": {
+      "reference_boxes": 19,
+      "candidate_boxes": 19,
+      "matched_boxes": 19,
+      "match_rate": 1.0,
+      "mean_iou": 0.9717097946917199,
+      "min_iou": 0.9319714172310415,
+      "max_coord_dev_px": 9.980200000000082,
+      "max_center_dev_px": 3.9654500000000326,
+      "max_conf_dev": 0.1520640000000001,
+      "class_mismatch": 0,
+      "only_in_reference": 0,
+      "only_in_candidate": 0
+    }
+  }
+}

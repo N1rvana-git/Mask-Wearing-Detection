@@ -1,0 +1,22 @@
+[
+  {
+    "exp": 0,
+    "name": "Exp0_Baseline",
+    "onnx": "E:\\graduation_project\\Mask-Wearing-Detection\\runs\\trackA_ablation\\onnx\\Exp0_Baseline.onnx",
+    "size_mib": 10.111979484558105,
+    "median_ms": 75.74489992111921,
+    "mean_ms": 78.72671996010467,
+    "p90_ms": 83.53429986163974,
+    "runs": 20
+  },
+  {
+    "exp": 2,
+    "name": "Exp2_GAM",
+    "onnx": "E:\\graduation_project\\Mask-Wearing-Detection\\runs\\trackA_ablation\\onnx\\Exp2_GAM.onnx",
+    "size_mib": 16.366984367370605,
+    "median_ms": 79.68185003846884,
+    "mean_ms": 81.21459502726793,
+    "p90_ms": 89.82200012542307,
+    "runs": 20
+  }
+]

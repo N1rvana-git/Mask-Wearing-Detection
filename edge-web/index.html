@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>Phase 4 · 实时口罩佩戴检测（Worker 零阻塞管线）</title>
+    <link rel="stylesheet" href="/src/app/app.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="titles">
+        <h1>Phase 4 · 实时口罩佩戴检测</h1>
+        <p class="subtitle">
+          Web Worker 推理 · OffscreenCanvas 640×640 · 60 FPS 覆盖层 · Latest-Frame-Only 背压
+        </p>
+      </div>
+      <nav class="topnav">
+        <a href="/harness.html">Phase 3 黄金基准核验 →</a>
+      </nav>
+    </header>
+
+    <main class="layout">
+      <section class="stage-column">
+        <div class="viewport" id="viewport">
+          <video id="video" class="layer" playsinline autoplay muted></video>
+          <img id="still" class="layer" alt="图片输入预览" hidden />
+          <canvas id="synthetic-preview" class="layer" width="640" height="480" hidden></canvas>
+          <canvas id="overlay" class="overlay" aria-hidden="true"></canvas>
+          <div class="placeholder" id="placeholder">选择输入源后点击「开始检测」</div>
+        </div>
+
+        <div class="controls">
+          <div class="control-row">
+            <label class="field">
+              <span>推理后端</span>
+              <select id="backend">
+                <option value="auto">Auto（WebGPU 优先，失败降级 WASM）</option>
+                <option value="webgpu">强制 WebGPU + FP16</option>
+                <option value="wasm">强制 WASM + FP32_sim</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>摄像头</span>
+              <select id="facing">
+                <option value="user">前置</option>
+                <option value="environment">后置</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>分辨率</span>
+              <select id="resolution">
+                <option value="640x480">640 × 480</option>
+                <option value="1280x720">1280 × 720</option>
+              </select>
+            </label>
+            <label class="checkbox"><input type="checkbox" id="mirror" /> 前置镜像</label>
+            <span class="spacer"></span>
+            <button id="btn-start" type="button" class="primary">开始检测</button>
+            <button id="btn-stop" type="button" disabled>停止并释放</button>
+          </div>
+
+          <div class="control-row">
+            <span class="field-label">输入源</span>
+            <button id="btn-camera" type="button" data-active="true">摄像头</button>
+            <button id="btn-synthetic" type="button">合成测试流 30fps</button>
+            <button id="btn-sample" type="button">黄金样本</button>
+            <button id="btn-image" type="button">本地图片</button>
+            <button id="btn-video" type="button">本地视频</button>
+            <input id="file-image" type="file" accept="image/*" hidden />
+            <input id="file-video" type="file" accept="video/*" hidden />
+          </div>
+
+          <div class="stage-row">
+            <span class="stage-name" id="stage-name" data-stage="idle">空闲</span>
+            <progress id="stage-progress" max="100" value="0"></progress>
+            <span class="stage-percent" id="stage-percent"></span>
+            <span class="stage-message" id="stage-message">等待启动</span>
+          </div>
+          <div class="error-banner" id="error-banner" hidden></div>
+        </div>
+      </section>
+
+      <aside class="hud">
+        <h2>性能诊断 HUD</h2>
+        <div class="legend">
+          <span><i style="background: #22c55e"></i>R_mask 规范佩戴</span>
+          <span><i style="background: #f59e0b"></i>W_mask 佩戴不规范</span>
+          <span><i style="background: #ef4444"></i>N_mask 未佩戴</span>
+        </div>
+        <dl class="hud-grid">
+          <dt>推理后端</dt>
+          <dd id="hud-backend">—</dd>
+          <dt>模型</dt>
+          <dd id="hud-model">—</dd>
+          <dt>初始化</dt>
+          <dd id="hud-init">—</dd>
+          <dt>GPU adapter</dt>
+          <dd id="hud-adapter">—</dd>
+          <dt>Worker COI</dt>
+          <dd id="hud-coi">—</dd>
+          <dt>WASM 线程</dt>
+          <dd id="hud-threads">—</dd>
+
+          <dt>预处理</dt>
+          <dd id="hud-pre">—</dd>
+          <dt>推理</dt>
+          <dd id="hud-infer">—</dd>
+          <dt>后处理</dt>
+          <dd id="hud-post">—</dd>
+          <dt>端到端延迟</dt>
+          <dd id="hud-e2e">—</dd>
+
+          <dt>推理吞吐</dt>
+          <dd id="hud-infer-fps" class="accent">—</dd>
+          <dt>UI FPS</dt>
+          <dd id="hud-ui-fps" class="accent">—</dd>
+          <dt>rAF 帧间隔 P95</dt>
+          <dd id="hud-raf-p95">—</dd>
+          <dt>主线程 longtask</dt>
+          <dd id="hud-longtasks">—</dd>
+
+          <dt>背压丢帧</dt>
+          <dd id="hud-dropped" class="warn">—</dd>
+          <dt>已发送帧</dt>
+          <dd id="hud-sent">—</dd>
+          <dt>已完成推理</dt>
+          <dd id="hud-results">—</dd>
+          <dt>队列深度</dt>
+          <dd id="hud-queue">—</dd>
+
+          <dt>当前检测框</dt>
+          <dd id="hud-detections">—</dd>
+          <dt>JS 堆占用</dt>
+          <dd id="hud-heap">—</dd>
+          <dt>插值设置</dt>
+          <dd id="hud-smoothing">—</dd>
+        </dl>
+        <p class="hud-note">
+          推理吞吐 = 1 秒滑动窗口内完成的结果数（不是 1/inferenceTime）；UI FPS 来自 rAF。
+          强制 WASM 时推理约 160 ms/帧，但主线程 UI 仍保持 60 FPS，丢失的帧会计入「背压丢帧」。
+        </p>
+      </aside>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,599 @@
+{
+  "source": {
+    "path": "artifacts/source/best.pt",
+    "bytes": 5482387,
+    "sha256": "dbb2b48de600c259066c0e2708ecf60c4267f3c431e4b992bf40b66f075f3d9a"
+  },
+  "environment": {
+    "onnxslim": "0.1.99",
+    "onnxconverter_common": "1.16.0",
+    "onnxruntime": "1.23.2",
+    "onnx": "1.23.2"
+  },
+  "models": {
+    "fp32_sim": {
+      "path": "artifacts\\edge\\yolo11n_mask_fp32_sim.onnx",
+      "bytes": 10605716,
+      "size_mb": 10.606,
+      "sha256": "dce739e92f972ee952beb0f76d51e3037972052d8933e47d0238da699c5056e0",
+      "opset": [
+        [
+          "ai.onnx",
+          17
+        ]
+      ],
+      "ir_version": 8,
+      "node_count": 318,
+      "initializer_count": 196,
+      "op_count": 15,
+      "ops": {
+        "Conv": 88,
+        "Mul": 78,
+        "Sigmoid": 77,
+        "Concat": 21,
+        "Add": 16,
+        "Reshape": 11,
+        "Split": 10,
+        "MaxPool": 3,
+        "Transpose": 3,
+        "MatMul": 2,
+        "Resize": 2,
+        "Slice": 2,
+        "Softmax": 2,
+        "Sub": 2,
+        "Div": 1
+      },
+      "io": [
+        {
+          "name": "images",
+          "elem_type": 1,
+          "dtype": "float32",
+          "shape": [
+            1,
+            3,
+            640,
+            640
+          ]
+        },
+        {
+          "name": "output0",
+          "elem_type": 1,
+          "dtype": "float32",
+          "shape": [
+            1,
+            7,
+            8400
+          ]
+        }
+      ],
+      "validation": {
+        "checker": "PASS",
+        "ort_session": "OK",
+        "inputs": [
+          {
+            "name": "images",
+            "dtype": "tensor(float)",
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "output0",
+            "dtype": "tensor(float)",
+            "shape": [
+              1,
+              7,
+              8400
+            ]
+          }
+        ],
+        "smoke_shape": [
+          1,
+          7,
+          8400
+        ],
+        "smoke_dtype": "float32",
+        "smoke_finite": true,
+        "float32_io": true
+      },
+      "export_args": {
+        "imgsz": 640,
+        "opset": 17,
+        "simplify": true,
+        "dynamic": false,
+        "batch": 1,
+        "half": false,
+        "nms": false,
+        "source": "artifacts/source/best.pt"
+      }
+    },
+    "fp16": {
+      "path": "artifacts\\edge\\yolo11n_mask_fp16.onnx",
+      "bytes": 5336396,
+      "size_mb": 5.336,
+      "sha256": "a924abcf0bc5aeddc8db3fbc62c1f4dbd6fd706c4d8ae39e0c920fec52a12bb4",
+      "opset": [
+        [
+          "ai.onnx",
+          17
+        ]
+      ],
+      "ir_version": 8,
+      "node_count": 324,
+      "initializer_count": 196,
+      "op_count": 16,
+      "ops": {
+        "Conv": 88,
+        "Mul": 78,
+        "Sigmoid": 77,
+        "Concat": 21,
+        "Add": 16,
+        "Reshape": 11,
+        "Split": 10,
+        "Cast": 6,
+        "MaxPool": 3,
+        "Transpose": 3,
+        "MatMul": 2,
+        "Resize": 2,
+        "Slice": 2,
+        "Softmax": 2,
+        "Sub": 2,
+        "Div": 1
+      },
+      "io": [
+        {
+          "name": "images",
+          "elem_type": 1,
+          "dtype": "float32",
+          "shape": [
+            1,
+            3,
+            640,
+            640
+          ]
+        },
+        {
+          "name": "output0",
+          "elem_type": 1,
+          "dtype": "float32",
+          "shape": [
+            1,
+            7,
+            8400
+          ]
+        }
+      ],
+      "validation": {
+        "checker": "PASS",
+        "ort_session": "OK",
+        "inputs": [
+          {
+            "name": "images",
+            "dtype": "tensor(float)",
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "output0",
+            "dtype": "tensor(float)",
+            "shape": [
+              1,
+              7,
+              8400
+            ]
+          }
+        ],
+        "smoke_shape": [
+          1,
+          7,
+          8400
+        ],
+        "smoke_dtype": "float32",
+        "smoke_finite": true,
+        "float32_io": true
+      },
+      "block_stage": "none",
+      "blocked_nodes": [],
+      "blocked_count": 0,
+      "parity": {
+        "probe_images": 4,
+        "raw_max_abs_diff": 3.868896484375,
+        "max_center_dev_px": 0.31875000000002274,
+        "max_conf_dev": 0.004623000000000044,
+        "box_count_equal": true,
+        "accepted": true,
+        "per_image": [
+          {
+            "image": "m1_13_Interview_Interview_On_Location_13_1014.jpg",
+            "raw_max_abs_diff": 2.934967041015625,
+            "reference_boxes": 4,
+            "candidate_boxes": 4,
+            "reference_count": 4,
+            "candidate_count": 4,
+            "matched": 4,
+            "match_rate": 1.0,
+            "only_in_reference": 0,
+            "only_in_candidate": 0,
+            "class_mismatch": 0,
+            "mean_iou": 0.9971444636207073,
+            "min_iou": 0.9960889485740497,
+            "max_coord_dev_px": 0.342899999999986,
+            "max_center_dev_px": 0.31875000000002274,
+            "max_conf_dev": 0.004623000000000044
+          },
+          {
+            "image": "m1_13_Interview_Interview_On_Location_13_17.jpg",
+            "raw_max_abs_diff": 2.638427734375,
+            "reference_boxes": 1,
+            "candidate_boxes": 1,
+            "reference_count": 1,
+            "candidate_count": 1,
+            "matched": 1,
+            "match_rate": 1.0,
+            "only_in_reference": 0,
+            "only_in_candidate": 0,
+            "class_mismatch": 0,
+            "mean_iou": 0.9994456460650974,
+            "min_iou": 0.9994456460650974,
+            "max_coord_dev_px": 0.15280000000001337,
+            "max_center_dev_px": 0.08690000000001419,
+            "max_conf_dev": 0.0002750000000000252
+          },
+          {
+            "image": "m1_13_Interview_Interview_On_Location_13_510.jpg",
+            "raw_max_abs_diff": 2.5062103271484375,
+            "reference_boxes": 1,
+            "candidate_boxes": 1,
+            "reference_count": 1,
+            "candidate_count": 1,
+            "matched": 1,
+            "match_rate": 1.0,
+            "only_in_reference": 0,
+            "only_in_candidate": 0,
+            "class_mismatch": 0,
+            "mean_iou": 0.9974957019069273,
+            "min_iou": 0.9974957019069273,
+            "max_coord_dev_px": 0.3672000000000253,
+            "max_center_dev_px": 0.29225000000008095,
+            "max_conf_dev": 0.00019000000000002348
+          },
+          {
+            "image": "m1_13_Interview_Interview_On_Location_13_522.jpg",
+            "raw_max_abs_diff": 3.868896484375,
+            "reference_boxes": 1,
+            "candidate_boxes": 1,
+            "reference_count": 1,
+            "candidate_count": 1,
+            "matched": 1,
+            "match_rate": 1.0,
+            "only_in_reference": 0,
+            "only_in_candidate": 0,
+            "class_mismatch": 0,
+            "mean_iou": 0.9959488145038176,
+            "min_iou": 0.9959488145038176,
+            "max_coord_dev_px": 0.33150000000000546,
+            "max_center_dev_px": 0.30045000000006894,
+            "max_conf_dev": 3.399999999997849e-05
+          }
+        ]
+      },
+      "accepted": true,
+      "attempts": [
+        {
+          "stage": "none",
+          "accepted": true,
+          "blocked_count": 0,
+          "parity": {
+            "probe_images": 4,
+            "raw_max_abs_diff": 3.868896484375,
+            "max_center_dev_px": 0.31875000000002274,
+            "max_conf_dev": 0.004623000000000044,
+            "box_count_equal": true,
+            "accepted": true,
+            "per_image": [
+              {
+                "image": "m1_13_Interview_Interview_On_Location_13_1014.jpg",
+                "raw_max_abs_diff": 2.934967041015625,
+                "reference_boxes": 4,
+                "candidate_boxes": 4,
+                "reference_count": 4,
+                "candidate_count": 4,
+                "matched": 4,
+                "match_rate": 1.0,
+                "only_in_reference": 0,
+                "only_in_candidate": 0,
+                "class_mismatch": 0,
+                "mean_iou": 0.9971444636207073,
+                "min_iou": 0.9960889485740497,
+                "max_coord_dev_px": 0.342899999999986,
+                "max_center_dev_px": 0.31875000000002274,
+                "max_conf_dev": 0.004623000000000044
+              },
+              {
+                "image": "m1_13_Interview_Interview_On_Location_13_17.jpg",
+                "raw_max_abs_diff": 2.638427734375,
+                "reference_boxes": 1,
+                "candidate_boxes": 1,
+                "reference_count": 1,
+                "candidate_count": 1,
+                "matched": 1,
+                "match_rate": 1.0,
+                "only_in_reference": 0,
+                "only_in_candidate": 0,
+                "class_mismatch": 0,
+                "mean_iou": 0.9994456460650974,
+                "min_iou": 0.9994456460650974,
+                "max_coord_dev_px": 0.15280000000001337,
+                "max_center_dev_px": 0.08690000000001419,
+                "max_conf_dev": 0.0002750000000000252
+              },
+              {
+                "image": "m1_13_Interview_Interview_On_Location_13_510.jpg",
+                "raw_max_abs_diff": 2.5062103271484375,
+                "reference_boxes": 1,
+                "candidate_boxes": 1,
+                "reference_count": 1,
+                "candidate_count": 1,
+                "matched": 1,
+                "match_rate": 1.0,
+                "only_in_reference": 0,
+                "only_in_candidate": 0,
+                "class_mismatch": 0,
+                "mean_iou": 0.9974957019069273,
+                "min_iou": 0.9974957019069273,
+                "max_coord_dev_px": 0.3672000000000253,
+                "max_center_dev_px": 0.29225000000008095,
+                "max_conf_dev": 0.00019000000000002348
+              },
+              {
+                "image": "m1_13_Interview_Interview_On_Location_13_522.jpg",
+                "raw_max_abs_diff": 3.868896484375,
+                "reference_boxes": 1,
+                "candidate_boxes": 1,
+                "reference_count": 1,
+                "candidate_count": 1,
+                "matched": 1,
+                "match_rate": 1.0,
+                "only_in_reference": 0,
+                "only_in_candidate": 0,
+                "class_mismatch": 0,
+                "mean_iou": 0.9959488145038176,
+                "min_iou": 0.9959488145038176,
+                "max_coord_dev_px": 0.33150000000000546,
+                "max_center_dev_px": 0.30045000000006894,
+                "max_conf_dev": 3.399999999997849e-05
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "int8_qdq": {
+      "path": "artifacts\\edge\\yolo11n_mask_int8_qdq.onnx",
+      "bytes": 4453237,
+      "size_mb": 4.453,
+      "sha256": "aed7223c13b7f4033e2531a80fdcf75fab5ac658499764a5db5b163fa1b46dcf",
+      "opset": [
+        [
+          "ai.onnx",
+          17
+        ]
+      ],
+      "ir_version": 8,
+      "node_count": 937,
+      "initializer_count": 880,
+      "op_count": 17,
+      "ops": {
+        "DequantizeLinear": 373,
+        "QuantizeLinear": 246,
+        "Conv": 88,
+        "Mul": 78,
+        "Sigmoid": 77,
+        "Concat": 21,
+        "Add": 16,
+        "Reshape": 11,
+        "Split": 10,
+        "MaxPool": 3,
+        "Transpose": 3,
+        "MatMul": 2,
+        "Resize": 2,
+        "Slice": 2,
+        "Softmax": 2,
+        "Sub": 2,
+        "Div": 1
+      },
+      "io": [
+        {
+          "name": "images",
+          "elem_type": 1,
+          "dtype": "float32",
+          "shape": [
+            1,
+            3,
+            640,
+            640
+          ]
+        },
+        {
+          "name": "output0",
+          "elem_type": 1,
+          "dtype": "float32",
+          "shape": [
+            1,
+            7,
+            8400
+          ]
+        }
+      ],
+      "validation": {
+        "checker": "PASS",
+        "ort_session": "OK",
+        "inputs": [
+          {
+            "name": "images",
+            "dtype": "tensor(float)",
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "output0",
+            "dtype": "tensor(float)",
+            "shape": [
+              1,
+              7,
+              8400
+            ]
+          }
+        ],
+        "smoke_shape": [
+          1,
+          7,
+          8400
+        ],
+        "smoke_dtype": "float32",
+        "smoke_finite": true,
+        "float32_io": true
+      },
+      "quantisation": {
+        "method": "onnxruntime.quantization.quantize_static",
+        "quant_format": "QDQ",
+        "activation_type": "QUInt8",
+        "weight_type": "QInt8",
+        "per_channel": true,
+        "reduce_range": false,
+        "calibrate_method": "Percentile",
+        "calib_percentile": 99.99,
+        "calibration_images": 64,
+        "calibration_seed": 42,
+        "calibration_source": "data/combined_dataset/images/val (4) + all-maskdataset/datasets/images/val top-up",
+        "nodes_to_exclude": [
+          "/model.23/Add_1",
+          "/model.23/Add_2",
+          "/model.23/Concat",
+          "/model.23/Concat_1",
+          "/model.23/Concat_2",
+          "/model.23/Concat_3",
+          "/model.23/Div_1",
+          "/model.23/Mul_2",
+          "/model.23/Reshape",
+          "/model.23/Reshape_1",
+          "/model.23/Reshape_2",
+          "/model.23/Reshape_3",
+          "/model.23/Reshape_4",
+          "/model.23/Reshape_5",
+          "/model.23/Sigmoid",
+          "/model.23/Slice",
+          "/model.23/Slice_1",
+          "/model.23/Sub",
+          "/model.23/Sub_1",
+          "/model.23/cv2.0/cv2.0.0/act/Mul",
+          "/model.23/cv2.0/cv2.0.0/act/Sigmoid",
+          "/model.23/cv2.0/cv2.0.0/conv/Conv",
+          "/model.23/cv2.0/cv2.0.1/act/Mul",
+          "/model.23/cv2.0/cv2.0.1/act/Sigmoid",
+          "/model.23/cv2.0/cv2.0.1/conv/Conv",
+          "/model.23/cv2.0/cv2.0.2/Conv",
+          "/model.23/cv2.1/cv2.1.0/act/Mul",
+          "/model.23/cv2.1/cv2.1.0/act/Sigmoid",
+          "/model.23/cv2.1/cv2.1.0/conv/Conv",
+          "/model.23/cv2.1/cv2.1.1/act/Mul",
+          "/model.23/cv2.1/cv2.1.1/act/Sigmoid",
+          "/model.23/cv2.1/cv2.1.1/conv/Conv",
+          "/model.23/cv2.1/cv2.1.2/Conv",
+          "/model.23/cv2.2/cv2.2.0/act/Mul",
+          "/model.23/cv2.2/cv2.2.0/act/Sigmoid",
+          "/model.23/cv2.2/cv2.2.0/conv/Conv",
+          "/model.23/cv2.2/cv2.2.1/act/Mul",
+          "/model.23/cv2.2/cv2.2.1/act/Sigmoid",
+          "/model.23/cv2.2/cv2.2.1/conv/Conv",
+          "/model.23/cv2.2/cv2.2.2/Conv",
+          "/model.23/cv3.0/cv3.0.0/cv3.0.0.0/act/Mul",
+          "/model.23/cv3.0/cv3.0.0/cv3.0.0.0/act/Sigmoid",
+          "/model.23/cv3.0/cv3.0.0/cv3.0.0.0/conv/Conv",
+          "/model.23/cv3.0/cv3.0.0/cv3.0.0.1/act/Mul",
+          "/model.23/cv3.0/cv3.0.0/cv3.0.0.1/act/Sigmoid",
+          "/model.23/cv3.0/cv3.0.0/cv3.0.0.1/conv/Conv",
+          "/model.23/cv3.0/cv3.0.1/cv3.0.1.0/act/Mul",
+          "/model.23/cv3.0/cv3.0.1/cv3.0.1.0/act/Sigmoid",
+          "/model.23/cv3.0/cv3.0.1/cv3.0.1.0/conv/Conv",
+          "/model.23/cv3.0/cv3.0.1/cv3.0.1.1/act/Mul",
+          "/model.23/cv3.0/cv3.0.1/cv3.0.1.1/act/Sigmoid",
+          "/model.23/cv3.0/cv3.0.1/cv3.0.1.1/conv/Conv",
+          "/model.23/cv3.0/cv3.0.2/Conv",
+          "/model.23/cv3.1/cv3.1.0/cv3.1.0.0/act/Mul",
+          "/model.23/cv3.1/cv3.1.0/cv3.1.0.0/act/Sigmoid",
+          "/model.23/cv3.1/cv3.1.0/cv3.1.0.0/conv/Conv",
+          "/model.23/cv3.1/cv3.1.0/cv3.1.0.1/act/Mul",
+          "/model.23/cv3.1/cv3.1.0/cv3.1.0.1/act/Sigmoid",
+          "/model.23/cv3.1/cv3.1.0/cv3.1.0.1/conv/Conv",
+          "/model.23/cv3.1/cv3.1.1/cv3.1.1.0/act/Mul",
+          "/model.23/cv3.1/cv3.1.1/cv3.1.1.0/act/Sigmoid",
+          "/model.23/cv3.1/cv3.1.1/cv3.1.1.0/conv/Conv",
+          "/model.23/cv3.1/cv3.1.1/cv3.1.1.1/act/Mul",
+          "/model.23/cv3.1/cv3.1.1/cv3.1.1.1/act/Sigmoid",
+          "/model.23/cv3.1/cv3.1.1/cv3.1.1.1/conv/Conv",
+          "/model.23/cv3.1/cv3.1.2/Conv",
+          "/model.23/cv3.2/cv3.2.0/cv3.2.0.0/act/Mul",
+          "/model.23/cv3.2/cv3.2.0/cv3.2.0.0/act/Sigmoid",
+          "/model.23/cv3.2/cv3.2.0/cv3.2.0.0/conv/Conv",
+          "/model.23/cv3.2/cv3.2.0/cv3.2.0.1/act/Mul",
+          "/model.23/cv3.2/cv3.2.0/cv3.2.0.1/act/Sigmoid",
+          "/model.23/cv3.2/cv3.2.0/cv3.2.0.1/conv/Conv",
+          "/model.23/cv3.2/cv3.2.1/cv3.2.1.0/act/Mul",
+          "/model.23/cv3.2/cv3.2.1/cv3.2.1.0/act/Sigmoid",
+          "/model.23/cv3.2/cv3.2.1/cv3.2.1.0/conv/Conv",
+          "/model.23/cv3.2/cv3.2.1/cv3.2.1.1/act/Mul",
+          "/model.23/cv3.2/cv3.2.1/cv3.2.1.1/act/Sigmoid",
+          "/model.23/cv3.2/cv3.2.1/cv3.2.1.1/conv/Conv",
+          "/model.23/cv3.2/cv3.2.2/Conv",
+          "/model.23/dfl/Reshape",
+          "/model.23/dfl/Reshape_1",
+          "/model.23/dfl/Softmax",
+          "/model.23/dfl/Transpose",
+          "/model.23/dfl/conv/Conv"
+        ],
+        "nodes_to_exclude_count": 84,
+        "calibration_method_sweep": "MinMax/Entropy -> 9.50 px centre drift + 1 duplicate box; P99.999 -> 6.27 px; P99.9 -> 5.44 px; Conv-only -> 6.66-7.03 px; P99.99 -> 3.97 px with FP32-identical box counts"
+      }
+    }
+  },
+  "opset12_probe": {
+    "opset": 12,
+    "source": "artifacts/source/best.pt",
+    "status": "OK",
+    "valid_onnx": true,
+    "ort_session": "OK",
+    "output_shape": [
+      1,
+      7,
+      8400
+    ],
+    "opset_after": [
+      [
+        "ai.onnx",
+        12
+      ]
+    ],
+    "node_count": 319,
+    "op_count": 15,
+    "max_abs_diff_vs_fp32_sim": 0.0,
+    "numeric_input": "seed=42 val image, letterbox 640 pad=114"
+  }
+}

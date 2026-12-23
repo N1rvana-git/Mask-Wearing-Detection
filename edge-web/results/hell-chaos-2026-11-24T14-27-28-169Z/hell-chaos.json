@@ -1,0 +1,539 @@
+{
+  "startedAt": "2026-11-24T14:29:49.779Z",
+  "headless": true,
+  "levels": [
+    {
+      "level": 1,
+      "title": "狂点与中断重入地狱",
+      "passed": true,
+      "checks": [
+        {
+          "name": "25 rounds completed",
+          "ok": true,
+          "detail": "25"
+        },
+        {
+          "name": "0 unhandled rejections",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "0 window errors",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "0 page errors",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "all teardowns < 4000 ms",
+          "ok": true,
+          "detail": "max=341.26 ms"
+        },
+        {
+          "name": "closedBitmaps === framesSent",
+          "ok": true,
+          "detail": "124 === 124"
+        },
+        {
+          "name": "no permanent disabled buttons",
+          "ok": true,
+          "detail": "{\"startDisabled\":false,\"stopDisabled\":true,\"backendDisabled\":false,\"sources\":[{\"id\":\"btn-camera\",\"disabled\":false}]}"
+        },
+        {
+          "name": "heap regression < 64 MiB",
+          "ok": true,
+          "detail": "0.30 MiB"
+        },
+        {
+          "name": "start failures are all cancellation-shaped",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "final state idle",
+          "ok": true,
+          "detail": "{\"running\":false,\"busy\":false,\"backend\":null,\"lifecycle\":{\"starts\":25,\"stops\":25,\"workersDisposed\":25,\"workerTerminated\":0,\"sourceStops\":25}}"
+        }
+      ],
+      "data": {
+        "rounds": 25,
+        "gpuAvailable": true,
+        "destroyed": [
+          1.494999885559082,
+          77.46499991416931,
+          2.18999981880188,
+          195.90000009536743,
+          1.3250000476837158,
+          24.789999961853027,
+          0.37999987602233887,
+          194.80999994277954,
+          0.9900000095367432,
+          61.825000047683716,
+          0.9600000381469727,
+          170.9850001335144,
+          0.5550000667572021,
+          66.1800000667572,
+          0.38499999046325684,
+          240.0199999809265,
+          1.3949999809265137,
+          341.25999999046326,
+          0.35500001907348633,
+          276.25,
+          1.3950002193450928,
+          72.35500001907349,
+          1.1299998760223389,
+          145.52500009536743,
+          0.3600001335144043,
+          64.99000000953674,
+          0.309999942779541,
+          121.08500003814697,
+          0.3899998664855957,
+          13.210000038146973,
+          0.35500001907348633,
+          141.55499982833862,
+          1.5699999332427979,
+          46.625,
+          1.0199999809265137,
+          192.92000007629395,
+          0.375,
+          53.28999996185303,
+          0.8900001049041748,
+          172.12000012397766,
+          0.46000003814697266,
+          52.894999980926514,
+          0.7100000381469727,
+          152.13499999046326,
+          1.2249999046325684,
+          36.204999923706055,
+          0.38499999046325684,
+          191.17999982833862,
+          0.48000001907348633,
+          59.55999994277954
+        ],
+        "stopInfos": [
+          {
+            "hasDisposed": false,
+            "closedBitmaps": null,
+            "framesSent": 0,
+            "results": 0,
+            "droppedFrames": 0
+          },
+          {
+            "hasDisposed": true,
+            "closedBitmaps": 4,
+            "framesSent": 4,
+            "results": 0,
+            "droppedFrames": 0
+          },
+          {
+            "hasDisposed": false,
+            "closedBitmaps": null,
+            "framesSent": 0,
+            "results": 0,
+            "droppedFrames": 0
+          },
+          {
+            "hasDisposed": true,
+            "closedBitmaps": 5,
+            "framesSent": 5,
+            "results": 0,
+            "droppedFrames": 0
+          },
+          {
+            "hasDisposed": false,
+            "closedBitmaps": null,
+            "framesSent": 0,
+            "results": 0,
+            "droppedFrames": 0
+          },
+          {
+            "hasDisposed": true,
+            "closedBitmaps": 5,
+            "framesSent": 5,
+            "results": 1,
+            "droppedFrames": 2
+          },
+          {
+            "hasDisposed": false,
+            "closedBitmaps": null,
+            "framesSent": 0,
+            "results": 0,
+            "droppedFrames": 0
+          },
+          {
+            "hasDisposed": true,
+            "closedBitmaps": 5,
+            "framesSent": 5,
+            "results": 0,
+            "droppedFrames": 0
+          },
+          {
+            "hasDisposed": false,
+            "closedBitmaps": null,
+            "framesSent": 0,
+            "results": 0,
+            "droppedFrames": 0
+          },
+          {
+            "hasDisposed": true,
+            "closedBitmaps": 5,
+            "framesSent": 5,
+            "results": 1,
+            "droppedFrames": 2
+          },
+          {
+            "hasDisposed": false,
+            "closedBitmaps": null,
+            "framesSent": 0,
+            "results": 0,
+            "droppedFrames": 0
+          },
+          {
+            "hasDisposed": true,
+            "closedBitmaps": 5,
+            "framesSent": 5,
+            "results": 0,
+            "droppedFrames": 0
+          },
+          {
+            "hasDisposed": false,
+            "closedBitmaps": null,
+            "framesSent": 0,
+            "results": 0,
+            "droppedFrames": 0
+          },
+          {
+            "hasDisposed": true,
+            "closedBitmaps": 5,
+            "framesSent": 5,
+            "results": 1,
+            "droppedFrames": 2
+          },
+          {
+            "hasDisposed": false,
+            "closedBitmaps": null,
+            "framesSent": 0,
+            "results": 0,
+            "droppedFrames": 0
+          },
+          {
+            "hasDisposed": true,
+            "closedBitmaps": 5,
+            "framesSent": 5,
+            "results": 0,
+            "droppedFrames": 0
+          },
+          {
+            "hasDisposed": false,
+            "closedBitmaps": null,
+            "framesSent": 0,
+            "results": 0,
+            "droppedFrames": 0
+          },
+          {
+            "hasDisposed": true,
+            "closedBitmaps": 5,
+            "framesSent": 5,
+            "results": 0,
+            "droppedFrames": 0
+          },
+          {
+            "hasDisposed": false,
+            "closedBitmaps": null,
+            "framesSent": 0,
+            "results": 0,
+            "droppedFrames": 0
+          },
+          {
+            "hasDisposed": true,
+            "closedBitmaps": 5,
+            "framesSent": 5,
+            "results": 0,
+            "droppedFrames": 0
+          },
+          {
+            "hasDisposed": false,
+            "closedBitmaps": null,
+            "framesSent": 0,
+            "results": 0,
+            "droppedFrames": 0
+          },
+          {
+            "hasDisposed": true,
+            "closedBitmaps": 5,
+            "framesSent": 5,
+            "results": 2,
+            "droppedFrames": 2
+          },
+          {
+            "hasDisposed": false,
+            "closedBitmaps": null,
+            "framesSent": 0,
+            "results": 0,
+            "droppedFrames": 0
+          },
+          {
+            "hasDisposed": true,
+            "closedBitmaps": 5,
+            "framesSent": 5,
+            "results": 0,
+            "droppedFrames": 0
+          },
+          {
+            "hasDisposed": false,
+            "closedBitmaps": null,
+            "framesSent": 0,
+            "results": 0,
+            "droppedFrames": 0
+          },
+          {
+            "hasDisposed": true,
+            "closedBitmaps": 5,
+            "framesSent": 5,
+            "results": 2,
+            "droppedFrames": 2
+          },
+          {
+            "hasDisposed": false,
+            "closedBitmaps": null,
+            "framesSent": 0,
+            "results": 0,
+            "droppedFrames": 0
+          },
+          {
+            "hasDisposed": true,
+            "closedBitmaps": 5,
+            "framesSent": 5,
+            "results": 0,
+            "droppedFrames": 0
+          },
+          {
+            "hasDisposed": false,
+            "closedBitmaps": null,
+            "framesSent": 0,
+            "results": 0,
+            "droppedFrames": 0
+          },
+          {
+            "hasDisposed": true,
+            "closedBitmaps": 5,
+            "framesSent": 5,
+            "results": 1,
+            "droppedFrames": 2
+          },
+          {
+            "hasDisposed": false,
+            "closedBitmaps": null,
+            "framesSent": 0,
+            "results": 0,
+            "droppedFrames": 0
+          },
+          {
+            "hasDisposed": true,
+            "closedBitmaps": 5,
+            "framesSent": 5,
+            "results": 0,
+            "droppedFrames": 0
+          },
+          {
+            "hasDisposed": false,
+            "closedBitmaps": null,
+            "framesSent": 0,
+            "results": 0,
+            "droppedFrames": 0
+          },
+          {
+            "hasDisposed": true,
+            "closedBitmaps": 5,
+            "framesSent": 5,
+            "results": 1,
+            "droppedFrames": 1
+          },
+          {
+            "hasDisposed": false,
+            "closedBitmaps": null,
+            "framesSent": 0,
+            "results": 0,
+            "droppedFrames": 0
+          },
+          {
+            "hasDisposed": true,
+            "closedBitmaps": 5,
+            "framesSent": 5,
+            "results": 0,
+            "droppedFrames": 0
+          },
+          {
+            "hasDisposed": false,
+            "closedBitmaps": null,
+            "framesSent": 0,
+            "results": 0,
+            "droppedFrames": 0
+          },
+          {
+            "hasDisposed": true,
+            "closedBitmaps": 5,
+            "framesSent": 5,
+            "results": 1,
+            "droppedFrames": 2
+          },
+          {
+            "hasDisposed": false,
+            "closedBitmaps": null,
+            "framesSent": 0,
+            "results": 0,
+            "droppedFrames": 0
+          },
+          {
+            "hasDisposed": true,
+            "closedBitmaps": 5,
+            "framesSent": 5,
+            "results": 0,
+            "droppedFrames": 0
+          },
+          {
+            "hasDisposed": false,
+            "closedBitmaps": null,
+            "framesSent": 0,
+            "results": 0,
+            "droppedFrames": 0
+          },
+          {
+            "hasDisposed": true,
+            "closedBitmaps": 5,
+            "framesSent": 5,
+            "results": 2,
+            "droppedFrames": 1
+          },
+          {
+            "hasDisposed": false,
+            "closedBitmaps": null,
+            "framesSent": 0,
+            "results": 0,
+            "droppedFrames": 0
+          },
+          {
+            "hasDisposed": true,
+            "closedBitmaps": 5,
+            "framesSent": 5,
+            "results": 0,
+            "droppedFrames": 0
+          },
+          {
+            "hasDisposed": false,
+            "closedBitmaps": null,
+            "framesSent": 0,
+            "results": 0,
+            "droppedFrames": 0
+          },
+          {
+            "hasDisposed": true,
+            "closedBitmaps": 5,
+            "framesSent": 5,
+            "results": 1,
+            "droppedFrames": 1
+          },
+          {
+            "hasDisposed": false,
+            "closedBitmaps": null,
+            "framesSent": 0,
+            "results": 0,
+            "droppedFrames": 0
+          },
+          {
+            "hasDisposed": true,
+            "closedBitmaps": 5,
+            "framesSent": 5,
+            "results": 0,
+            "droppedFrames": 0
+          },
+          {
+            "hasDisposed": false,
+            "closedBitmaps": null,
+            "framesSent": 0,
+            "results": 0,
+            "droppedFrames": 0
+          },
+          {
+            "hasDisposed": true,
+            "closedBitmaps": 5,
+            "framesSent": 5,
+            "results": 1,
+            "droppedFrames": 2
+          }
+        ],
+        "framesSent": 124,
+        "closedBitmaps": 124,
+        "results": 14,
+        "startFailures": [
+          "Error: inference worker terminated",
+          "Error: inference worker terminated",
+          "Error: inference worker terminated",
+          "Error: inference worker terminated",
+          "Error: inference worker terminated",
+          "Error: inference worker terminated",
+          "Error: inference worker terminated",
+          "Error: inference worker terminated",
+          "Error: inference worker terminated",
+          "Error: inference worker terminated",
+          "Error: inference worker terminated",
+          "Error: inference worker terminated",
+          "Error: inference worker terminated",
+          "Error: inference worker terminated",
+          "Error: inference worker terminated",
+          "Error: inference worker terminated",
+          "Error: inference worker terminated",
+          "Error: inference worker terminated",
+          "Error: inference worker terminated",
+          "Error: inference worker terminated",
+          "Error: inference worker terminated",
+          "Error: inference worker terminated",
+          "Error: inference worker terminated",
+          "Error: inference worker terminated",
+          "Error: inference worker terminated"
+        ],
+        "heapBefore": 2454849,
+        "heapAfter": 2766112,
+        "heapDelta": 311263,
+        "unhandled": [],
+        "windowErrors": [],
+        "buttons": {
+          "startDisabled": false,
+          "stopDisabled": true,
+          "backendDisabled": false,
+          "sources": [
+            {
+              "id": "btn-camera",
+              "disabled": false
+            }
+          ]
+        },
+        "state": {
+          "running": false,
+          "busy": false,
+          "backend": null,
+          "lifecycle": {
+            "starts": 25,
+            "stops": 25,
+            "workersDisposed": 25,
+            "workerTerminated": 0,
+            "sourceStops": 25
+          }
+        }
+      },
+      "console": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "requestFailures": []
+      }
+    }
+  ],
+  "passed": true,
+  "artifacts": {
+    "outDir": "E:\\graduation_project\\Mask-Wearing-Detection\\edge-web\\results\\hell-chaos-2026-11-24T14-27-28-169Z",
+    "serverLog": "E:\\graduation_project\\Mask-Wearing-Detection\\edge-web\\results\\hell-chaos-2026-11-24T14-27-28-169Z\\vite-server.log"
+  }
+}

@@ -1,0 +1,3019 @@
+{
+  "mode": "headless",
+  "serverMode": "dev",
+  "startedAt": "2026-12-20T06:36:15.528Z",
+  "durationMs": 10000,
+  "sampleFps": 30,
+  "environment": {
+    "mode": "headless",
+    "href": "http://127.0.0.1:5273/?e2e=1",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "crossOriginIsolated": true,
+    "secureContext": true,
+    "hardwareConcurrency": 16,
+    "devicePixelRatio": 1,
+    "webgpu": {
+      "available": true,
+      "adapterInfo": {
+        "vendor": "nvidia",
+        "architecture": "ampere",
+        "device": ""
+      },
+      "error": null
+    },
+    "hasApi": true,
+    "gcAvailable": true
+  },
+  "results": [
+    {
+      "backend": "webgpu",
+      "status": "ok",
+      "error": null,
+      "reconcile": {
+        "backend": "webgpu",
+        "model": "fp16",
+        "modelFile": "yolo11n_mask_fp16.onnx",
+        "initMs": 2236.8850000053644,
+        "engineInitMs": 2236.189999997616,
+        "crossOriginIsolated": true,
+        "wasmThreads": 4,
+        "smoothingQuality": "low",
+        "adapterInfo": "nvidia:ampere",
+        "timings": {
+          "preprocessMs": 8.950000002980232,
+          "inferMs": 23.679999992251396,
+          "postprocessMs": 3.1200000047683716,
+          "totalMs": 36.03000000119209
+        },
+        "tensor": {
+          "mean": 0.4621993045438421,
+          "std": 0.26389555421159944,
+          "min": 0,
+          "max": 1,
+          "first10": [
+            0.4470588266849518,
+            0.4470588266849518,
+            0.4470588266849518,
+            0.4470588266849518,
+            0.4470588266849518,
+            0.4470588266849518,
+            0.4470588266849518,
+            0.4470588266849518,
+            0.4470588266849518,
+            0.4470588266849518
+          ]
+        },
+        "tensorDelta": {
+          "mean": -0.0010532054561578907,
+          "std": 0.000022784211599458093,
+          "first10MaxAbsDiff": 3.3150482359189937e-9
+        },
+        "image": {
+          "width": 1024,
+          "height": 930,
+          "sha256": "a4a893e10944124ecf2d809fb521ba1251bb60866b4a95cc1e91f75b58c1af1b",
+          "shaMatches": true
+        },
+        "detections": [
+          {
+            "bbox": [
+              474.4,
+              527.2,
+              910.4,
+              920
+            ],
+            "confidence": 0.905273,
+            "classId": 2,
+            "className": "N_mask"
+          },
+          {
+            "bbox": [
+              125.6,
+              33,
+              220.4,
+              150.2
+            ],
+            "confidence": 0.862793,
+            "classId": 2,
+            "className": "N_mask"
+          },
+          {
+            "bbox": [
+              659.8,
+              96.8,
+              802.6,
+              273.6
+            ],
+            "confidence": 0.849121,
+            "classId": 2,
+            "className": "N_mask"
+          },
+          {
+            "bbox": [
+              87.8,
+              719.2,
+              290.8,
+              917.6
+            ],
+            "confidence": 0.834473,
+            "classId": 2,
+            "className": "N_mask"
+          },
+          {
+            "bbox": [
+              147,
+              393.2,
+              238.2,
+              511.6
+            ],
+            "confidence": 0.824707,
+            "classId": 2,
+            "className": "N_mask"
+          }
+        ],
+        "summary": {
+          "refCount": 5,
+          "candCount": 5,
+          "matched": 5,
+          "matchRate": 1,
+          "onlyInReference": 0,
+          "onlyInCandidate": 0,
+          "classMismatch": 0,
+          "meanIou": 0.9959453577140657,
+          "minIou": 0.9944134078212292,
+          "maxCoordDevPx": 0.39999999999997726,
+          "maxCenterDevPx": 0.40000000000009095,
+          "maxConfDev": 0.004395000000000038,
+          "worstBoxRefIndex": 1
+        },
+        "rows": [
+          {
+            "row": 1,
+            "status": "matched",
+            "refIndex": 1,
+            "candIndex": 1,
+            "refClassName": "N_mask",
+            "candClassName": "N_mask",
+            "classMatch": true,
+            "iou": 0.9971530673463531,
+            "refBbox": [
+              474,
+              527,
+              910.8,
+              920.2
+            ],
+            "candBbox": [
+              474.4,
+              527.2,
+              910.4,
+              920
+            ],
+            "maxCoordDevPx": 0.39999999999997726,
+            "centerDevPx": 0,
+            "confDev": 0,
+            "refConfidence": 0.905273,
+            "candConfidence": 0.905273
+          },
+          {
+            "row": 2,
+            "status": "matched",
+            "refIndex": 2,
+            "candIndex": 2,
+            "refClassName": "N_mask",
+            "candClassName": "N_mask",
+            "classMatch": true,
+            "iou": 0.9970427491287235,
+            "refBbox": [
+              125.475,
+              33.05,
+              220.325,
+              150.15
+            ],
+            "candBbox": [
+              125.6,
+              33,
+              220.4,
+              150.2
+            ],
+            "maxCoordDevPx": 0.125,
+            "centerDevPx": 0.10000000000002274,
+            "confDev": 0.004395000000000038,
+            "refConfidence": 0.858398,
+            "candConfidence": 0.862793
+          },
+          {
+            "row": 3,
+            "status": "matched",
+            "refIndex": 3,
+            "candIndex": 3,
+            "refClassName": "N_mask",
+            "candClassName": "N_mask",
+            "classMatch": true,
+            "iou": 0.9944134078212292,
+            "refBbox": [
+              659.4,
+              96.8,
+              802.2,
+              273.6
+            ],
+            "candBbox": [
+              659.8,
+              96.8,
+              802.6,
+              273.6
+            ],
+            "maxCoordDevPx": 0.39999999999997726,
+            "centerDevPx": 0.40000000000009095,
+            "confDev": 0.0014649999999999386,
+            "refConfidence": 0.850586,
+            "candConfidence": 0.849121
+          },
+          {
+            "row": 4,
+            "status": "matched",
+            "refIndex": 4,
+            "candIndex": 4,
+            "refClassName": "N_mask",
+            "candClassName": "N_mask",
+            "classMatch": true,
+            "iou": 0.9949889514718466,
+            "refBbox": [
+              87.7,
+              719.6,
+              290.7,
+              917.2
+            ],
+            "candBbox": [
+              87.8,
+              719.2,
+              290.8,
+              917.6
+            ],
+            "maxCoordDevPx": 0.39999999999997726,
+            "centerDevPx": 0.10000000000002274,
+            "confDev": 0.0009770000000000056,
+            "refConfidence": 0.833496,
+            "candConfidence": 0.834473
+          },
+          {
+            "row": 5,
+            "status": "matched",
+            "refIndex": 5,
+            "candIndex": 5,
+            "refClassName": "N_mask",
+            "candClassName": "N_mask",
+            "classMatch": true,
+            "iou": 0.9961286128021756,
+            "refBbox": [
+              146.9,
+              393.1,
+              238.1,
+              511.7
+            ],
+            "candBbox": [
+              147,
+              393.2,
+              238.2,
+              511.6
+            ],
+            "maxCoordDevPx": 0.09999999999999432,
+            "centerDevPx": 0.09999999999999432,
+            "confDev": 0.003417999999999921,
+            "refConfidence": 0.821289,
+            "candConfidence": 0.824707
+          }
+        ],
+        "expected": {
+          "detections": 5,
+          "tensorMean": 0.46325251,
+          "tensorStd": 0.26387277,
+          "tensorFirst10": [
+            0.44705883,
+            0.44705883,
+            0.44705883,
+            0.44705883,
+            0.44705883,
+            0.44705883,
+            0.44705883,
+            0.44705883,
+            0.44705883,
+            0.44705883
+          ]
+        }
+      },
+      "stream": {
+        "requestedFps": 30,
+        "durationMs": 10000,
+        "ready": {
+          "type": "ready",
+          "backend": "webgpu",
+          "model": "fp16",
+          "modelFile": "yolo11n_mask_fp16.onnx",
+          "modelSource": "cache",
+          "modelSha256Verified": true,
+          "fallbackReason": null,
+          "initMs": 1796.5099999904633,
+          "engineInitMs": 1794.719999998808,
+          "sessionMs": 530.6200000047684,
+          "warmupMs": 1137.4800000041723,
+          "warmupRounds": 2,
+          "crossOriginIsolated": true,
+          "wasmThreads": 4,
+          "hardwareConcurrency": 16,
+          "smoothingQuality": "low",
+          "adapterInfo": "nvidia:ampere"
+        },
+        "requestedBackend": "webgpu",
+        "samples": [
+          {
+            "sentFrames": 32,
+            "results": 18,
+            "drops": {
+              "total": 13,
+              "busy": 13,
+              "notReady": 0,
+              "disposed": 0
+            },
+            "inferenceFps": 18,
+            "uiFps": 129,
+            "uiFrameIntervalP95Ms": 18.044999999999163,
+            "longTasks": {
+              "supported": true,
+              "count": 0,
+              "totalMs": 0,
+              "maxMs": 0,
+              "recentMs": []
+            },
+            "timings": {
+              "preprocess": {
+                "count": 18,
+                "mean": 6.535833331445853,
+                "p50": 5.189999997615814,
+                "p95": 18.71500000357628,
+                "min": 2.5900000035762787,
+                "max": 18.71500000357628,
+                "last": 2.5900000035762787
+              },
+              "infer": {
+                "count": 18,
+                "mean": 49.53166666792499,
+                "p50": 50.12000000476837,
+                "p95": 87.8500000089407,
+                "min": 22.09000000357628,
+                "max": 87.8500000089407,
+                "last": 37.57499998807907
+              },
+              "postprocess": {
+                "count": 18,
+                "mean": 0.31583333181010353,
+                "p50": 0.05499999225139618,
+                "p95": 3.2650000005960464,
+                "min": 0.04499998688697815,
+                "max": 3.2650000005960464,
+                "last": 0.06499999761581421
+              },
+              "total": {
+                "count": 18,
+                "mean": 56.554444443848396,
+                "p50": 56.625,
+                "p95": 95.93999999761581,
+                "min": 25.275000005960464,
+                "max": 95.93999999761581,
+                "last": 40.25
+              },
+              "endToEnd": {
+                "count": 18,
+                "mean": 78.28544108072917,
+                "p50": 74.71484375,
+                "p95": 140.10986328125,
+                "min": 38.894775390625,
+                "max": 140.10986328125,
+                "last": 48.759765625
+              }
+            },
+            "detections": {
+              "lastCount": 0,
+              "byClass": {},
+              "lastFrameId": 30,
+              "lastReceivedAt": 6386.100000008941
+            },
+            "queueDepth": 1,
+            "heap": {
+              "beforeBytes": 2550426,
+              "currentBytes": 2988994,
+              "peakBytes": 2938759
+            },
+            "errors": []
+          },
+          {
+            "sentFrames": 63,
+            "results": 43,
+            "drops": {
+              "total": 18,
+              "busy": 18,
+              "notReady": 0,
+              "disposed": 0
+            },
+            "inferenceFps": 25,
+            "uiFps": 135,
+            "uiFrameIntervalP95Ms": 14.875,
+            "longTasks": {
+              "supported": true,
+              "count": 0,
+              "totalMs": 0,
+              "maxMs": 0,
+              "recentMs": []
+            },
+            "timings": {
+              "preprocess": {
+                "count": 43,
+                "mean": 5.108837209122125,
+                "p50": 4.194999992847443,
+                "p95": 10.359999999403954,
+                "min": 2.5900000035762787,
+                "max": 18.71500000357628,
+                "last": 2.7249999940395355
+              },
+              "infer": {
+                "count": 43,
+                "mean": 41.53604651225168,
+                "p50": 41.35999999940395,
+                "p95": 67.73999999463558,
+                "min": 16.614999994635582,
+                "max": 87.8500000089407,
+                "last": 39.189999997615814
+              },
+              "postprocess": {
+                "count": 43,
+                "mean": 0.16290697628675505,
+                "p50": 0.04999999701976776,
+                "p95": 0.2800000011920929,
+                "min": 0.040000006556510925,
+                "max": 3.2650000005960464,
+                "last": 0.04500000178813934
+              },
+              "total": {
+                "count": 43,
+                "mean": 46.89802325534266,
+                "p50": 46.50999999046326,
+                "p95": 78.61999998986721,
+                "min": 19.82999999821186,
+                "max": 95.93999999761581,
+                "last": 41.96500000357628
+              },
+              "endToEnd": {
+                "count": 43,
+                "mean": 66.56081940406976,
+                "p50": 61.429931640625,
+                "p95": 116.454833984375,
+                "min": 31.9599609375,
+                "max": 140.10986328125,
+                "last": 61.429931640625
+              }
+            },
+            "detections": {
+              "lastCount": 0,
+              "byClass": {},
+              "lastFrameId": 60,
+              "lastReceivedAt": 7390.815000012517
+            },
+            "queueDepth": 1,
+            "heap": {
+              "beforeBytes": 2550426,
+              "currentBytes": 2991169,
+              "peakBytes": 2991169
+            },
+            "errors": []
+          },
+          {
+            "sentFrames": 92,
+            "results": 71,
+            "drops": {
+              "total": 20,
+              "busy": 20,
+              "notReady": 0,
+              "disposed": 0
+            },
+            "inferenceFps": 29,
+            "uiFps": 144,
+            "uiFrameIntervalP95Ms": 12.1200000000008,
+            "longTasks": {
+              "supported": true,
+              "count": 0,
+              "totalMs": 0,
+              "maxMs": 0,
+              "recentMs": []
+            },
+            "timings": {
+              "preprocess": {
+                "count": 71,
+                "mean": 4.6867605632459615,
+                "p50": 3.9000000059604645,
+                "p95": 9.36999998986721,
+                "min": 2.510000005364418,
+                "max": 18.71500000357628,
+                "last": 2.605000004172325
+              },
+              "infer": {
+                "count": 71,
+                "mean": 36.67140845114916,
+                "p50": 34.42499999701977,
+                "p95": 63.3999999910593,
+                "min": 16.614999994635582,
+                "max": 87.8500000089407,
+                "last": 23.810000002384186
+              },
+              "postprocess": {
+                "count": 71,
+                "mean": 0.12176056311164103,
+                "p50": 0.04999999701976776,
+                "p95": 0.19499999284744263,
+                "min": 0.040000006556510925,
+                "max": 3.2650000005960464,
+                "last": 0.04999999701976776
+              },
+              "total": {
+                "count": 71,
+                "mean": 41.54704225399125,
+                "p50": 40.25,
+                "p95": 68.91500000655651,
+                "min": 19.82999999821186,
+                "max": 95.93999999761581,
+                "last": 26.480000004172325
+              },
+              "endToEnd": {
+                "count": 71,
+                "mean": 59.28771800726232,
+                "p50": 52.804931640625,
+                "p95": 89.804931640625,
+                "min": 31.235107421875,
+                "max": 140.10986328125,
+                "last": 41.195068359375
+              }
+            },
+            "detections": {
+              "lastCount": 0,
+              "byClass": {},
+              "lastFrameId": 90,
+              "lastReceivedAt": 8362.855000004172
+            },
+            "queueDepth": 0,
+            "heap": {
+              "beforeBytes": 2550426,
+              "currentBytes": 3194717,
+              "peakBytes": 3194717
+            },
+            "errors": []
+          },
+          {
+            "sentFrames": 123,
+            "results": 97,
+            "drops": {
+              "total": 24,
+              "busy": 24,
+              "notReady": 0,
+              "disposed": 0
+            },
+            "inferenceFps": 26,
+            "uiFps": 139,
+            "uiFrameIntervalP95Ms": 12.104999999999563,
+            "longTasks": {
+              "supported": true,
+              "count": 0,
+              "totalMs": 0,
+              "maxMs": 0,
+              "recentMs": []
+            },
+            "timings": {
+              "preprocess": {
+                "count": 97,
+                "mean": 4.5558762886782285,
+                "p50": 3.7549999952316284,
+                "p95": 9.349999994039536,
+                "min": 2.510000005364418,
+                "max": 18.71500000357628,
+                "last": 6.320000007748604
+              },
+              "infer": {
+                "count": 97,
+                "mean": 35.7903608251171,
+                "p50": 34.21499998867512,
+                "p95": 61.695000007748604,
+                "min": 16.359999999403954,
+                "max": 87.8500000089407,
+                "last": 23.24500000476837
+              },
+              "postprocess": {
+                "count": 97,
+                "mean": 0.10489690733939103,
+                "p50": 0.04999999701976776,
+                "p95": 0.14499999582767487,
+                "min": 0.040000006556510925,
+                "max": 3.2650000005960464,
+                "last": 0.04500000178813934
+              },
+              "total": {
+                "count": 97,
+                "mean": 40.5081443299645,
+                "p50": 39.68000000715256,
+                "p95": 66.25499999523163,
+                "min": 19.17000000178814,
+                "max": 95.93999999761581,
+                "last": 29.635000005364418
+              },
+              "endToEnd": {
+                "count": 97,
+                "mean": 59.33170908505155,
+                "p50": 56.35986328125,
+                "p95": 88.059814453125,
+                "min": 31.235107421875,
+                "max": 140.10986328125,
+                "last": 74.830078125
+              }
+            },
+            "detections": {
+              "lastCount": 0,
+              "byClass": {},
+              "lastFrameId": 119,
+              "lastReceivedAt": 9348.125
+            },
+            "queueDepth": 1,
+            "heap": {
+              "beforeBytes": 2550426,
+              "currentBytes": 2923906,
+              "peakBytes": 3297082
+            },
+            "errors": []
+          },
+          {
+            "sentFrames": 153,
+            "results": 124,
+            "drops": {
+              "total": 28,
+              "busy": 28,
+              "notReady": 0,
+              "disposed": 0
+            },
+            "inferenceFps": 27,
+            "uiFps": 142,
+            "uiFrameIntervalP95Ms": 12.094999999999345,
+            "longTasks": {
+              "supported": true,
+              "count": 0,
+              "totalMs": 0,
+              "maxMs": 0,
+              "recentMs": []
+            },
+            "timings": {
+              "preprocess": {
+                "count": 124,
+                "mean": 4.512862902975852,
+                "p50": 3.7549999952316284,
+                "p95": 8.060000002384186,
+                "min": 2.510000005364418,
+                "max": 18.71500000357628,
+                "last": 3.709999993443489
+              },
+              "infer": {
+                "count": 124,
+                "mean": 35.118588709663,
+                "p50": 34.21499998867512,
+                "p95": 56,
+                "min": 16.359999999403954,
+                "max": 87.8500000089407,
+                "last": 22.094999998807907
+              },
+              "postprocess": {
+                "count": 124,
+                "mean": 0.09346774220466614,
+                "p50": 0.04999999701976776,
+                "p95": 0.125,
+                "min": 0.040000006556510925,
+                "max": 3.2650000005960464,
+                "last": 0.04999999701976776
+              },
+              "total": {
+                "count": 124,
+                "mean": 39.775322580529796,
+                "p50": 38.86499999463558,
+                "p95": 63.12000000476837,
+                "min": 19.17000000178814,
+                "max": 95.93999999761581,
+                "last": 25.875
+              },
+              "endToEnd": {
+                "count": 124,
+                "mean": 58.31349428238407,
+                "p50": 54.0947265625,
+                "p95": 86.905029296875,
+                "min": 28.780029296875,
+                "max": 140.10986328125,
+                "last": 28.780029296875
+              }
+            },
+            "detections": {
+              "lastCount": 0,
+              "byClass": {},
+              "lastFrameId": 151,
+              "lastReceivedAt": 10357.85000000894
+            },
+            "queueDepth": 0,
+            "heap": {
+              "beforeBytes": 2550426,
+              "currentBytes": 2727720,
+              "peakBytes": 3463648
+            },
+            "errors": []
+          },
+          {
+            "sentFrames": 183,
+            "results": 153,
+            "drops": {
+              "total": 29,
+              "busy": 29,
+              "notReady": 0,
+              "disposed": 0
+            },
+            "inferenceFps": 29,
+            "uiFps": 141,
+            "uiFrameIntervalP95Ms": 12.050000000000182,
+            "longTasks": {
+              "supported": true,
+              "count": 0,
+              "totalMs": 0,
+              "maxMs": 0,
+              "recentMs": []
+            },
+            "timings": {
+              "preprocess": {
+                "count": 153,
+                "mean": 4.488692810430246,
+                "p50": 3.7549999952316284,
+                "p95": 8.325000002980232,
+                "min": 2.510000005364418,
+                "max": 18.71500000357628,
+                "last": 3.314999997615814
+              },
+              "infer": {
+                "count": 153,
+                "mean": 33.83130718981908,
+                "p50": 30.899999991059303,
+                "p95": 55.16500000655651,
+                "min": 15.92000000178814,
+                "max": 87.8500000089407,
+                "last": 15.92000000178814
+              },
+              "postprocess": {
+                "count": 153,
+                "mean": 0.08709150367702534,
+                "p50": 0.04999999701976776,
+                "p95": 0.10500000417232513,
+                "min": 0.03999999165534973,
+                "max": 3.2650000005960464,
+                "last": 0.04999999701976776
+              },
+              "total": {
+                "count": 153,
+                "mean": 38.45385620903735,
+                "p50": 36.1000000089407,
+                "p95": 62.96999999880791,
+                "min": 19.17000000178814,
+                "max": 95.93999999761581,
+                "last": 19.28999999165535
+              },
+              "endToEnd": {
+                "count": 153,
+                "mean": 56.53209571589052,
+                "p50": 52.989990234375,
+                "p95": 86.794921875,
+                "min": 27.974853515625,
+                "max": 140.10986328125,
+                "last": 33.074951171875
+              }
+            },
+            "detections": {
+              "lastCount": 0,
+              "byClass": {},
+              "lastFrameId": 181,
+              "lastReceivedAt": 11351.715000003576
+            },
+            "queueDepth": 0,
+            "heap": {
+              "beforeBytes": 2550426,
+              "currentBytes": 3077630,
+              "peakBytes": 3463648
+            },
+            "errors": []
+          },
+          {
+            "sentFrames": 213,
+            "results": 179,
+            "drops": {
+              "total": 32,
+              "busy": 32,
+              "notReady": 0,
+              "disposed": 0
+            },
+            "inferenceFps": 26,
+            "uiFps": 141,
+            "uiFrameIntervalP95Ms": 12.050000000000182,
+            "longTasks": {
+              "supported": true,
+              "count": 0,
+              "totalMs": 0,
+              "maxMs": 0,
+              "recentMs": []
+            },
+            "timings": {
+              "preprocess": {
+                "count": 179,
+                "mean": 4.4777653629386895,
+                "p50": 3.7999999970197678,
+                "p95": 8.060000002384186,
+                "min": 2.510000005364418,
+                "max": 18.71500000357628,
+                "last": 4.6400000005960464
+              },
+              "infer": {
+                "count": 179,
+                "mean": 33.66008379913908,
+                "p50": 31.32999999821186,
+                "p95": 54.30500000715256,
+                "min": 15.92000000178814,
+                "max": 87.8500000089407,
+                "last": 30.530000001192093
+              },
+              "postprocess": {
+                "count": 179,
+                "mean": 0.0818156426012849,
+                "p50": 0.04500000178813934,
+                "p95": 0.10500000417232513,
+                "min": 0.03999999165534973,
+                "max": 3.2650000005960464,
+                "last": 0.04999999701976776
+              },
+              "total": {
+                "count": 179,
+                "mean": 38.26472067042103,
+                "p50": 36.184999987483025,
+                "p95": 60,
+                "min": 19.17000000178814,
+                "max": 95.93999999761581,
+                "last": 35.25
+              },
+              "endToEnd": {
+                "count": 179,
+                "mean": 56.12320372512221,
+                "p50": 53.479736328125,
+                "p95": 86.619873046875,
+                "min": 27.974853515625,
+                "max": 140.10986328125,
+                "last": 53.614990234375
+              }
+            },
+            "detections": {
+              "lastCount": 0,
+              "byClass": {},
+              "lastFrameId": 210,
+              "lastReceivedAt": 12330.530000001192
+            },
+            "queueDepth": 1,
+            "heap": {
+              "beforeBytes": 2550426,
+              "currentBytes": 3178276,
+              "peakBytes": 3463648
+            },
+            "errors": []
+          },
+          {
+            "sentFrames": 243,
+            "results": 209,
+            "drops": {
+              "total": 33,
+              "busy": 33,
+              "notReady": 0,
+              "disposed": 0
+            },
+            "inferenceFps": 30,
+            "uiFps": 146,
+            "uiFrameIntervalP95Ms": 11.994999999998981,
+            "longTasks": {
+              "supported": true,
+              "count": 0,
+              "totalMs": 0,
+              "maxMs": 0,
+              "recentMs": []
+            },
+            "timings": {
+              "preprocess": {
+                "count": 209,
+                "mean": 4.36270334903133,
+                "p50": 3.7549999952316284,
+                "p95": 7.9749999940395355,
+                "min": 2.4950000047683716,
+                "max": 18.71500000357628,
+                "last": 4.689999997615814
+              },
+              "infer": {
+                "count": 209,
+                "mean": 32.608421052970954,
+                "p50": 30.24500000476837,
+                "p95": 52.88500000536442,
+                "min": 15.92000000178814,
+                "max": 87.8500000089407,
+                "last": 23.024999991059303
+              },
+              "postprocess": {
+                "count": 209,
+                "mean": 0.0783971290696751,
+                "p50": 0.04500000178813934,
+                "p95": 0.10500000417232513,
+                "min": 0.03999999165534973,
+                "max": 3.2650000005960464,
+                "last": 0.04500000178813934
+              },
+              "total": {
+                "count": 209,
+                "mean": 37.09174641139769,
+                "p50": 35.25,
+                "p95": 58.73499999940395,
+                "min": 18.805000007152557,
+                "max": 95.93999999761581,
+                "last": 27.785000011324883
+              },
+              "endToEnd": {
+                "count": 209,
+                "mean": 53.72304290333433,
+                "p50": 51.1650390625,
+                "p95": 82.409912109375,
+                "min": 21.36474609375,
+                "max": 140.10986328125,
+                "last": 46.9599609375
+              }
+            },
+            "detections": {
+              "lastCount": 0,
+              "byClass": {},
+              "lastFrameId": 241,
+              "lastReceivedAt": 13347.420000001788
+            },
+            "queueDepth": 1,
+            "heap": {
+              "beforeBytes": 2550426,
+              "currentBytes": 2753203,
+              "peakBytes": 3574685
+            },
+            "errors": []
+          },
+          {
+            "sentFrames": 273,
+            "results": 235,
+            "drops": {
+              "total": 37,
+              "busy": 37,
+              "notReady": 0,
+              "disposed": 0
+            },
+            "inferenceFps": 26,
+            "uiFps": 143,
+            "uiFrameIntervalP95Ms": 11.965000000000146,
+            "longTasks": {
+              "supported": true,
+              "count": 0,
+              "totalMs": 0,
+              "maxMs": 0,
+              "recentMs": []
+            },
+            "timings": {
+              "preprocess": {
+                "count": 235,
+                "mean": 4.344808510389734,
+                "p50": 3.7549999952316284,
+                "p95": 7.590000003576279,
+                "min": 2.4950000047683716,
+                "max": 18.71500000357628,
+                "last": 3.9249999970197678
+              },
+              "infer": {
+                "count": 235,
+                "mean": 32.49604255373173,
+                "p50": 30.515000000596046,
+                "p95": 52.695000007748604,
+                "min": 15.92000000178814,
+                "max": 87.8500000089407,
+                "last": 49.5
+              },
+              "postprocess": {
+                "count": 235,
+                "mean": 0.07565957428293026,
+                "p50": 0.04500000178813934,
+                "p95": 0.10500000417232513,
+                "min": 0.03999999165534973,
+                "max": 3.2650000005960464,
+                "last": 0.06499999761581421
+              },
+              "total": {
+                "count": 235,
+                "mean": 36.95693617019248,
+                "p50": 35.50499999523163,
+                "p95": 58.29999999701977,
+                "min": 18.805000007152557,
+                "max": 95.93999999761581,
+                "last": 53.525000005960464
+              },
+              "endToEnd": {
+                "count": 235,
+                "mean": 53.50626870013298,
+                "p50": 51.23974609375,
+                "p95": 82.179931640625,
+                "min": 21.36474609375,
+                "max": 140.10986328125,
+                "last": 75.169921875
+              }
+            },
+            "detections": {
+              "lastCount": 0,
+              "byClass": {},
+              "lastFrameId": 270,
+              "lastReceivedAt": 14331.295000001788
+            },
+            "queueDepth": 1,
+            "heap": {
+              "beforeBytes": 2550426,
+              "currentBytes": 2757768,
+              "peakBytes": 3574685
+            },
+            "errors": []
+          },
+          {
+            "sentFrames": 303,
+            "results": 258,
+            "drops": {
+              "total": 44,
+              "busy": 44,
+              "notReady": 0,
+              "disposed": 0
+            },
+            "inferenceFps": 23,
+            "uiFps": 134,
+            "uiFrameIntervalP95Ms": 11.994999999998981,
+            "longTasks": {
+              "supported": true,
+              "count": 0,
+              "totalMs": 0,
+              "maxMs": 0,
+              "recentMs": []
+            },
+            "timings": {
+              "preprocess": {
+                "count": 258,
+                "mean": 4.41337209269982,
+                "p50": 3.780000001192093,
+                "p95": 8.019999995827675,
+                "min": 2.4950000047683716,
+                "max": 18.71500000357628,
+                "last": 5
+              },
+              "infer": {
+                "count": 258,
+                "mean": 32.93172480668439,
+                "p50": 31.32999999821186,
+                "p95": 52.88500000536442,
+                "min": 15.92000000178814,
+                "max": 87.8500000089407,
+                "last": 52.24500000476837
+              },
+              "postprocess": {
+                "count": 258,
+                "mean": 0.07467054240694342,
+                "p50": 0.04500000178813934,
+                "p95": 0.10500000417232513,
+                "min": 0.03999999165534973,
+                "max": 3.2650000005960464,
+                "last": 0.04999999701976776
+              },
+              "total": {
+                "count": 258,
+                "mean": 37.46021317835002,
+                "p50": 36.1000000089407,
+                "p95": 58.29999999701977,
+                "min": 18.805000007152557,
+                "max": 95.93999999761581,
+                "last": 57.32500000298023
+              },
+              "endToEnd": {
+                "count": 258,
+                "mean": 53.85354969113372,
+                "p50": 51.61474609375,
+                "p95": 82.409912109375,
+                "min": 21.36474609375,
+                "max": 140.10986328125,
+                "last": 86.925048828125
+              }
+            },
+            "detections": {
+              "lastCount": 0,
+              "byClass": {},
+              "lastFrameId": 300,
+              "lastReceivedAt": 15332.890000000596
+            },
+            "queueDepth": 1,
+            "heap": {
+              "beforeBytes": 2550426,
+              "currentBytes": 2858554,
+              "peakBytes": 3574685
+            },
+            "errors": []
+          }
+        ],
+        "finalStats": {
+          "sentFrames": 304,
+          "results": 258,
+          "drops": {
+            "total": 44,
+            "busy": 44,
+            "notReady": 0,
+            "disposed": 0
+          },
+          "inferenceFps": 23,
+          "uiFps": 133,
+          "uiFrameIntervalP95Ms": 11.994999999998981,
+          "longTasks": {
+            "supported": true,
+            "count": 0,
+            "totalMs": 0,
+            "maxMs": 0,
+            "recentMs": []
+          },
+          "timings": {
+            "preprocess": {
+              "count": 258,
+              "mean": 4.41337209269982,
+              "p50": 3.780000001192093,
+              "p95": 8.019999995827675,
+              "min": 2.4950000047683716,
+              "max": 18.71500000357628,
+              "last": 5
+            },
+            "infer": {
+              "count": 258,
+              "mean": 32.93172480668439,
+              "p50": 31.32999999821186,
+              "p95": 52.88500000536442,
+              "min": 15.92000000178814,
+              "max": 87.8500000089407,
+              "last": 52.24500000476837
+            },
+            "postprocess": {
+              "count": 258,
+              "mean": 0.07467054240694342,
+              "p50": 0.04500000178813934,
+              "p95": 0.10500000417232513,
+              "min": 0.03999999165534973,
+              "max": 3.2650000005960464,
+              "last": 0.04999999701976776
+            },
+            "total": {
+              "count": 258,
+              "mean": 37.46021317835002,
+              "p50": 36.1000000089407,
+              "p95": 58.29999999701977,
+              "min": 18.805000007152557,
+              "max": 95.93999999761581,
+              "last": 57.32500000298023
+            },
+            "endToEnd": {
+              "count": 258,
+              "mean": 53.85354969113372,
+              "p50": 51.61474609375,
+              "p95": 82.409912109375,
+              "min": 21.36474609375,
+              "max": 140.10986328125,
+              "last": 86.925048828125
+            }
+          },
+          "detections": {
+            "lastCount": 0,
+            "byClass": {},
+            "lastFrameId": 300,
+            "lastReceivedAt": 15332.890000000596
+          },
+          "queueDepth": 1,
+          "heap": {
+            "beforeBytes": 2550426,
+            "currentBytes": 2858554,
+            "peakBytes": 3574685
+          },
+          "errors": []
+        },
+        "aggregate": {
+          "sampleCount": 10,
+          "inferenceFpsMean": 25.9,
+          "inferenceFpsMax": 30,
+          "uiFpsMean": 139.4,
+          "uiFpsMin": 129,
+          "uiFpsMax": 146,
+          "rafP95Mean": 12.929499999999734,
+          "rafP95Worst": 18.044999999999163
+        },
+        "memory": {
+          "heapBeforeBytes": 2550426,
+          "heapBeforeStopBytes": 2858554,
+          "heapAfterStopBytes": 3295269,
+          "heapDeltaAfterStopBytes": 744843
+        },
+        "release": {
+          "disposed": {
+            "closedBitmaps": 313,
+            "pendingAtDispose": 0,
+            "inFlightAtDispose": 1,
+            "closeAudit": {
+              "processed": 269,
+              "superseded": 44,
+              "notReady": 0,
+              "disposed": 0,
+              "guard": 0
+            },
+            "maxConcurrentPumps": 1,
+            "messageAudit": {
+              "framesReceived": 313,
+              "resultsPosted": 269,
+              "errorsPosted": 0,
+              "droppedPosted": 44
+            }
+          },
+          "heapBytesAfter": 3295269,
+          "framesSent": 313,
+          "results": 268,
+          "droppedFrames": 44
+        },
+        "stateAfter": {
+          "running": false,
+          "backend": null,
+          "ready": null,
+          "clientAudit": {
+            "counters": {
+              "results": 269,
+              "dropped": 44,
+              "errors": 0,
+              "status": 13,
+              "ready": 1,
+              "disposed": 1
+            },
+            "receivedFrameIds": [
+              0,
+              1,
+              4,
+              6,
+              8,
+              10,
+              12,
+              13,
+              15,
+              17,
+              18,
+              21,
+              23,
+              24,
+              26,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              42,
+              43,
+              44,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              54,
+              56,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79,
+              80,
+              81,
+              82,
+              83,
+              84,
+              85,
+              86,
+              87,
+              88,
+              90,
+              91,
+              92,
+              93,
+              94,
+              96,
+              97,
+              98,
+              99,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              118,
+              119,
+              121,
+              122,
+              124,
+              125,
+              126,
+              127,
+              128,
+              130,
+              131,
+              132,
+              133,
+              134,
+              135,
+              136,
+              137,
+              138,
+              139,
+              140,
+              141,
+              142,
+              143,
+              145,
+              146,
+              147,
+              149,
+              150,
+              151,
+              152,
+              153,
+              154,
+              155,
+              156,
+              157,
+              158,
+              159,
+              160,
+              161,
+              163,
+              164,
+              165,
+              166,
+              167,
+              168,
+              169,
+              170,
+              171,
+              172,
+              173,
+              174,
+              175,
+              176,
+              177,
+              178,
+              179,
+              180,
+              181,
+              182,
+              183,
+              184,
+              185,
+              186,
+              187,
+              189,
+              190,
+              191,
+              193,
+              194,
+              195,
+              196,
+              197,
+              198,
+              199,
+              201,
+              202,
+              203,
+              204,
+              205,
+              206,
+              207,
+              208,
+              209,
+              210,
+              211,
+              212,
+              213,
+              215,
+              216,
+              217,
+              218,
+              219,
+              220,
+              221,
+              222,
+              223,
+              224,
+              225,
+              226,
+              227,
+              228,
+              229,
+              230,
+              231,
+              232,
+              233,
+              234,
+              235,
+              236,
+              237,
+              238,
+              239,
+              240,
+              241,
+              242,
+              243,
+              244,
+              245,
+              246,
+              247,
+              248,
+              249,
+              250,
+              251,
+              252,
+              254,
+              255,
+              256,
+              257,
+              258,
+              259,
+              260,
+              262,
+              263,
+              264,
+              266,
+              267,
+              268,
+              269,
+              270,
+              272,
+              273,
+              274,
+              275,
+              276,
+              278,
+              279,
+              280,
+              281,
+              282,
+              284,
+              285,
+              286,
+              288,
+              289,
+              290,
+              292,
+              294,
+              295,
+              296,
+              298,
+              299,
+              300,
+              302,
+              303,
+              304,
+              305,
+              306,
+              307,
+              308,
+              309,
+              310,
+              311,
+              312
+            ]
+          }
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailures": [],
+      "elapsedMs": 14661
+    },
+    {
+      "backend": "wasm",
+      "status": "ok",
+      "error": null,
+      "reconcile": {
+        "backend": "wasm",
+        "model": "fp32_sim",
+        "modelFile": "yolo11n_mask_fp32_sim.onnx",
+        "initMs": 871.8499999940395,
+        "engineInitMs": 870.7900000065565,
+        "crossOriginIsolated": true,
+        "wasmThreads": 4,
+        "smoothingQuality": "low",
+        "adapterInfo": "nvidia:ampere",
+        "timings": {
+          "preprocessMs": 12.074999988079071,
+          "inferMs": 188.2199999988079,
+          "postprocessMs": 2.554999992251396,
+          "totalMs": 203.31999999284744
+        },
+        "tensor": {
+          "mean": 0.4621993045438421,
+          "std": 0.26389555421159944,
+          "min": 0,
+          "max": 1,
+          "first10": [
+            0.4470588266849518,
+            0.4470588266849518,
+            0.4470588266849518,
+            0.4470588266849518,
+            0.4470588266849518,
+            0.4470588266849518,
+            0.4470588266849518,
+            0.4470588266849518,
+            0.4470588266849518,
+            0.4470588266849518
+          ]
+        },
+        "tensorDelta": {
+          "mean": -0.0010532054561578907,
+          "std": 0.000022784211599458093,
+          "first10MaxAbsDiff": 3.3150482359189937e-9
+        },
+        "image": {
+          "width": 1024,
+          "height": 930,
+          "sha256": "a4a893e10944124ecf2d809fb521ba1251bb60866b4a95cc1e91f75b58c1af1b",
+          "shaMatches": true
+        },
+        "detections": [
+          {
+            "bbox": [
+              473.8552,
+              526.9419,
+              910.9024,
+              920.1981
+            ],
+            "confidence": 0.905467,
+            "classId": 2,
+            "className": "N_mask"
+          },
+          {
+            "bbox": [
+              125.4848,
+              33.0116,
+              220.3481,
+              150.1188
+            ],
+            "confidence": 0.860003,
+            "classId": 2,
+            "className": "N_mask"
+          },
+          {
+            "bbox": [
+              659.5616,
+              96.71,
+              802.4747,
+              273.5938
+            ],
+            "confidence": 0.851242,
+            "classId": 2,
+            "className": "N_mask"
+          },
+          {
+            "bbox": [
+              87.7461,
+              718.986,
+              290.6407,
+              917.1304
+            ],
+            "confidence": 0.83333,
+            "classId": 2,
+            "className": "N_mask"
+          },
+          {
+            "bbox": [
+              146.9947,
+              393.06,
+              238.0768,
+              511.5646
+            ],
+            "confidence": 0.82278,
+            "classId": 2,
+            "className": "N_mask"
+          }
+        ],
+        "summary": {
+          "refCount": 5,
+          "candCount": 5,
+          "matched": 5,
+          "matchRate": 1,
+          "onlyInReference": 0,
+          "onlyInCandidate": 0,
+          "classMismatch": 0,
+          "meanIou": 0.9980485796955012,
+          "minIou": 0.9969118161617775,
+          "maxCoordDevPx": 0.4719000000000051,
+          "maxCenterDevPx": 0.24125000000003638,
+          "maxConfDev": 0.001526999999999945,
+          "worstBoxRefIndex": 4
+        },
+        "rows": [
+          {
+            "row": 1,
+            "status": "matched",
+            "refIndex": 1,
+            "candIndex": 1,
+            "refClassName": "N_mask",
+            "candClassName": "N_mask",
+            "classMatch": true,
+            "iou": 0.9989147246272705,
+            "refBbox": [
+              473.6969,
+              526.9255,
+              910.7383,
+              920.3187
+            ],
+            "candBbox": [
+              473.8552,
+              526.9419,
+              910.9024,
+              920.1981
+            ],
+            "maxCoordDevPx": 0.16409999999996217,
+            "centerDevPx": 0.161200000000008,
+            "confDev": 0.0002670000000000172,
+            "refConfidence": 0.9052,
+            "candConfidence": 0.905467
+          },
+          {
+            "row": 2,
+            "status": "matched",
+            "refIndex": 2,
+            "candIndex": 2,
+            "refClassName": "N_mask",
+            "candClassName": "N_mask",
+            "classMatch": true,
+            "iou": 0.9983148741336875,
+            "refBbox": [
+              125.4388,
+              33.0624,
+              220.2857,
+              150.1317
+            ],
+            "candBbox": [
+              125.4848,
+              33.0116,
+              220.3481,
+              150.1188
+            ],
+            "maxCoordDevPx": 0.06239999999999668,
+            "centerDevPx": 0.054200000000008686,
+            "confDev": 0.001526999999999945,
+            "refConfidence": 0.858476,
+            "candConfidence": 0.860003
+          },
+          {
+            "row": 3,
+            "status": "matched",
+            "refIndex": 3,
+            "candIndex": 3,
+            "refClassName": "N_mask",
+            "candClassName": "N_mask",
+            "classMatch": true,
+            "iou": 0.9987770985259317,
+            "refBbox": [
+              659.5118,
+              96.7331,
+              802.4271,
+              273.521
+            ],
+            "candBbox": [
+              659.5616,
+              96.71,
+              802.4747,
+              273.5938
+            ],
+            "maxCoordDevPx": 0.07279999999997244,
+            "centerDevPx": 0.04869999999993979,
+            "confDev": 0.0005250000000001087,
+            "refConfidence": 0.850717,
+            "candConfidence": 0.851242
+          },
+          {
+            "row": 4,
+            "status": "matched",
+            "refIndex": 4,
+            "candIndex": 4,
+            "refClassName": "N_mask",
+            "candClassName": "N_mask",
+            "classMatch": true,
+            "iou": 0.9973243850288384,
+            "refBbox": [
+              87.7752,
+              719.4579,
+              290.6606,
+              917.141
+            ],
+            "candBbox": [
+              87.7461,
+              718.986,
+              290.6407,
+              917.1304
+            ],
+            "maxCoordDevPx": 0.4719000000000051,
+            "centerDevPx": 0.24125000000003638,
+            "confDev": 0.0003769999999999607,
+            "refConfidence": 0.833707,
+            "candConfidence": 0.83333
+          },
+          {
+            "row": 5,
+            "status": "matched",
+            "refIndex": 5,
+            "candIndex": 5,
+            "refClassName": "N_mask",
+            "candClassName": "N_mask",
+            "classMatch": true,
+            "iou": 0.9969118161617775,
+            "refBbox": [
+              146.8836,
+              393.0184,
+              238.1089,
+              511.7035
+            ],
+            "candBbox": [
+              146.9947,
+              393.06,
+              238.0768,
+              511.5646
+            ],
+            "maxCoordDevPx": 0.1389000000000351,
+            "centerDevPx": 0.048650000000009186,
+            "confDev": 0.0008849999999999136,
+            "refConfidence": 0.821895,
+            "candConfidence": 0.82278
+          }
+        ],
+        "expected": {
+          "detections": 5,
+          "tensorMean": 0.46325251,
+          "tensorStd": 0.26387277,
+          "tensorFirst10": [
+            0.44705883,
+            0.44705883,
+            0.44705883,
+            0.44705883,
+            0.44705883,
+            0.44705883,
+            0.44705883,
+            0.44705883,
+            0.44705883,
+            0.44705883
+          ]
+        }
+      },
+      "stream": {
+        "requestedFps": 30,
+        "durationMs": 10000,
+        "ready": {
+          "type": "ready",
+          "backend": "wasm",
+          "model": "fp32_sim",
+          "modelFile": "yolo11n_mask_fp32_sim.onnx",
+          "modelSource": "cache",
+          "modelSha256Verified": true,
+          "fallbackReason": null,
+          "initMs": 832.7249999940395,
+          "engineInitMs": 829.6700000017881,
+          "sessionMs": 471.09500001370907,
+          "warmupMs": 234.01500000059605,
+          "warmupRounds": 1,
+          "crossOriginIsolated": true,
+          "wasmThreads": 4,
+          "hardwareConcurrency": 16,
+          "smoothingQuality": "low",
+          "adapterInfo": "nvidia:ampere"
+        },
+        "requestedBackend": "wasm",
+        "samples": [
+          {
+            "sentFrames": 33,
+            "results": 5,
+            "drops": {
+              "total": 26,
+              "busy": 26,
+              "notReady": 0,
+              "disposed": 0
+            },
+            "inferenceFps": 5,
+            "uiFps": 131,
+            "uiFrameIntervalP95Ms": 18.149999999997817,
+            "longTasks": {
+              "supported": true,
+              "count": 0,
+              "totalMs": 0,
+              "maxMs": 0,
+              "recentMs": []
+            },
+            "timings": {
+              "preprocess": {
+                "count": 5,
+                "mean": 9.347999995946884,
+                "p50": 7.304999992251396,
+                "p95": 19.314999997615814,
+                "min": 5.459999993443489,
+                "max": 19.314999997615814,
+                "last": 7.1500000059604645
+              },
+              "infer": {
+                "count": 5,
+                "mean": 193.19800000190736,
+                "p50": 187.48499999940395,
+                "p95": 209.02500000596046,
+                "min": 185.5300000011921,
+                "max": 209.02500000596046,
+                "last": 198.0949999988079
+              },
+              "postprocess": {
+                "count": 5,
+                "mean": 0.45499999821186066,
+                "p50": 0.25,
+                "p95": 1.3849999904632568,
+                "min": 0.14000000059604645,
+                "max": 1.3849999904632568,
+                "last": 0.14000000059604645
+              },
+              "total": {
+                "count": 5,
+                "mean": 203.17400000095367,
+                "p50": 195.20499999821186,
+                "p95": 230.21499998867512,
+                "min": 191.76000000536442,
+                "max": 230.21499998867512,
+                "last": 205.4450000077486
+              },
+              "endToEnd": {
+                "count": 5,
+                "mean": 225.669921875,
+                "p50": 233.72998046875,
+                "p95": 245.909912109375,
+                "min": 200.39990234375,
+                "max": 245.909912109375,
+                "last": 241.830078125
+              }
+            },
+            "detections": {
+              "lastCount": 0,
+              "byClass": {},
+              "lastFrameId": 24,
+              "lastReceivedAt": 18869.765000000596
+            },
+            "queueDepth": 0,
+            "heap": {
+              "beforeBytes": 2754303,
+              "currentBytes": 3024842,
+              "peakBytes": 3024842
+            },
+            "errors": []
+          },
+          {
+            "sentFrames": 64,
+            "results": 9,
+            "drops": {
+              "total": 48,
+              "busy": 48,
+              "notReady": 0,
+              "disposed": 0
+            },
+            "inferenceFps": 4,
+            "uiFps": 133,
+            "uiFrameIntervalP95Ms": 18.18000000000029,
+            "longTasks": {
+              "supported": true,
+              "count": 0,
+              "totalMs": 0,
+              "maxMs": 0,
+              "recentMs": []
+            },
+            "timings": {
+              "preprocess": {
+                "count": 9,
+                "mean": 8.30722222228845,
+                "p50": 7.304999992251396,
+                "p95": 19.314999997615814,
+                "min": 4.334999993443489,
+                "max": 19.314999997615814,
+                "last": 9.180000007152557
+              },
+              "infer": {
+                "count": 9,
+                "mean": 201.11222222281827,
+                "p50": 208.12999999523163,
+                "p95": 218.39000000059605,
+                "min": 185.5300000011921,
+                "max": 218.39000000059605,
+                "last": 208.98499999940395
+              },
+              "postprocess": {
+                "count": 9,
+                "mean": 0.3122222224871318,
+                "p50": 0.14499999582767487,
+                "p95": 1.3849999904632568,
+                "min": 0.09000000357627869,
+                "max": 1.3849999904632568,
+                "last": 0.17500001192092896
+              },
+              "total": {
+                "count": 9,
+                "mean": 209.86055555774107,
+                "p50": 213.09000000357628,
+                "p95": 230.21499998867512,
+                "min": 191.76000000536442,
+                "max": 230.21499998867512,
+                "last": 218.39499999582767
+              },
+              "endToEnd": {
+                "count": 9,
+                "mean": 235.57269965277777,
+                "p50": 241.61474609375,
+                "p95": 268.31005859375,
+                "min": 200.39990234375,
+                "max": 268.31005859375,
+                "last": 258.9599609375
+              }
+            },
+            "detections": {
+              "lastCount": 0,
+              "byClass": {},
+              "lastFrameId": 50,
+              "lastReceivedAt": 19744.615000009537
+            },
+            "queueDepth": 0,
+            "heap": {
+              "beforeBytes": 2754303,
+              "currentBytes": 3025453,
+              "peakBytes": 3024842
+            },
+            "errors": []
+          },
+          {
+            "sentFrames": 94,
+            "results": 14,
+            "drops": {
+              "total": 74,
+              "busy": 74,
+              "notReady": 0,
+              "disposed": 0
+            },
+            "inferenceFps": 5,
+            "uiFps": 131,
+            "uiFrameIntervalP95Ms": 18.159999999999854,
+            "longTasks": {
+              "supported": true,
+              "count": 0,
+              "totalMs": 0,
+              "maxMs": 0,
+              "recentMs": []
+            },
+            "timings": {
+              "preprocess": {
+                "count": 14,
+                "mean": 8.577857143112592,
+                "p50": 7.304999992251396,
+                "p95": 19.314999997615814,
+                "min": 4.334999993443489,
+                "max": 19.314999997615814,
+                "last": 9.504999995231628
+              },
+              "infer": {
+                "count": 14,
+                "mean": 200.07321428507566,
+                "p50": 198.0949999988079,
+                "p95": 218.39000000059605,
+                "min": 183.73000000417233,
+                "max": 218.39000000059605,
+                "last": 214.87999999523163
+              },
+              "postprocess": {
+                "count": 14,
+                "mean": 0.2635714294654982,
+                "p50": 0.14000000059604645,
+                "p95": 1.3849999904632568,
+                "min": 0.09000000357627869,
+                "max": 1.3849999904632568,
+                "last": 0.3449999988079071
+              },
+              "total": {
+                "count": 14,
+                "mean": 209.02000000114953,
+                "p50": 205.4450000077486,
+                "p95": 230.21499998867512,
+                "min": 191.35499998927116,
+                "max": 230.21499998867512,
+                "last": 224.79500000178814
+              },
+              "endToEnd": {
+                "count": 14,
+                "mean": 235.07599748883928,
+                "p50": 233.72998046875,
+                "p95": 268.31005859375,
+                "min": 200.39990234375,
+                "max": 268.31005859375,
+                "last": 244.71484375
+              }
+            },
+            "detections": {
+              "lastCount": 0,
+              "byClass": {},
+              "lastFrameId": 82,
+              "lastReceivedAt": 20796.955000013113
+            },
+            "queueDepth": 0,
+            "heap": {
+              "beforeBytes": 2754303,
+              "currentBytes": 3138246,
+              "peakBytes": 3052800
+            },
+            "errors": []
+          },
+          {
+            "sentFrames": 123,
+            "results": 19,
+            "drops": {
+              "total": 102,
+              "busy": 102,
+              "notReady": 0,
+              "disposed": 0
+            },
+            "inferenceFps": 5,
+            "uiFps": 110,
+            "uiFrameIntervalP95Ms": 18.159999999999854,
+            "longTasks": {
+              "supported": true,
+              "count": 0,
+              "totalMs": 0,
+              "maxMs": 0,
+              "recentMs": []
+            },
+            "timings": {
+              "preprocess": {
+                "count": 19,
+                "mean": 8.380263157581028,
+                "p50": 7.379999995231628,
+                "p95": 19.314999997615814,
+                "min": 4.334999993443489,
+                "max": 19.314999997615814,
+                "last": 7.450000002980232
+              },
+              "infer": {
+                "count": 19,
+                "mean": 203.5236842098989,
+                "p50": 204.51999999582767,
+                "p95": 237.33999998867512,
+                "min": 183.73000000417233,
+                "max": 237.33999998867512,
+                "last": 218.69000001251698
+              },
+              "postprocess": {
+                "count": 19,
+                "mean": 0.229736842607197,
+                "p50": 0.14000000059604645,
+                "p95": 1.3849999904632568,
+                "min": 0.08499999344348907,
+                "max": 1.3849999904632568,
+                "last": 0.13499999046325684
+              },
+              "total": {
+                "count": 19,
+                "mean": 212.22394736895436,
+                "p50": 212.70000000298023,
+                "p95": 249.90499998629093,
+                "min": 191.35499998927116,
+                "max": 249.90499998629093,
+                "last": 226.3200000077486
+              },
+              "endToEnd": {
+                "count": 19,
+                "mean": 239.31965717516448,
+                "p50": 241.61474609375,
+                "p95": 270.98486328125,
+                "min": 200.39990234375,
+                "max": 270.98486328125,
+                "last": 265.659912109375
+              }
+            },
+            "detections": {
+              "lastCount": 0,
+              "byClass": {},
+              "lastFrameId": 115,
+              "lastReceivedAt": 21989.380000010133
+            },
+            "queueDepth": 0,
+            "heap": {
+              "beforeBytes": 2754303,
+              "currentBytes": 3172360,
+              "peakBytes": 3172360
+            },
+            "errors": []
+          },
+          {
+            "sentFrames": 150,
+            "results": 23,
+            "drops": {
+              "total": 126,
+              "busy": 126,
+              "notReady": 0,
+              "disposed": 0
+            },
+            "inferenceFps": 5,
+            "uiFps": 110,
+            "uiFrameIntervalP95Ms": 18.18000000000029,
+            "longTasks": {
+              "supported": true,
+              "count": 1,
+              "totalMs": 98,
+              "maxMs": 98,
+              "recentMs": [
+                98
+              ]
+            },
+            "timings": {
+              "preprocess": {
+                "count": 23,
+                "mean": 8.318478260351265,
+                "p50": 7.379999995231628,
+                "p95": 16.74500000476837,
+                "min": 4.334999993443489,
+                "max": 19.314999997615814,
+                "last": 6.094999998807907
+              },
+              "infer": {
+                "count": 23,
+                "mean": 209.09369565157786,
+                "p50": 205.32500000298023,
+                "p95": 258.0649999976158,
+                "min": 183.73000000417233,
+                "max": 263.9150000065565,
+                "last": 258.0649999976158
+              },
+              "postprocess": {
+                "count": 23,
+                "mean": 0.21130434844804846,
+                "p50": 0.14000000059604645,
+                "p95": 0.35999999940395355,
+                "min": 0.08499999344348907,
+                "max": 1.3849999904632568,
+                "last": 0.13500000536441803
+              },
+              "total": {
+                "count": 23,
+                "mean": 217.70391304402247,
+                "p50": 213.09000000357628,
+                "p95": 264.32999999821186,
+                "min": 191.35499998927116,
+                "max": 271.59999999403954,
+                "last": 264.32999999821186
+              },
+              "endToEnd": {
+                "count": 23,
+                "mean": 246.17404042119566,
+                "p50": 244.71484375,
+                "p95": 286.579833984375,
+                "min": 200.39990234375,
+                "max": 300.434814453125,
+                "last": 282.384765625
+              }
+            },
+            "detections": {
+              "lastCount": 0,
+              "byClass": {},
+              "lastFrameId": 141,
+              "lastReceivedAt": 22874.905000001192
+            },
+            "queueDepth": 0,
+            "heap": {
+              "beforeBytes": 2754303,
+              "currentBytes": 3249071,
+              "peakBytes": 3249071
+            },
+            "errors": []
+          },
+          {
+            "sentFrames": 181,
+            "results": 27,
+            "drops": {
+              "total": 150,
+              "busy": 150,
+              "notReady": 0,
+              "disposed": 0
+            },
+            "inferenceFps": 4,
+            "uiFps": 125,
+            "uiFrameIntervalP95Ms": 18.18500000000131,
+            "longTasks": {
+              "supported": true,
+              "count": 1,
+              "totalMs": 98,
+              "maxMs": 98,
+              "recentMs": [
+                98
+              ]
+            },
+            "timings": {
+              "preprocess": {
+                "count": 27,
+                "mean": 8.219999999359802,
+                "p50": 7.379999995231628,
+                "p95": 16.74500000476837,
+                "min": 4.334999993443489,
+                "max": 19.314999997615814,
+                "last": 7.8599999994039536
+              },
+              "infer": {
+                "count": 27,
+                "mean": 211.63462962817263,
+                "p50": 208.12999999523163,
+                "p95": 258.0649999976158,
+                "min": 183.73000000417233,
+                "max": 263.9150000065565,
+                "last": 212.15499998629093
+              },
+              "postprocess": {
+                "count": 27,
+                "mean": 0.2072222227299655,
+                "p50": 0.14000000059604645,
+                "p95": 0.35999999940395355,
+                "min": 0.08499999344348907,
+                "max": 1.3849999904632568,
+                "last": 0.3100000023841858
+              },
+              "total": {
+                "count": 27,
+                "mean": 220.1355555554231,
+                "p50": 214.0050000101328,
+                "p95": 264.32999999821186,
+                "min": 191.35499998927116,
+                "max": 271.59999999403954,
+                "last": 220.36499999463558
+              },
+              "endToEnd": {
+                "count": 27,
+                "mean": 248.68009440104166,
+                "p50": 245.530029296875,
+                "p95": 286.579833984375,
+                "min": 200.39990234375,
+                "max": 300.434814453125,
+                "last": 264.864990234375
+              }
+            },
+            "detections": {
+              "lastCount": 0,
+              "byClass": {},
+              "lastFrameId": 170,
+              "lastReceivedAt": 23814.515000000596
+            },
+            "queueDepth": 0,
+            "heap": {
+              "beforeBytes": 2754303,
+              "currentBytes": 3494420,
+              "peakBytes": 3340199
+            },
+            "errors": []
+          },
+          {
+            "sentFrames": 211,
+            "results": 32,
+            "drops": {
+              "total": 176,
+              "busy": 176,
+              "notReady": 0,
+              "disposed": 0
+            },
+            "inferenceFps": 5,
+            "uiFps": 130,
+            "uiFrameIntervalP95Ms": 18.18500000000131,
+            "longTasks": {
+              "supported": true,
+              "count": 1,
+              "totalMs": 98,
+              "maxMs": 98,
+              "recentMs": [
+                98
+              ]
+            },
+            "timings": {
+              "preprocess": {
+                "count": 32,
+                "mean": 8.234843750018626,
+                "p50": 7.450000002980232,
+                "p95": 16.74500000476837,
+                "min": 4.334999993443489,
+                "max": 19.314999997615814,
+                "last": 4.685000002384186
+              },
+              "infer": {
+                "count": 32,
+                "mean": 208.2903124988079,
+                "p50": 204.90999999642372,
+                "p95": 258.0649999976158,
+                "min": 173.67500001192093,
+                "max": 263.9150000065565,
+                "last": 203.42000000178814
+              },
+              "postprocess": {
+                "count": 32,
+                "mean": 0.1981250001117587,
+                "p50": 0.13500000536441803,
+                "p95": 0.35999999940395355,
+                "min": 0.08499999344348907,
+                "max": 1.3849999904632568,
+                "last": 0.0949999988079071
+              },
+              "total": {
+                "count": 32,
+                "mean": 216.79328125016764,
+                "p50": 213.09000000357628,
+                "p95": 264.32999999821186,
+                "min": 182.54999999701977,
+                "max": 271.59999999403954,
+                "last": 208.21500000357628
+              },
+              "endToEnd": {
+                "count": 32,
+                "mean": 244.98099517822266,
+                "p50": 243.65478515625,
+                "p95": 286.579833984375,
+                "min": 200.389892578125,
+                "max": 300.434814453125,
+                "last": 243.65478515625
+              }
+            },
+            "detections": {
+              "lastCount": 0,
+              "byClass": {},
+              "lastFrameId": 201,
+              "lastReceivedAt": 24809.97500000894
+            },
+            "queueDepth": 0,
+            "heap": {
+              "beforeBytes": 2754303,
+              "currentBytes": 3637312,
+              "peakBytes": 3456545
+            },
+            "errors": []
+          },
+          {
+            "sentFrames": 240,
+            "results": 36,
+            "drops": {
+              "total": 200,
+              "busy": 200,
+              "notReady": 0,
+              "disposed": 0
+            },
+            "inferenceFps": 4,
+            "uiFps": 122,
+            "uiFrameIntervalP95Ms": 18.19499999999971,
+            "longTasks": {
+              "supported": true,
+              "count": 1,
+              "totalMs": 98,
+              "maxMs": 98,
+              "recentMs": [
+                98
+              ]
+            },
+            "timings": {
+              "preprocess": {
+                "count": 36,
+                "mean": 8.082083333697584,
+                "p50": 7.450000002980232,
+                "p95": 16.74500000476837,
+                "min": 3.8250000029802322,
+                "max": 19.314999997615814,
+                "last": 8.695000007748604
+              },
+              "infer": {
+                "count": 36,
+                "mean": 210.96527777653603,
+                "p50": 205.32500000298023,
+                "p95": 263.8799999952316,
+                "min": 173.67500001192093,
+                "max": 263.9150000065565,
+                "last": 219.1850000023842
+              },
+              "postprocess": {
+                "count": 36,
+                "mean": 0.19263888854119512,
+                "p50": 0.14000000059604645,
+                "p95": 0.35999999940395355,
+                "min": 0.08499999344348907,
+                "max": 1.3849999904632568,
+                "last": 0.17499999701976776
+              },
+              "total": {
+                "count": 36,
+                "mean": 219.30819444482526,
+                "p50": 213.4350000023842,
+                "p95": 269.625,
+                "min": 182.54999999701977,
+                "max": 271.59999999403954,
+                "last": 228.0949999988079
+              },
+              "endToEnd": {
+                "count": 36,
+                "mean": 246.317138671875,
+                "p50": 243.65478515625,
+                "p95": 288.489990234375,
+                "min": 200.389892578125,
+                "max": 300.434814453125,
+                "last": 241.2900390625
+              }
+            },
+            "detections": {
+              "lastCount": 0,
+              "byClass": {},
+              "lastFrameId": 230,
+              "lastReceivedAt": 25782.665000006557
+            },
+            "queueDepth": 0,
+            "heap": {
+              "beforeBytes": 2754303,
+              "currentBytes": 2950386,
+              "peakBytes": 3456545
+            },
+            "errors": []
+          },
+          {
+            "sentFrames": 270,
+            "results": 40,
+            "drops": {
+              "total": 223,
+              "busy": 223,
+              "notReady": 0,
+              "disposed": 0
+            },
+            "inferenceFps": 4,
+            "uiFps": 126,
+            "uiFrameIntervalP95Ms": 18.205000000001746,
+            "longTasks": {
+              "supported": true,
+              "count": 1,
+              "totalMs": 98,
+              "maxMs": 98,
+              "recentMs": [
+                98
+              ]
+            },
+            "timings": {
+              "preprocess": {
+                "count": 40,
+                "mean": 8.020500000566244,
+                "p50": 7.379999995231628,
+                "p95": 12.674999997019768,
+                "min": 3.8250000029802322,
+                "max": 19.314999997615814,
+                "last": 5.170000001788139
+              },
+              "infer": {
+                "count": 40,
+                "mean": 210.5968749985099,
+                "p50": 205.32500000298023,
+                "p95": 258.0649999976158,
+                "min": 173.67500001192093,
+                "max": 263.9150000065565,
+                "last": 216.54999999701977
+              },
+              "postprocess": {
+                "count": 40,
+                "mean": 0.18612499982118608,
+                "p50": 0.13500000536441803,
+                "p95": 0.3449999988079071,
+                "min": 0.08499999344348907,
+                "max": 1.3849999904632568,
+                "last": 0.15000000596046448
+              },
+              "total": {
+                "count": 40,
+                "mean": 218.86875000074505,
+                "p50": 213.4350000023842,
+                "p95": 264.32999999821186,
+                "min": 182.54999999701977,
+                "max": 271.59999999403954,
+                "last": 221.9150000065565
+              },
+              "endToEnd": {
+                "count": 40,
+                "mean": 246.53240966796875,
+                "p50": 244.44482421875,
+                "p95": 286.579833984375,
+                "min": 200.389892578125,
+                "max": 300.434814453125,
+                "last": 244.44482421875
+              }
+            },
+            "detections": {
+              "lastCount": 0,
+              "byClass": {},
+              "lastFrameId": 256,
+              "lastReceivedAt": 26633.680000007153
+            },
+            "queueDepth": 0,
+            "heap": {
+              "beforeBytes": 2754303,
+              "currentBytes": 3005134,
+              "peakBytes": 3489787
+            },
+            "errors": []
+          },
+          {
+            "sentFrames": 301,
+            "results": 45,
+            "drops": {
+              "total": 250,
+              "busy": 250,
+              "notReady": 0,
+              "disposed": 0
+            },
+            "inferenceFps": 5,
+            "uiFps": 126,
+            "uiFrameIntervalP95Ms": 18.19499999999971,
+            "longTasks": {
+              "supported": true,
+              "count": 1,
+              "totalMs": 98,
+              "maxMs": 98,
+              "recentMs": [
+                98
+              ]
+            },
+            "timings": {
+              "preprocess": {
+                "count": 45,
+                "mean": 8.028666667143504,
+                "p50": 7.450000002980232,
+                "p95": 12.674999997019768,
+                "min": 3.8250000029802322,
+                "max": 19.314999997615814,
+                "last": 5.989999994635582
+              },
+              "infer": {
+                "count": 45,
+                "mean": 209.38144444293445,
+                "p50": 204.90999999642372,
+                "p95": 258.0649999976158,
+                "min": 173.45000000298023,
+                "max": 263.9150000065565,
+                "last": 200.00499999523163
+              },
+              "postprocess": {
+                "count": 45,
+                "mean": 0.1796666665209664,
+                "p50": 0.14000000059604645,
+                "p95": 0.3449999988079071,
+                "min": 0.08499999344348907,
+                "max": 1.3849999904632568,
+                "last": 0.08500000834465027
+              },
+              "total": {
+                "count": 45,
+                "mean": 217.6521111117469,
+                "p50": 213.09000000357628,
+                "p95": 264.32999999821186,
+                "min": 182.54999999701977,
+                "max": 271.59999999403954,
+                "last": 206.09999999403954
+              },
+              "endToEnd": {
+                "count": 45,
+                "mean": 243.88413628472222,
+                "p50": 243.65478515625,
+                "p95": 286.579833984375,
+                "min": 192.579833984375,
+                "max": 300.434814453125,
+                "last": 229.639892578125
+              }
+            },
+            "detections": {
+              "lastCount": 0,
+              "byClass": {},
+              "lastFrameId": 288,
+              "lastReceivedAt": 27675.065000012517
+            },
+            "queueDepth": 0,
+            "heap": {
+              "beforeBytes": 2754303,
+              "currentBytes": 3018152,
+              "peakBytes": 3524020
+            },
+            "errors": []
+          }
+        ],
+        "finalStats": {
+          "sentFrames": 302,
+          "results": 45,
+          "drops": {
+            "total": 250,
+            "busy": 250,
+            "notReady": 0,
+            "disposed": 0
+          },
+          "inferenceFps": 5,
+          "uiFps": 126,
+          "uiFrameIntervalP95Ms": 18.19499999999971,
+          "longTasks": {
+            "supported": true,
+            "count": 1,
+            "totalMs": 98,
+            "maxMs": 98,
+            "recentMs": [
+              98
+            ]
+          },
+          "timings": {
+            "preprocess": {
+              "count": 45,
+              "mean": 8.028666667143504,
+              "p50": 7.450000002980232,
+              "p95": 12.674999997019768,
+              "min": 3.8250000029802322,
+              "max": 19.314999997615814,
+              "last": 5.989999994635582
+            },
+            "infer": {
+              "count": 45,
+              "mean": 209.38144444293445,
+              "p50": 204.90999999642372,
+              "p95": 258.0649999976158,
+              "min": 173.45000000298023,
+              "max": 263.9150000065565,
+              "last": 200.00499999523163
+            },
+            "postprocess": {
+              "count": 45,
+              "mean": 0.1796666665209664,
+              "p50": 0.14000000059604645,
+              "p95": 0.3449999988079071,
+              "min": 0.08499999344348907,
+              "max": 1.3849999904632568,
+              "last": 0.08500000834465027
+            },
+            "total": {
+              "count": 45,
+              "mean": 217.6521111117469,
+              "p50": 213.09000000357628,
+              "p95": 264.32999999821186,
+              "min": 182.54999999701977,
+              "max": 271.59999999403954,
+              "last": 206.09999999403954
+            },
+            "endToEnd": {
+              "count": 45,
+              "mean": 243.88413628472222,
+              "p50": 243.65478515625,
+              "p95": 286.579833984375,
+              "min": 192.579833984375,
+              "max": 300.434814453125,
+              "last": 229.639892578125
+            }
+          },
+          "detections": {
+            "lastCount": 0,
+            "byClass": {},
+            "lastFrameId": 288,
+            "lastReceivedAt": 27675.065000012517
+          },
+          "queueDepth": 0,
+          "heap": {
+            "beforeBytes": 2754303,
+            "currentBytes": 3018152,
+            "peakBytes": 3524020
+          },
+          "errors": []
+        },
+        "aggregate": {
+          "sampleCount": 10,
+          "inferenceFpsMean": 4.6,
+          "inferenceFpsMax": 5,
+          "uiFpsMean": 124.4,
+          "uiFpsMin": 110,
+          "uiFpsMax": 133,
+          "rafP95Mean": 18.17950000000019,
+          "rafP95Worst": 18.205000000001746
+        },
+        "memory": {
+          "heapBeforeBytes": 2754303,
+          "heapBeforeStopBytes": 3018152,
+          "heapAfterStopBytes": 3272467,
+          "heapDeltaAfterStopBytes": 518164
+        },
+        "release": {
+          "disposed": {
+            "closedBitmaps": 311,
+            "pendingAtDispose": 1,
+            "inFlightAtDispose": 0,
+            "closeAudit": {
+              "processed": 48,
+              "superseded": 262,
+              "notReady": 0,
+              "disposed": 1,
+              "guard": 0
+            },
+            "maxConcurrentPumps": 1,
+            "messageAudit": {
+              "framesReceived": 311,
+              "resultsPosted": 48,
+              "errorsPosted": 0,
+              "droppedPosted": 263
+            }
+          },
+          "heapBytesAfter": 3272467,
+          "framesSent": 311,
+          "results": 47,
+          "droppedFrames": 260
+        },
+        "stateAfter": {
+          "running": false,
+          "backend": null,
+          "ready": null,
+          "clientAudit": {
+            "counters": {
+              "results": 48,
+              "dropped": 263,
+              "errors": 0,
+              "status": 12,
+              "ready": 1,
+              "disposed": 1
+            },
+            "receivedFrameIds": [
+              0,
+              7,
+              13,
+              18,
+              24,
+              31,
+              37,
+              43,
+              50,
+              57,
+              63,
+              69,
+              76,
+              82,
+              88,
+              95,
+              102,
+              108,
+              115,
+              121,
+              126,
+              133,
+              141,
+              149,
+              157,
+              163,
+              170,
+              177,
+              184,
+              190,
+              196,
+              201,
+              208,
+              214,
+              222,
+              230,
+              236,
+              243,
+              250,
+              256,
+              263,
+              270,
+              277,
+              283,
+              288,
+              295,
+              301,
+              307
+            ]
+          }
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailures": [],
+      "elapsedMs": 12567
+    }
+  ],
+  "switchCheck": null,
+  "checks": [
+    {
+      "name": "webgpu: OffscreenCanvas maxCoordDev <= 1 px",
+      "ok": true,
+      "detail": "0.400 px"
+    },
+    {
+      "name": "webgpu: all golden boxes matched with no class flip",
+      "ok": true,
+      "detail": "5/5, classMismatch=0"
+    },
+    {
+      "name": "webgpu: imageSmoothingQuality === 'low'",
+      "ok": true,
+      "detail": "low"
+    },
+    {
+      "name": "webgpu: Worker crossOriginIsolated",
+      "ok": true,
+      "detail": "true"
+    },
+    {
+      "name": "webgpu: model routing matches backend",
+      "ok": true,
+      "detail": "webgpu + fp16"
+    },
+    {
+      "name": "webgpu: inference produced results",
+      "ok": true,
+      "detail": "258 results"
+    },
+    {
+      "name": "webgpu: UI rAF stays >= 50 fps (inference never stalls the main thread)",
+      "ok": true,
+      "detail": "mean 139.4 fps, min 129.0"
+    },
+    {
+      "name": "webgpu: rAF interval P95 <= 25 ms",
+      "ok": true,
+      "detail": "mean 12.93 ms, worst 18.04 ms"
+    },
+    {
+      "name": "webgpu: no long main-thread task > 200 ms",
+      "ok": true,
+      "detail": "0 longtasks, max 0.0 ms"
+    },
+    {
+      "name": "webgpu: backpressure really dropped frames (no backlog)",
+      "ok": true,
+      "detail": "44 drops, queueDepth=1"
+    },
+    {
+      "name": "webgpu: worker closed every frame bitmap",
+      "ok": true,
+      "detail": "313 closed / 313 sent"
+    },
+    {
+      "name": "webgpu: worker terminated after stop",
+      "ok": true,
+      "detail": "running=false"
+    },
+    {
+      "name": "webgpu: heap returns to baseline after dispose",
+      "ok": true,
+      "detail": "delta 0.71 MiB"
+    },
+    {
+      "name": "webgpu: zero console error",
+      "ok": true,
+      "detail": "0 errors"
+    },
+    {
+      "name": "webgpu: zero pageerror",
+      "ok": true,
+      "detail": "0 pageerrors"
+    },
+    {
+      "name": "webgpu: no blocked Worker/ORT/WASM request (COOP/COEP intact)",
+      "ok": true,
+      "detail": "0 total failed requests"
+    },
+    {
+      "name": "wasm: OffscreenCanvas maxCoordDev <= 1 px",
+      "ok": true,
+      "detail": "0.472 px"
+    },
+    {
+      "name": "wasm: all golden boxes matched with no class flip",
+      "ok": true,
+      "detail": "5/5, classMismatch=0"
+    },
+    {
+      "name": "wasm: imageSmoothingQuality === 'low'",
+      "ok": true,
+      "detail": "low"
+    },
+    {
+      "name": "wasm: Worker crossOriginIsolated",
+      "ok": true,
+      "detail": "true"
+    },
+    {
+      "name": "wasm: model routing matches backend",
+      "ok": true,
+      "detail": "wasm + fp32_sim"
+    },
+    {
+      "name": "wasm: WASM threads > 1 inside Worker",
+      "ok": true,
+      "detail": "4 threads"
+    },
+    {
+      "name": "wasm: inference produced results",
+      "ok": true,
+      "detail": "45 results"
+    },
+    {
+      "name": "wasm: UI rAF stays >= 50 fps (inference never stalls the main thread)",
+      "ok": true,
+      "detail": "mean 124.4 fps, min 110.0"
+    },
+    {
+      "name": "wasm: rAF interval P95 <= 25 ms",
+      "ok": true,
+      "detail": "mean 18.18 ms, worst 18.21 ms"
+    },
+    {
+      "name": "wasm: no long main-thread task > 200 ms",
+      "ok": true,
+      "detail": "1 longtasks, max 98.0 ms"
+    },
+    {
+      "name": "wasm: backpressure really dropped frames (no backlog)",
+      "ok": true,
+      "detail": "250 drops, queueDepth=0"
+    },
+    {
+      "name": "wasm: worker closed every frame bitmap",
+      "ok": true,
+      "detail": "311 closed / 311 sent"
+    },
+    {
+      "name": "wasm: worker terminated after stop",
+      "ok": true,
+      "detail": "running=false"
+    },
+    {
+      "name": "wasm: heap returns to baseline after dispose",
+      "ok": true,
+      "detail": "delta 0.49 MiB"
+    },
+    {
+      "name": "wasm: zero console error",
+      "ok": true,
+      "detail": "0 errors"
+    },
+    {
+      "name": "wasm: zero pageerror",
+      "ok": true,
+      "detail": "0 pageerrors"
+    },
+    {
+      "name": "wasm: no blocked Worker/ORT/WASM request (COOP/COEP intact)",
+      "ok": true,
+      "detail": "0 total failed requests"
+    }
+  ],
+  "passed": true
+}

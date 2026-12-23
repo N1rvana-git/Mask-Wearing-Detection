@@ -1,0 +1,11 @@
+﻿nc: 3
+# Mask Detection Dataset Configuration (generated via data/prepare_dataset.py)
+path: E:/graduation_project/Mask-Wearing-Detection/maskdataset/maskdata2
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  - R_mask
+  - W_mask
+  - N_mask

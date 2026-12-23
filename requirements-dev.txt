@@ -1,0 +1,8 @@
+# Phase 5 - API test/lint environment (inference-only, no torch).
+# Used by CI and the Phase 5 backend smoke test.
+-r requirements-inference.txt
+
+pytest>=6.2.0,<10.0.0
+httpx>=0.27.0,<1.0.0
+black>=21.0.0,<27.0.0
+flake8>=3.9.0,<8.0.0

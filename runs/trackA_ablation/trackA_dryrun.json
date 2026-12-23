@@ -1,0 +1,98 @@
+[
+  {
+    "exp": 0,
+    "name": "Exp0_Baseline",
+    "params": 2590425,
+    "gflops": 6.4427520000000005,
+    "levels": 3,
+    "strides": [
+      8.0,
+      16.0,
+      32.0
+    ],
+    "criterion": "v8DetectionLoss",
+    "loss": [
+      4.889898777008057,
+      13.940351486206055,
+      4.353201389312744
+    ],
+    "step_sec": 3.209498882293701,
+    "grad_norm": 1173.0003935301738,
+    "grad_nan": false,
+    "gam_forward": 0,
+    "wiou_bbox_forward": 0,
+    "bbox_forward": 1
+  },
+  {
+    "exp": 1,
+    "name": "Exp1_WIoU",
+    "params": 2590425,
+    "gflops": 6.4427520000000005,
+    "levels": 3,
+    "strides": [
+      8.0,
+      16.0,
+      32.0
+    ],
+    "criterion": "WIoUDetectionLoss",
+    "loss": [
+      6.4034881591796875,
+      12.54088020324707,
+      6.98383903503418
+    ],
+    "step_sec": 0.15740203857421875,
+    "grad_norm": 659.2092480334235,
+    "grad_nan": false,
+    "gam_forward": 0,
+    "wiou_bbox_forward": 1,
+    "bbox_forward": 0
+  },
+  {
+    "exp": 2,
+    "name": "Exp2_GAM",
+    "params": 4229785,
+    "gflops": 7.754496,
+    "levels": 3,
+    "strides": [
+      8.0,
+      16.0,
+      32.0
+    ],
+    "criterion": "v8DetectionLoss",
+    "loss": [
+      10.257266998291016,
+      17.410663604736328,
+      8.296223640441895
+    ],
+    "step_sec": 0.2292792797088623,
+    "grad_norm": 119.5114555127761,
+    "grad_nan": false,
+    "gam_forward": 1,
+    "wiou_bbox_forward": 0,
+    "bbox_forward": 1
+  },
+  {
+    "exp": 3,
+    "name": "Exp3_GAM_WIoU",
+    "params": 4229785,
+    "gflops": 7.754496,
+    "levels": 3,
+    "strides": [
+      8.0,
+      16.0,
+      32.0
+    ],
+    "criterion": "WIoUDetectionLoss",
+    "loss": [
+      11.234281539916992,
+      14.801466941833496,
+      8.237054824829102
+    ],
+    "step_sec": 0.0999295711517334,
+    "grad_norm": 66.08959020576839,
+    "grad_nan": false,
+    "gam_forward": 1,
+    "wiou_bbox_forward": 1,
+    "bbox_forward": 0
+  }
+]

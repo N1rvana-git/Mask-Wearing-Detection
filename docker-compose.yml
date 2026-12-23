@@ -1,0 +1,92 @@
+# Phase 5 - dual-track production topology.
+#
+#   track A (edge)   : Nginx serves edge-web/dist (WebGPU/WASM, same-origin,
+#                      COOP/COEP/CORP) - no cloud inference, no image upload.
+#   track B (cloud)  : slim FastAPI + ONNX Runtime fallback for the WeChat
+#                      mini-program (requirements-inference.txt, no torch).
+#
+# Nginx also reverse-proxies /api/ and /ws to the backend. The static root is
+# the *assembled* package (`edge-web/dist`), never the Vite dev server.
+#
+# Prerequisite:
+#   cd edge-web && npm ci && npm run build:prod
+#
+# Start:
+#   docker compose up -d --build
+#   http://localhost:${HTTP_PORT:-8080}/index.html
+#
+# TLS (optional): replace the default.conf mount with ./deployment/nginx/https.conf
+# and publish 443; see deployment/nginx/https.conf for the exact contract.
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # Override on a network that can reach a PyPI mirror:
+        #   PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple/ docker compose build
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-https://pypi.org/simple}
+    image: mask-detection-backend:phase5
+    container_name: mask_detection_backend
+    environment:
+      - APP_ENV=production
+      - PYTHONPATH=/app
+      - CORS_ORIGINS=${CORS_ORIGINS:-}
+      - MASK_API_KEY=${MASK_API_KEY:-}
+    ports:
+      # Bind to loopback by default so external traffic goes through Nginx rate
+      # limits and body caps; set BACKEND_BIND_HOST=0.0.0.0 only for LAN
+      # mini-program debugging.
+      - "${BACKEND_BIND_HOST:-127.0.0.1}:${BACKEND_PORT:-5000}:5000"
+    volumes:
+      - ./logs:/app/logs
+    networks:
+      - mask_detection_network
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import sys, urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:5000/api/health', timeout=4).status == 200 else 1)",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 90s
+
+  # Browser-side AI + reverse proxy. The container is intentionally dumb: all
+  # routing/security lives in deployment/nginx/*.conf.
+  edge-web:
+    image: nginx:1.27.4-alpine
+    container_name: mask_detection_edge_web
+    ports:
+      - "${HTTP_PORT:-8080}:80"
+    volumes:
+      - ./deployment/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./deployment/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./deployment/nginx/snippets:/etc/nginx/snippets:ro
+      - ./deployment/nginx/mime.types:/etc/nginx/mime.types:ro
+      # Self-contained release: models/, golden/ and ort/ are already assembled
+      # and SHA256-verified inside dist/ by scripts/bundle-dist.mjs.
+      - ./edge-web/dist:/usr/share/nginx/html:ro
+      # TLS only:
+      # - ./deployment/nginx/https.conf:/etc/nginx/conf.d/default.conf:ro
+      # - ./deployment/nginx/ssl:/etc/nginx/ssl:ro
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - mask_detection_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+networks:
+  mask_detection_network:
+    driver: bridge

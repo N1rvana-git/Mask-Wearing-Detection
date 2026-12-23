@@ -1,0 +1,14 @@
+# Phase 5 dependency split - compatibility entry point.
+#
+# Historically `pip install -r requirements.txt` installed everything, including
+# the multi-GB PyTorch/Ultralytics training stack. The cloud fallback service
+# (WeChat mini-program) only needs ONNX Runtime, so the default now resolves to
+# the slim inference set.
+#
+#   Cloud fallback / production image : pip install -r requirements-inference.txt
+#   Training, export, quantization     : pip install -r requirements-train.txt
+#   API tests + lint                   : pip install -r requirements-dev.txt
+#
+# This file is kept as an alias so existing docs/scripts that reference
+# requirements.txt keep working. It intentionally does NOT install torch.
+-r requirements-inference.txt

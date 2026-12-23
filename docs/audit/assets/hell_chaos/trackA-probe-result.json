@@ -1,0 +1,104 @@
+{
+  "probe": true,
+  "ok": true,
+  "exp": 1,
+  "name": "Exp1_WIoU",
+  "device": "cpu",
+  "imgsz": 320,
+  "batch": 4,
+  "workers": 0,
+  "epochs_requested": 1,
+  "amp": false,
+  "pretrained": true,
+  "log": "E:\\graduation_project\\Mask-Wearing-Detection\\runs\\trackA_ablation\\probe_run.log",
+  "dataset": "E:\\graduation_project\\Mask-Wearing-Detection\\runs\\trackA_ablation\\probe_dataset\\probe.yaml",
+  "run_dir": "E:\\graduation_project\\Mask-Wearing-Detection\\runs\\trackA_ablation\\probe_run",
+  "wiou_calls": 1,
+  "epochs_completed": 1,
+  "stats": {
+    "calls": 1,
+    "records": 1,
+    "anchors_total": 80,
+    "iou": {
+      "n_calls": 1,
+      "min": 0.21277597546577454,
+      "mean": 0.5844833254814148,
+      "max": 0.9254536032676697
+    },
+    "r": {
+      "n_calls": 1,
+      "min": 0.1738322228193283,
+      "mean": 0.7428829073905945,
+      "max": 1.1233185529708862
+    },
+    "r_wiou_max": 1.035048007965088,
+    "loss_iou": {
+      "min": 0.21388578414916992,
+      "mean": 0.21388578414916992,
+      "max": 0.21388578414916992
+    },
+    "target_scores_sum": {
+      "min": 23.909929275512695,
+      "mean": 23.909929275512695,
+      "max": 23.909929275512695
+    },
+    "iou_mean_running_last": 0.9313753843307495
+  },
+  "torch": "2.1.2+cu118",
+  "ultralytics": "8.4.14",
+  "cuda_available": true,
+  "train_images": 4,
+  "val_images": 4,
+  "initial_model_class": "DetectionModel",
+  "train_elapsed_sec": 17.79,
+  "callback_state": {
+    "epoch": 1,
+    "calls": 1,
+    "criterion_class": "WIoUDetectionLoss",
+    "model_class": "WIoUDetectionModel",
+    "trainer_class": "WIoUDetectionTrainer"
+  },
+  "epoch_summaries": [
+    {
+      "epoch": 1,
+      "wiou_calls": 1,
+      "calls_this_epoch": 1,
+      "iou": {
+        "n_calls": 1,
+        "min": 0.21277597546577454,
+        "mean": 0.5844833254814148,
+        "max": 0.9254536032676697
+      },
+      "r": {
+        "n_calls": 1,
+        "min": 0.1738322228193283,
+        "mean": 0.7428829073905945,
+        "max": 1.1233185529708862
+      },
+      "loss_iou": {
+        "min": 0.21388578414916992,
+        "mean": 0.21388578414916992,
+        "max": 0.21388578414916992
+      }
+    }
+  ],
+  "trainer_class": "WIoUDetectionTrainer",
+  "trained_model_class": "WIoUDetectionModel",
+  "criterion_class": "WIoUDetectionLoss",
+  "bbox_loss_class": "WIoUBboxLoss",
+  "epochs_ran": 1,
+  "results_csv": "E:\\graduation_project\\Mask-Wearing-Detection\\runs\\trackA_ablation\\probe_run\\results.csv",
+  "results_csv_rows": 1,
+  "last_row": {
+    "epoch": "1",
+    "time": "3.14309",
+    "train/box_loss": "1.60414",
+    "train/cls_loss": "4.24039",
+    "train/dfl_loss": "2.04268",
+    "metrics/precision(B)": "0.00781",
+    "metrics/recall(B)": "0.25",
+    "metrics/mAP50(B)": "0.10097",
+    "metrics/mAP50-95(B)": "0.02019"
+  },
+  "callback_assertion_passed": true
+}

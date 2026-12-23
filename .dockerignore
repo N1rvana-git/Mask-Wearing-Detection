@@ -1,0 +1,122 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.venv/
+.venv-*/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# Docker
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# Documentation
+README.md
+*.md
+docs/
+archive/
+
+# Tests
+tests/
+test/
+test_*.py
+*_test.py
+
+# Logs (mounted as a volume)
+logs/
+*.log
+
+# Uploads (mounted as a volume)
+backend/uploads/
+
+# Heavy repository areas that the inference image never needs. Only the v2
+# fp32_sim ONNX is re-included: Dockerfile bakes it at the same relative path
+# (artifacts/edge_v2/...) as the local default model used by ModelLoader.
+artifacts/*
+!artifacts/edge_v2/
+artifacts/edge_v2/*
+!artifacts/edge_v2/yolo11n_mask_fp32_sim.onnx
+baselines/
+data/
+edge-web/
+gpu_optimization/
+maskdataset/
+models/
+runs/
+Web/
+scripts/
+weights/*.pt
+weights/*.engine
+
+# Temporary files
+tmp/
+temp/
+.tmp/
+
+# Node modules (if any)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Coverage reports
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# Deployment / local env
+deployment/
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local

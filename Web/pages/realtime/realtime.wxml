@@ -1,0 +1,73 @@
+<view class="page">
+  <view class="video-shell">
+    <camera
+      id="camera"
+      device-position="{{devicePosition}}"
+      flash="{{flashMode}}"
+      mode="normal"
+      resolution="high"
+      frame-size="medium"
+      binderror="handleCameraError"
+      bindstop="handleCameraStop"
+      class="camera">
+    </camera>
+    <canvas
+      type="2d"
+      id="overlay"
+      canvas-id="overlayCanvas"
+      class="overlay">
+    </canvas>
+    <canvas
+      type="2d"
+      id="frameEncoder"
+      canvas-id="frameEncoder"
+      class="encoder">
+    </canvas>
+  </view>
+
+  <view class="hud">
+    <view class="status">
+      <text class="status-dot {{connected ? 'on' : 'off'}}"></text>
+      <text>{{connected ? '已连接后端' : (needsConfig ? '未配置服务地址' : '等待连接')}}</text>
+    </view>
+    <view class="stats">
+      <text>FPS: {{stats.fps}}</text>
+      <text>Detections: {{stats.detectionCount}}</text>
+    </view>
+  </view>
+
+  <view class="controls">
+    <button class="primary" bindtap="toggleStreaming">{{streaming ? '停止检测' : '开始检测'}}</button>
+    <button class="ghost" bindtap="switchCamera">切换摄像头</button>
+    <button class="ghost" bindtap="toggleConfigPanel">配置服务</button>
+  </view>
+
+  <view class="config-panel" wx:if="{{showConfigPanel}}">
+    <view class="config-field">
+      <text class="config-label">服务地址（ws:// 或 wss://）</text>
+      <input
+        class="config-input"
+        type="text"
+        value="{{configUrlInput}}"
+        placeholder="ws://192.168.1.10:5000/ws 或 wss://example.com/ws"
+        bindinput="handleConfigUrlInput"
+      />
+    </view>
+    <view class="config-field">
+      <text class="config-label">API 密钥（可选，留空表示未开启鉴权）</text>
+      <input
+        class="config-input"
+        type="text"
+        password="{{true}}"
+        value="{{configApiKeyInput}}"
+        placeholder="与后端 MASK_API_KEY 一致"
+        bindinput="handleConfigApiKeyInput"
+      />
+    </view>
+    <text class="config-error" wx:if="{{configError}}">{{configError}}</text>
+    <view class="config-actions">
+      <button class="primary" bindtap="saveServerConfig">保存并连接</button>
+      <button class="ghost" bindtap="closeConfigPanel">取消</button>
+    </view>
+  </view>
+</view>

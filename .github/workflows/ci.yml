@@ -1,0 +1,79 @@
+name: Edge-Web & MiniProgram CI
+
+on: [push, pull_request]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: edge-web/package-lock.json
+      - name: Install & verify edge-web
+        working-directory: edge-web
+        run: |
+          npm ci
+          npx tsc --noEmit
+          npx vitest run
+          npx vite build
+      - name: Verify MiniProgram unit tests
+        run: node --test Web/tests/*.test.mjs
+
+  backend-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            requirements-dev.txt
+            requirements-inference.txt
+      - name: Install backend dev dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Verify backend unit tests
+        run: python -m pytest backend/tests -q
+
+  deploy-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate docker-compose.yml
+        run: docker compose config --quiet
+      - name: Validate Nginx HTTP config (nginx -t)
+        run: |
+          docker run --rm --add-host backend:127.0.0.1 \
+            -v "$PWD/deployment/nginx/nginx.conf:/etc/nginx/nginx.conf:ro" \
+            -v "$PWD/deployment/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro" \
+            -v "$PWD/deployment/nginx/snippets:/etc/nginx/snippets:ro" \
+            -v "$PWD/deployment/nginx/mime.types:/etc/nginx/mime.types:ro" \
+            nginx:1.27.4-alpine nginx -t
+      - name: Validate Nginx HTTPS config (nginx -t)
+        run: |
+          ssl_dir="$(mktemp -d /tmp/ci-nginx-ssl.XXXXXX)"
+          trap 'rm -rf "$ssl_dir"' EXIT
+          openssl req -x509 -nodes -newkey rsa:2048 -days 1 \
+            -subj "/CN=localhost" \
+            -keyout "$ssl_dir/privkey.pem" \
+            -out "$ssl_dir/cert.pem"
+          chmod 755 "$ssl_dir"
+          chmod 644 "$ssl_dir/cert.pem" "$ssl_dir/privkey.pem"
+          docker run --rm --add-host backend:127.0.0.1 \
+            -v "$PWD/deployment/nginx/nginx.conf:/etc/nginx/nginx.conf:ro" \
+            -v "$PWD/deployment/nginx/https.conf:/etc/nginx/conf.d/default.conf:ro" \
+            -v "$PWD/deployment/nginx/snippets:/etc/nginx/snippets:ro" \
+            -v "$PWD/deployment/nginx/mime.types:/etc/nginx/mime.types:ro" \
+            -v "$ssl_dir:/etc/nginx/ssl:ro" \
+            nginx:1.27.4-alpine nginx -t
+      - name: Assert strict CSP without wildcard schemes
+        run: |
+          csp_lines="$(grep -vE '^[[:space:]]*#' deployment/nginx/snippets/security-headers.conf | grep 'Content-Security-Policy')"
+          test -n "$csp_lines"
+          if printf '%s\n' "$csp_lines" | grep -Eq 'https?:'; then
+            echo "Forbidden wildcard http:/https: scheme found in Content-Security-Policy" >&2
+            exit 1
+          fi

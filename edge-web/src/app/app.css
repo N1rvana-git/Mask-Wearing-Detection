@@ -1,0 +1,342 @@
+/* Phase 4 interaction UI: dark, high-contrast, zero-animation (animations would
+   add compositor work to the very frame budget we are measuring). */
+:root {
+  color-scheme: dark;
+  --bg: #070b12;
+  --panel: #0f1622;
+  --panel-2: #131c2b;
+  --border: #263349;
+  --fg: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --ok: #22c55e;
+  --warn: #f59e0b;
+  --bad: #ef4444;
+  --mono: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: radial-gradient(1200px 600px at 20% -10%, #122033 0%, var(--bg) 55%);
+  color: var(--fg);
+  font: 14px/1.5 -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+.topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px 10px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: 0.2px;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.topnav a {
+  color: var(--accent);
+  font-size: 13px;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  white-space: nowrap;
+}
+
+.topnav a:hover {
+  border-color: var(--accent);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 18px;
+  padding: 12px 24px 28px;
+  align-items: start;
+}
+
+@media (max-width: 1080px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --- viewport ------------------------------------------------------------ */
+.viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: min(66vh, 620px);
+  background: #02040a;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #02040a;
+}
+
+/* Only the video is mirrored; the overlay canvas is never transformed. */
+#video {
+  transform-origin: center center;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+  background: linear-gradient(160deg, rgba(15, 22, 34, 0.6), rgba(2, 4, 10, 0.85));
+}
+
+.placeholder[hidden] {
+  display: none;
+}
+
+/* --- controls ------------------------------------------------------------ */
+.controls {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.control-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.field select {
+  background: var(--panel-2);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 8px;
+  font: inherit;
+  min-width: 150px;
+}
+
+.field-label {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--muted);
+  user-select: none;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+button {
+  background: var(--panel-2);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+button.primary {
+  background: #0e7490;
+  border-color: #155e75;
+  font-weight: 600;
+}
+
+button.primary:hover:not(:disabled) {
+  background: #0e8aa6;
+}
+
+button[data-active='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #0b2233;
+}
+
+.stage-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--muted);
+  min-height: 22px;
+}
+
+#stage-progress {
+  flex: 1 1 auto;
+  max-width: 320px;
+  height: 8px;
+  accent-color: var(--accent);
+}
+
+.stage-name {
+  min-width: 92px;
+  color: var(--fg);
+}
+
+.stage-name[data-stage='ready'] {
+  color: var(--ok);
+}
+
+.stage-name[data-stage='error'] {
+  color: var(--bad);
+}
+
+.stage-percent {
+  min-width: 40px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stage-message {
+  flex: 1 1 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.error-banner {
+  border: 1px solid #7f1d1d;
+  background: #2a0f12;
+  color: #fecaca;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  white-space: pre-wrap;
+}
+
+/* --- HUD ----------------------------------------------------------------- */
+.hud {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px 16px;
+  position: sticky;
+  top: 12px;
+}
+
+.hud h2 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--accent);
+  letter-spacing: 0.3px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.legend i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  margin-right: 5px;
+}
+
+.hud-grid {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 5px 10px;
+  margin: 0;
+  font-size: 12px;
+}
+
+.hud-grid dt {
+  color: var(--muted);
+}
+
+.hud-grid dd {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  overflow-wrap: anywhere;
+}
+
+.hud-grid dd.accent {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.hud-grid dd.warn {
+  color: var(--warn);
+}
+
+.hud-note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.55;
+}

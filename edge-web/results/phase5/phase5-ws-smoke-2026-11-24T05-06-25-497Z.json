@@ -1,0 +1,48 @@
+{
+  "url": "ws://127.0.0.1:18080/ws",
+  "events": [
+    {
+      "step": "ping",
+      "response": {
+        "type": "pong",
+        "timestamp": "2026-11-24T05:06:25.559544+00:00"
+      }
+    },
+    {
+      "step": "frame",
+      "roundTripMs": 355,
+      "detection_count": 5,
+      "classes": [
+        "mask",
+        "mask",
+        "no_mask",
+        "mask",
+        "mask"
+      ],
+      "inference_time": 0.28467559814453125
+    }
+  ],
+  "checks": [
+    {
+      "name": "WebSocket handshake through Nginx succeeded",
+      "ok": true,
+      "detail": "ws://127.0.0.1:18080/ws"
+    },
+    {
+      "name": "ping -> pong",
+      "ok": true,
+      "detail": "{\"type\":\"pong\",\"timestamp\":\"2026-11-24T05:06:25.559544+00:00\"}"
+    },
+    {
+      "name": "frame -> result with detections",
+      "ok": true,
+      "detail": "5 detections, 355 ms"
+    },
+    {
+      "name": "result payload carries boxes/classes",
+      "ok": true,
+      "detail": "5 boxes"
+    }
+  ],
+  "passed": true
+}

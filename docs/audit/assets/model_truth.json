@@ -1,0 +1,28 @@
+{
+  "is_stock_yolo11n": true,
+  "has_gam": false,
+  "has_custom_attention": false,
+  "has_p2_stride4_head": false,
+  "n_levels": 3,
+  "strides": [
+    8.0,
+    16.0,
+    32.0
+  ],
+  "params_unfused": 2590425,
+  "params_fused": 2582737,
+  "gflops_640": 6.443,
+  "names": {
+    "0": "R_mask",
+    "1": "W_mask",
+    "2": "N_mask"
+  },
+  "checkpoint": {
+    "path": "E:\\graduation_project\\Mask-Wearing-Detection\\artifacts\\source\\best.pt",
+    "sha256": "dbb2b48de600c259066c0e2708ecf60c4267f3c431e4b992bf40b66f075f3d9a",
+    "size": 5482387,
+    "epoch": -1,
+    "best_fitness": null,
+    "embedded_epochs": 185
+  }
+}

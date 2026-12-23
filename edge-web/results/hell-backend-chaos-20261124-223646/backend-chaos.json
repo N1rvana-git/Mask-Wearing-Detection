@@ -1,0 +1,495 @@
+{
+  "level": 6,
+  "startedAt": "2026-11-24T22:37:05.331374",
+  "port": 5099,
+  "storm": {
+    "stormSeconds": 4.085029600188136,
+    "clients": 20,
+    "normalFrameResults": 40,
+    "missingImageShape": 0,
+    "outOfBoundsBoxes": 0,
+    "wsErrors": [],
+    "health": {
+      "probes": 39,
+      "status200": 39,
+      "statusDistribution": {
+        "200": 39
+      },
+      "p95Ms": 118.9425999764353,
+      "maxMs": 414.0464998781681,
+      "meanMs": 29.085487187004244,
+      "samples": [
+        {
+          "status": 200,
+          "latencyMs": 4.551799967885017,
+          "body": {
+            "status": "healthy",
+            "timestamp": "2026-11-24T22:36:59.034100",
+            "model_loaded": true
+          }
+        },
+        {
+          "status": 200,
+          "latencyMs": 4.507000092417002,
+          "body": {
+            "status": "healthy",
+            "timestamp": "2026-11-24T22:36:59.148262",
+            "model_loaded": true
+          }
+        },
+        {
+          "status": 200,
+          "latencyMs": 10.674000019207597,
+          "body": {
+            "status": "healthy",
+            "timestamp": "2026-11-24T22:36:59.260473",
+            "model_loaded": true
+          }
+        },
+        {
+          "status": 200,
+          "latencyMs": 4.478799877688289,
+          "body": {
+            "status": "healthy",
+            "timestamp": "2026-11-24T22:36:59.378426",
+            "model_loaded": true
+          }
+        },
+        {
+          "status": 200,
+          "latencyMs": 4.296800121665001,
+          "body": {
+            "status": "healthy",
+            "timestamp": "2026-11-24T22:36:59.489171",
+            "model_loaded": true
+          }
+        },
+        {
+          "status": 200,
+          "latencyMs": 5.494599929079413,
+          "body": {
+            "status": "healthy",
+            "timestamp": "2026-11-24T22:37:04.106375",
+            "model_loaded": true
+          }
+        },
+        {
+          "status": 200,
+          "latencyMs": 5.689600016921759,
+          "body": {
+            "status": "healthy",
+            "timestamp": "2026-11-24T22:37:04.213659",
+            "model_loaded": true
+          }
+        },
+        {
+          "status": 200,
+          "latencyMs": 21.45359991118312,
+          "body": {
+            "status": "healthy",
+            "timestamp": "2026-11-24T22:37:04.331957",
+            "model_loaded": true
+          }
+        },
+        {
+          "status": 200,
+          "latencyMs": 10.237200185656548,
+          "body": {
+            "status": "healthy",
+            "timestamp": "2026-11-24T22:37:04.463581",
+            "model_loaded": true
+          }
+        },
+        {
+          "status": 200,
+          "latencyMs": 11.425599921494722,
+          "body": {
+            "status": "healthy",
+            "timestamp": "2026-11-24T22:37:04.589910",
+            "model_loaded": true
+          }
+        }
+      ]
+    },
+    "wsResults": [
+      {
+        "client": 5,
+        "sent": [
+          "ping",
+          "frame0",
+          "frame1",
+          "invalid-json",
+          "truncated-base64"
+        ],
+        "normalResults": 2,
+        "errors": [],
+        "reconnects": 0,
+        "outOfBounds": [],
+        "missingImageShape": 0,
+        "disconnects": 0
+      },
+      {
+        "client": 8,
+        "sent": [
+          "ping",
+          "frame0",
+          "frame1",
+          "invalid-json",
+          "truncated-base64"
+        ],
+        "normalResults": 2,
+        "errors": [],
+        "reconnects": 0,
+        "outOfBounds": [],
+        "missingImageShape": 0,
+        "disconnects": 0
+      },
+      {
+        "client": 11,
+        "sent": [
+          "ping",
+          "frame0",
+          "frame1",
+          "invalid-json",
+          "truncated-base64"
+        ],
+        "normalResults": 2,
+        "errors": [],
+        "reconnects": 0,
+        "outOfBounds": [],
+        "missingImageShape": 0,
+        "disconnects": 0
+      },
+      {
+        "client": 2,
+        "sent": [
+          "ping",
+          "frame0",
+          "frame1",
+          "invalid-json",
+          "truncated-base64"
+        ],
+        "normalResults": 2,
+        "errors": [],
+        "reconnects": 1,
+        "outOfBounds": [],
+        "missingImageShape": 0,
+        "disconnects": 0
+      },
+      {
+        "client": 6,
+        "sent": [
+          "ping",
+          "frame0",
+          "frame1",
+          "invalid-json",
+          "truncated-base64",
+          "abrupt-frame"
+        ],
+        "normalResults": 2,
+        "errors": [],
+        "reconnects": 0,
+        "outOfBounds": [],
+        "missingImageShape": 0,
+        "disconnects": 1
+      },
+      {
+        "client": 3,
+        "sent": [
+          "ping",
+          "frame0",
+          "frame1",
+          "invalid-json",
+          "truncated-base64",
+          "abrupt-frame"
+        ],
+        "normalResults": 2,
+        "errors": [],
+        "reconnects": 1,
+        "outOfBounds": [],
+        "missingImageShape": 0,
+        "disconnects": 1
+      },
+      {
+        "client": 1,
+        "sent": [
+          "ping",
+          "frame0",
+          "frame1",
+          "invalid-json",
+          "truncated-base64",
+          "oversized"
+        ],
+        "normalResults": 2,
+        "errors": [],
+        "reconnects": 1,
+        "outOfBounds": [],
+        "missingImageShape": 0,
+        "disconnects": 0
+      },
+      {
+        "client": 9,
+        "sent": [
+          "ping",
+          "frame0",
+          "frame1",
+          "invalid-json",
+          "truncated-base64",
+          "abrupt-frame"
+        ],
+        "normalResults": 2,
+        "errors": [],
+        "reconnects": 0,
+        "outOfBounds": [],
+        "missingImageShape": 0,
+        "disconnects": 1
+      },
+      {
+        "client": 10,
+        "sent": [
+          "ping",
+          "frame0",
+          "frame1",
+          "invalid-json",
+          "truncated-base64"
+        ],
+        "normalResults": 2,
+        "errors": [],
+        "reconnects": 0,
+        "outOfBounds": [],
+        "missingImageShape": 0,
+        "disconnects": 0
+      },
+      {
+        "client": 15,
+        "sent": [
+          "ping",
+          "frame0",
+          "frame1",
+          "invalid-json",
+          "truncated-base64",
+          "abrupt-frame"
+        ],
+        "normalResults": 2,
+        "errors": [],
+        "reconnects": 0,
+        "outOfBounds": [],
+        "missingImageShape": 0,
+        "disconnects": 1
+      },
+      {
+        "client": 12,
+        "sent": [
+          "ping",
+          "frame0",
+          "frame1",
+          "invalid-json",
+          "truncated-base64",
+          "abrupt-frame"
+        ],
+        "normalResults": 2,
+        "errors": [],
+        "reconnects": 0,
+        "outOfBounds": [],
+        "missingImageShape": 0,
+        "disconnects": 1
+      },
+      {
+        "client": 7,
+        "sent": [
+          "ping",
+          "frame0",
+          "frame1",
+          "invalid-json",
+          "truncated-base64"
+        ],
+        "normalResults": 2,
+        "errors": [],
+        "reconnects": 0,
+        "outOfBounds": [],
+        "missingImageShape": 0,
+        "disconnects": 0
+      },
+      {
+        "client": 13,
+        "sent": [
+          "ping",
+          "frame0",
+          "frame1",
+          "invalid-json",
+          "truncated-base64"
+        ],
+        "normalResults": 2,
+        "errors": [],
+        "reconnects": 0,
+        "outOfBounds": [],
+        "missingImageShape": 0,
+        "disconnects": 0
+      },
+      {
+        "client": 14,
+        "sent": [
+          "ping",
+          "frame0",
+          "frame1",
+          "invalid-json",
+          "truncated-base64"
+        ],
+        "normalResults": 2,
+        "errors": [],
+        "reconnects": 0,
+        "outOfBounds": [],
+        "missingImageShape": 0,
+        "disconnects": 0
+      },
+      {
+        "client": 4,
+        "sent": [
+          "ping",
+          "frame0",
+          "frame1",
+          "invalid-json",
+          "truncated-base64"
+        ],
+        "normalResults": 2,
+        "errors": [],
+        "reconnects": 1,
+        "outOfBounds": [],
+        "missingImageShape": 0,
+        "disconnects": 0
+      },
+      {
+        "client": 0,
+        "sent": [
+          "ping",
+          "frame0",
+          "frame1",
+          "invalid-json",
+          "truncated-base64",
+          "oversized",
+          "abrupt-frame"
+        ],
+        "normalResults": 2,
+        "errors": [],
+        "reconnects": 1,
+        "outOfBounds": [],
+        "missingImageShape": 0,
+        "disconnects": 1
+      },
+      {
+        "client": 16,
+        "sent": [
+          "ping",
+          "frame0",
+          "frame1",
+          "invalid-json",
+          "truncated-base64"
+        ],
+        "normalResults": 2,
+        "errors": [],
+        "reconnects": 0,
+        "outOfBounds": [],
+        "missingImageShape": 0,
+        "disconnects": 0
+      },
+      {
+        "client": 18,
+        "sent": [
+          "ping",
+          "frame0",
+          "frame1",
+          "invalid-json",
+          "truncated-base64",
+          "abrupt-frame"
+        ],
+        "normalResults": 2,
+        "errors": [],
+        "reconnects": 0,
+        "outOfBounds": [],
+        "missingImageShape": 0,
+        "disconnects": 1
+      },
+      {
+        "client": 17,
+        "sent": [
+          "ping",
+          "frame0",
+          "frame1",
+          "invalid-json",
+          "truncated-base64"
+        ],
+        "normalResults": 2,
+        "errors": [],
+        "reconnects": 0,
+        "outOfBounds": [],
+        "missingImageShape": 0,
+        "disconnects": 0
+      },
+      {
+        "client": 19,
+        "sent": [
+          "ping",
+          "frame0",
+          "frame1",
+          "invalid-json",
+          "truncated-base64"
+        ],
+        "normalResults": 2,
+        "errors": [],
+        "reconnects": 0,
+        "outOfBounds": [],
+        "missingImageShape": 0,
+        "disconnects": 0
+      }
+    ]
+  },
+  "oversizedBatch": {
+    "status": 413,
+    "body": "{\"detail\":\"批量上传文件数量超过限制 (最大 16 个)\"}",
+    "passed": true
+  },
+  "miniBackpressureFuzz": {
+    "iterations": 1000,
+    "seed": "0x5eed1234",
+    "acquired": 164,
+    "released": 70,
+    "timedOut": 3,
+    "resets": 172,
+    "sweeps": 1,
+    "staleSweepsIgnored": 101,
+    "maxInFlightObservations": 1,
+    "finalSnapshot": {
+      "inFlight": true,
+      "inFlightStartedAt": 352450,
+      "msInFlight": 0,
+      "droppedFrames": 122,
+      "acceptedFrames": 165,
+      "timedOutUnlocks": 3,
+      "resets": 173
+    },
+    "failures": [],
+    "passed": true,
+    "exitCode": 0
+  },
+  "serverLogScan": {
+    "badLines": [],
+    "clean": true
+  },
+  "checks": {
+    "health_all_200": true,
+    "health_p95_lt_200ms": true,
+    "ws_image_shape_present": true,
+    "ws_boxes_in_bounds": true,
+    "ws_normal_results_positive": true,
+    "ws_no_unexpected_errors": true,
+    "batch_limit_413": true,
+    "server_no_uncaught_traceback": true,
+    "mini_backpressure_fuzz_1000": true
+  },
+  "passed": true,
+  "artifacts": {
+    "serverStdout": "E:\\graduation_project\\Mask-Wearing-Detection\\edge-web\\results\\hell-backend-chaos-20261124-223646\\uvicorn.stdout.log",
+    "serverStderr": "E:\\graduation_project\\Mask-Wearing-Detection\\edge-web\\results\\hell-backend-chaos-20261124-223646\\uvicorn.stderr.log",
+    "result": "E:\\graduation_project\\Mask-Wearing-Detection\\edge-web\\results\\hell-backend-chaos-20261124-223646\\backend-chaos.json"
+  }
+}

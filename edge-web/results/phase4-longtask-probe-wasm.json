@@ -1,0 +1,26 @@
+{
+  "idleBeforeStart": [
+    {
+      "start": 238,
+      "duration": 68,
+      "name": "self"
+    }
+  ],
+  "afterWasm": {
+    "longtasks": [
+      {
+        "start": 238,
+        "duration": 68,
+        "name": "self"
+      }
+    ],
+    "ready": "wasm",
+    "stats": {
+      "supported": true,
+      "count": 0,
+      "totalMs": 0,
+      "maxMs": 0,
+      "recentMs": []
+    }
+  }
+}
