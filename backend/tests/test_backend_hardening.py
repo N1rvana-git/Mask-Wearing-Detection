@@ -73,23 +73,23 @@ class _FakeOrtInput:
 class _FakeOrtSession:
     """Minimal onnxruntime.InferenceSession stand-in."""
 
-    def __init__(self, output: np.ndarray) -> None:
-        self._output = output
+    def __init__(self, output: Any, *, raw_outputs: bool = False) -> None:
+        self._outputs = output if raw_outputs else [output]
         self.last_feed: Dict[str, np.ndarray] = {}
 
     def get_inputs(self) -> List[_FakeOrtInput]:
         return [_FakeOrtInput()]
 
-    def run(self, output_names: Any, feed: Dict[str, np.ndarray]) -> List[np.ndarray]:
+    def run(self, output_names: Any, feed: Dict[str, np.ndarray]) -> Any:
         self.last_feed = feed
-        return [self._output]
+        return self._outputs
 
 
 class _FakeModelLoader:
     model_type = "onnx"
 
-    def __init__(self, output: np.ndarray) -> None:
-        self.ort_session = _FakeOrtSession(output)
+    def __init__(self, output: Any, *, raw_outputs: bool = False) -> None:
+        self.ort_session = _FakeOrtSession(output, raw_outputs=raw_outputs)
 
     def is_loaded(self) -> bool:
         return True
@@ -116,10 +116,26 @@ def _onnx_output(
     return np.transpose(data, (1, 0))[None, :, :]
 
 
-def _make_onnx_api(output: np.ndarray, *, max_detections: int = 300) -> MaskDetectionAPI:
+def _full_onnx_output(
+    rows: List[Tuple[float, float, float, float, int, float]],
+    num_classes: int = 3,
+) -> np.ndarray:
+    """Build the production (1, 4+nc, 8400) layout with trailing zero anchors."""
+    sparse = _onnx_output(rows, num_classes)
+    output = np.zeros((1, 4 + num_classes, 8400), dtype=np.float32)
+    output[:, :, : sparse.shape[2]] = sparse
+    return output
+
+
+def _make_onnx_api(
+    output: Any,
+    *,
+    max_detections: int = 300,
+    raw_outputs: bool = False,
+) -> MaskDetectionAPI:
     """Build a MaskDetectionAPI without loading any weights."""
     api = object.__new__(MaskDetectionAPI)
-    api.model_loader = _FakeModelLoader(output)
+    api.model_loader = _FakeModelLoader(output, raw_outputs=raw_outputs)
     api.conf_threshold = 0.25
     api.iou_threshold = 0.45
     api.max_detections = max_detections
@@ -226,6 +242,110 @@ def test_onnx_postprocess_clips_boxes_and_applies_max_detections() -> None:
     assert len(limited["detections"]) == 2
     for detection in limited["detections"]:
         _assert_box_in_bounds(detection["bbox"], 640, 480)
+
+
+def test_onnx_full_size_valid_output_preserves_detections_and_limit() -> None:
+    image = np.zeros((480, 640, 3), dtype=np.uint8)
+    rows: List[Tuple[float, float, float, float, int, float]] = [
+        # Partially outside the original image: left and right clipping still apply.
+        (10.0, 100.0, 100.0, 80.0, 0, 0.9),
+        (200.0, 90.0, 80.0, 80.0, 1, 0.9),
+        (630.0, 200.0, 100.0, 60.0, 2, 0.9),
+        (500.0, 350.0, 60.0, 60.0, 0, 0.9),
+        # Fully outside: still discarded rather than returned.
+        (-500.0, 280.0, 100.0, 100.0, 1, 0.9),
+    ]
+    sparse_output = _onnx_output(rows)
+    full_output = _full_onnx_output(rows)
+    assert full_output.shape == (1, 7, 8400)
+
+    full_result = _make_onnx_api(full_output).detect_image(
+        image, return_annotated=False
+    )
+    sparse_result = _make_onnx_api(sparse_output).detect_image(
+        image, return_annotated=False
+    )
+
+    assert full_result["success"] is True
+    assert len(full_result["detections"]) == 4
+    assert full_result["detections"] == sparse_result["detections"]
+    for detection in full_result["detections"]:
+        _assert_box_in_bounds(detection["bbox"], 640, 480)
+
+    limited_result = _make_onnx_api(
+        full_output, max_detections=2
+    ).detect_image(image, return_annotated=False)
+    assert limited_result["success"] is True
+    assert limited_result["detections"] == full_result["detections"][:2]
+
+
+@pytest.mark.parametrize(
+    ("dtype", "score"),
+    [
+        pytest.param(np.float16, 0.9, id="float16"),
+        pytest.param(np.float32, 0.9, id="float32"),
+        pytest.param(np.float64, 0.9, id="float64"),
+        pytest.param(np.int32, 1.0, id="int32"),
+    ],
+)
+def test_onnx_output_accepts_real_numeric_dtypes(dtype: Any, score: float) -> None:
+    image = np.zeros((480, 640, 3), dtype=np.uint8)
+    output = _onnx_output([(320.0, 240.0, 100.0, 80.0, 0, score)]).astype(dtype)
+
+    result = _make_onnx_api(output).detect_image(image, return_annotated=False)
+
+    assert result["success"] is True
+    assert len(result["detections"]) == 1
+    _assert_box_in_bounds(result["detections"][0]["bbox"], 640, 480)
+
+
+def _invalid_onnx_output_cases() -> List[Any]:
+    base = _full_onnx_output([(320.0, 240.0, 100.0, 80.0, 0, 0.9)])
+    nan_score = base.copy()
+    nan_score[0, 4, 0] = np.nan
+    nan_coordinate = base.copy()
+    nan_coordinate[0, 0, 0] = np.nan
+    positive_inf = base.copy()
+    positive_inf[0, 4, 0] = np.inf
+    negative_inf = base.copy()
+    negative_inf[0, 4, 0] = -np.inf
+
+    return [
+        pytest.param(np.zeros((1, 8400, 7), dtype=np.float32), False, id="transposed-layout"),
+        pytest.param(np.zeros((2, 7, 8400), dtype=np.float32), False, id="extra-batch"),
+        pytest.param(np.zeros((1, 6, 8400), dtype=np.float32), False, id="wrong-channels"),
+        pytest.param(np.zeros((7, 8400), dtype=np.float32), False, id="missing-dimension"),
+        pytest.param(np.zeros((1, 7, 0), dtype=np.float32), False, id="zero-anchors"),
+        pytest.param([], True, id="empty-outputs"),
+        pytest.param(None, True, id="outputs-none"),
+        pytest.param(42, True, id="outputs-scalar"),
+        pytest.param(base, True, id="outputs-ndarray-instead-of-sequence"),
+        pytest.param([None], True, id="output-tensor-not-ndarray"),
+        pytest.param([base.tolist()], True, id="output-tensor-nested-list"),
+        pytest.param(nan_score, False, id="nan-score"),
+        pytest.param(nan_coordinate, False, id="nan-coordinate"),
+        pytest.param(positive_inf, False, id="positive-inf"),
+        pytest.param(negative_inf, False, id="negative-inf"),
+        pytest.param(base.astype(object), False, id="object-dtype"),
+        pytest.param(base.astype("<U16"), False, id="string-dtype"),
+        pytest.param(base.astype(np.complex64), False, id="complex-dtype"),
+        pytest.param(base.astype(bool), False, id="bool-dtype"),
+    ]
+
+
+@pytest.mark.parametrize("outputs,raw_outputs", _invalid_onnx_output_cases())
+def test_onnx_invalid_output_returns_structured_failure(
+    outputs: Any, raw_outputs: bool
+) -> None:
+    image = np.zeros((480, 640, 3), dtype=np.uint8)
+    api = _make_onnx_api(outputs, raw_outputs=raw_outputs)
+
+    result = api.detect_image(image, return_annotated=False)
+
+    assert result["success"] is False
+    assert result["error"]
+    assert result["detections"] == []
+    assert result["detection_count"] == 0
 
 
 # ---------------------------------------------------------------------------

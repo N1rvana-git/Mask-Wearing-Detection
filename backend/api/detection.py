@@ -157,10 +157,11 @@ class MaskDetectionAPI:
             
             # 执行推理
             outputs = ort_session.run(None, {input_name: img})
+            raw = self._validate_onnx_outputs(outputs)
             
             # 2. 后处理 (Decoding & NMS)
             # 输出形状通常是 (1, 4+nc, 8400) -> 需要转置为 (1, 8400, 4+nc)
-            pred = np.transpose(outputs[0], (0, 2, 1))
+            pred = np.transpose(raw, (0, 2, 1))
             data = pred[0] # 取第一个 batch, 形状 (8400, 7) [cx, cy, w, h, score_cls1, score_cls2, score_cls3]
             
             boxes: List[List[float]] = []
@@ -309,6 +310,33 @@ class MaskDetectionAPI:
     # ------------------------------------------------------------------
     # Utilities
     # ------------------------------------------------------------------
+    def _validate_onnx_outputs(self, outputs: Any) -> np.ndarray:
+        """Reject malformed ONNX results before any shape-dependent postprocessing."""
+        if not isinstance(outputs, (list, tuple)):
+            raise TypeError("ONNX outputs must be a list or tuple")
+        if not outputs:
+            raise ValueError("ONNX outputs must not be empty")
+
+        raw = outputs[0]
+        if not isinstance(raw, np.ndarray):
+            raise TypeError("ONNX output tensor must be a numpy.ndarray")
+        if raw.ndim != 3:
+            raise ValueError(f"ONNX output must be 3-D, got shape {raw.shape}")
+        if raw.shape[0] != 1:
+            raise ValueError(f"ONNX output batch size must be 1, got shape {raw.shape}")
+        expected_channels = 4 + len(self.class_names)
+        if raw.shape[1] != expected_channels:
+            raise ValueError(
+                f"ONNX output channels must be {expected_channels}, got shape {raw.shape}"
+            )
+        if raw.shape[2] <= 0:
+            raise ValueError(f"ONNX output anchors must be positive, got shape {raw.shape}")
+        if raw.dtype.kind not in "fiu":
+            raise TypeError(f"ONNX output dtype must be real numeric, got {raw.dtype}")
+        if not bool(np.isfinite(raw).all()):
+            raise ValueError("ONNX output contains non-finite values")
+        return raw
+
     def _annotate_image(self, image: np.ndarray, detections: List[Dict[str, Any]]) -> np.ndarray:
         for detection in detections:
             x1, y1, x2, y2 = detection["bbox"]
