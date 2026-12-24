@@ -90,8 +90,43 @@ function createRealtimeHarness(options = {}) {
   const connectCalls = [];
   const warnings = [];
   const toasts = [];
+  const drawCalls = {
+    clearRect: [],
+    strokeRect: [],
+    fillRect: [],
+    fillText: []
+  };
   let listenerStarts = 0;
   let listenerStops = 0;
+
+  const overlayCtx = {
+    fillStyle: '',
+    strokeStyle: '',
+    lineWidth: 0,
+    font: '',
+    measureText(text) {
+      return { width: String(text).length * 8 };
+    },
+    clearRect(...args) {
+      drawCalls.clearRect.push(args);
+    },
+    strokeRect(...args) {
+      drawCalls.strokeRect.push(args);
+    },
+    fillRect(...args) {
+      drawCalls.fillRect.push(args);
+    },
+    fillText(...args) {
+      drawCalls.fillText.push(args);
+    }
+  };
+  const overlayCanvas = {
+    width: 200,
+    height: 100,
+    getContext() {
+      return overlayCtx;
+    }
+  };
 
   const appInstance = {
     globalData: {
@@ -144,6 +179,12 @@ function createRealtimeHarness(options = {}) {
           sock.readyState = 3;
         }
         handlers.error.forEach(cb => cb(err));
+      },
+      emitMessage(payload) {
+        const data = typeof payload === 'string'
+          ? payload
+          : JSON.stringify(payload);
+        handlers.message.forEach(cb => cb({ data }));
       }
     };
     if (!options.omitReadyState) {
@@ -236,6 +277,8 @@ function createRealtimeHarness(options = {}) {
 
   const page = Object.assign({}, pageDef, {
     data: JSON.parse(JSON.stringify(pageDef.data)),
+    overlayCtx,
+    overlayCanvasNode: overlayCanvas,
     setData(patch) {
       Object.assign(this.data, patch);
     }
@@ -249,6 +292,9 @@ function createRealtimeHarness(options = {}) {
     connectCalls,
     warnings,
     toasts,
+    drawCalls,
+    overlayCtx,
+    overlayCanvas,
     storage,
     appInstance,
     getListenerCounts: () => ({ starts: listenerStarts, stops: listenerStops })
@@ -668,4 +714,145 @@ test('SocketTask without readyState sends frames after onOpen via _isSocketOpen(
   // After onClose -> _isSocketOpen() returns false.
   sock.emitClose();
   assert.equal(h.page._isSocketOpen(), false);
+});
+
+test('error frames keep the last valid count and boxes; a normal empty result resets count to zero', () => {
+  const h = createRealtimeHarness({
+    storage: { apiBaseUrl: 'ws://example.local:5000/ws' }
+  });
+
+  h.page.onReady();
+  assert.equal(h.timers.fireOldest(), true, 'readyTimer should fire');
+  const sock = h.sockets[0];
+  sock.emitOpen();
+  h.page.overlayReady = true;
+  const gate = h.page.backpressureGate;
+  assert.ok(gate);
+
+  // A frame is in flight when the first non-empty result arrives.
+  assert.equal(gate.tryAcquire(), true);
+  sock.emitMessage({
+    type: 'result',
+    fps: 12,
+    image_shape: [100, 200],
+    detections: [
+      { bbox: [20, 40, 80, 90], class_name: 'R_mask', confidence: 0.91 },
+      { bbox: [100, 50, 160, 90], class_name: 'N_mask', confidence: 0.88 }
+    ]
+  });
+
+  assert.equal(h.page.data.stats.detectionCount, 2);
+  assert.equal(h.page.data.stats.fps, 12);
+  assert.equal(gate.snapshot().inFlight, false);
+  assert.equal(h.drawCalls.clearRect.length, 1);
+  assert.equal(h.drawCalls.strokeRect.length, 2);
+  assert.equal(h.drawCalls.fillRect.length, 2);
+  assert.equal(h.drawCalls.fillText.length, 2);
+
+  // Another frame is in flight when an error without detections arrives.
+  assert.equal(gate.tryAcquire(), true);
+  const drawCallsBeforeError = JSON.stringify(h.drawCalls);
+  sock.emitMessage({ type: 'error', error: 'DETECTION_FAILED' });
+
+  assert.equal(h.page.data.stats.detectionCount, 2);
+  assert.equal(h.page.data.stats.fps, 12);
+  assert.equal(JSON.stringify(h.drawCalls), drawCallsBeforeError);
+  assert.equal(gate.snapshot().inFlight, false);
+  assert.equal(gate.tryAcquire(), true, 'error must release the frame lock');
+
+  // A normal result with no detections must still be allowed to reset the HUD.
+  sock.emitMessage({
+    type: 'result',
+    fps: 15,
+    image_shape: [100, 200],
+    detections: []
+  });
+
+  assert.equal(h.page.data.stats.detectionCount, 0);
+  assert.equal(h.page.data.stats.fps, 15);
+  assert.equal(gate.snapshot().inFlight, false);
+  assert.equal(h.drawCalls.clearRect.length, 2);
+  assert.equal(h.drawCalls.strokeRect.length, 2);
+  assert.equal(h.drawCalls.fillRect.length, 2);
+  assert.equal(h.drawCalls.fillText.length, 2);
+});
+
+test('_renderDetections keeps the top label inside the canvas when the scaled y1 is below 20', () => {
+  const h = createRealtimeHarness();
+  h.page.overlayReady = true;
+
+  h.page._renderDetections({
+    type: 'result',
+    image_shape: [100, 200],
+    detections: [
+      { bbox: [20, 8, 80, 50], class_name: 'R_mask', confidence: 0.91 }
+    ]
+  });
+
+  assert.equal(h.drawCalls.strokeRect.length, 1);
+  const stroke = h.drawCalls.strokeRect[0];
+  assert.equal(stroke[0], 20);
+  assert.equal(stroke[1], 8);
+  assert.equal(stroke[2], 60);
+  assert.equal(stroke[3], 42);
+
+  const background = h.drawCalls.fillRect[0];
+  const text = h.drawCalls.fillText[0];
+  assert.equal(background[0], 20);
+  assert.equal(background[1], 0);
+  assert.ok(background[2] > 0);
+  assert.equal(background[3], 20);
+  assert.equal(text[0], 'R_mask 0.91');
+  assert.equal(text[1], 24);
+  assert.ok(text[2] >= background[1]);
+  assert.ok(text[2] <= background[1] + background[3]);
+});
+
+test('_renderDetections leaves the label unchanged when the scaled y1 is at least 20', () => {
+  const h = createRealtimeHarness();
+  h.page.overlayReady = true;
+
+  h.page._renderDetections({
+    type: 'result',
+    image_shape: [100, 200],
+    detections: [
+      { bbox: [30, 40, 90, 80], class_name: 'R_mask', confidence: 0.91 }
+    ]
+  });
+
+  const stroke = h.drawCalls.strokeRect[0];
+  assert.equal(stroke[0], 30);
+  assert.equal(stroke[1], 40);
+  assert.equal(stroke[2], 60);
+  assert.equal(stroke[3], 40);
+
+  const background = h.drawCalls.fillRect[0];
+  const text = h.drawCalls.fillText[0];
+  assert.equal(background[0], 30);
+  assert.equal(background[1], 20);
+  assert.ok(background[2] > 0);
+  assert.equal(background[3], 20);
+  assert.equal(text[0], 'R_mask 0.91');
+  assert.equal(text[1], 34);
+  assert.equal(text[2], 34);
+});
+
+test('malformed messages still release the in-flight gate without introducing an error', () => {
+  const h = createRealtimeHarness({
+    storage: { apiBaseUrl: 'ws://example.local:5000/ws' }
+  });
+  h.page.onReady();
+  h.timers.fireOldest();
+  const sock = h.sockets[0];
+  sock.emitOpen();
+  const gate = h.page.backpressureGate;
+
+  assert.equal(gate.tryAcquire(), true);
+  assert.doesNotThrow(() => sock.emitMessage('{not valid json'));
+  assert.equal(gate.snapshot().inFlight, false);
+  assert.ok(h.warnings.some(message => message.includes('Invalid detection payload')));
+
+  assert.equal(gate.tryAcquire(), true);
+  assert.doesNotThrow(() => sock.emitMessage({ type: 'unexpected', fps: 3 }));
+  assert.equal(h.page.data.stats.fps, 3);
 });

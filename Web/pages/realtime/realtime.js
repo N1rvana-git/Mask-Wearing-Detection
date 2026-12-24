@@ -450,10 +450,13 @@ Page({
         const snapshot = this.backpressureGate
           ? this.backpressureGate.snapshot()
           : null;
+        const detectionCount = responseType === 'error'
+          ? this.data.stats.detectionCount
+          : (payload.detections || []).length;
         this.setData({
           stats: {
             fps: payload.fps || this.data.stats.fps,
-            detectionCount: (payload.detections || []).length,
+            detectionCount,
             droppedFrames: snapshot
               ? snapshot.droppedFrames
               : (this.data.stats.droppedFrames || 0),
@@ -539,12 +542,13 @@ Page({
       // 画标签背景
       const label = `${displayName} ${confidence.toFixed(2)}`;
       const textWidth = ctx.measureText(label).width + 8;
+      const labelY = Math.max(0, y1 - 20);
       ctx.fillStyle = color;
-      ctx.fillRect(x1, y1 - 20, textWidth, 20);
+      ctx.fillRect(x1, labelY, textWidth, 20);
       
       // 画文字
       ctx.fillStyle = "#ffffff";
-      ctx.fillText(label, x1 + 4, y1 - 6);
+      ctx.fillText(label, x1 + 4, labelY + 14);
     });
   },
   toggleStreaming() {
