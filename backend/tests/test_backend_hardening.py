@@ -2092,7 +2092,7 @@ def test_api_key_auth_opt_in_http_and_middleware_ordering(
             assert status == 200, (method, path, auth_header)
 
 
-def test_api_key_auth_websocket_headers_and_query_token(
+def test_api_key_auth_websocket_headers_only(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     secret = "ws-secret-key-xyz"
@@ -2101,24 +2101,26 @@ def test_api_key_auth_websocket_headers_and_query_token(
 
     ping_event = [{"type": "websocket.receive", "text": json.dumps({"type": "ping"})}]
 
-    # Missing or wrong credentials rejected with 1008 before accept().
+    # Missing or wrong credentials, including a valid query token, are rejected
+    # with 1008 before accept(), without consuming a connection slot or replying.
     for headers, query_params in (
         ({}, {}),
         ({"X-API-Key": "wrong"}, {}),
         ({"Authorization": "Bearer wrong"}, {}),
-        ({}, {"token": "wrong"}),
+        ({}, {"token": secret}),
+        ({"X-API-Key": "wrong"}, {"token": secret}),
     ):
         ws = _RichFakeWebSocket(ping_event, headers=headers, query_params=query_params)
         asyncio.run(app_module.websocket_inference(ws))
         assert ws.accepted is False
         assert ws.closed == [1008]
         assert ws.sent == []
+        assert app_module._active_ws_connections == 0
 
-    # Valid X-API-Key, Authorization: Bearer, or ?token= accepted.
+    # Valid X-API-Key or Authorization: Bearer headers are accepted.
     for headers, query_params in (
         ({"X-API-Key": secret}, {}),
         ({"Authorization": f"Bearer {secret}"}, {}),
-        ({}, {"token": secret}),
     ):
         ws = _RichFakeWebSocket(ping_event, headers=headers, query_params=query_params)
         asyncio.run(app_module.websocket_inference(ws))
@@ -2126,18 +2128,31 @@ def test_api_key_auth_websocket_headers_and_query_token(
         assert len(ws.sent) == 1
         assert ws.sent[0]["type"] == "pong"
 
-    # Real ASGI WebSocket scope: unauthenticated closes with 1008 before accept; ?token= succeeds.
+    # Real ASGI WebSocket scope: no credentials or only a valid query token
+    # closes with 1008 before accept; valid headers are accepted and answer pong.
     rejected_events = _asgi_websocket_handshake("/ws")
     assert [event["type"] for event in rejected_events] == ["websocket.close"]
     assert rejected_events[0]["code"] == 1008
 
-    accepted_events = _asgi_websocket_handshake(
+    query_only_events = _asgi_websocket_handshake(
         "/ws",
         query_string=f"token={secret}".encode("ascii"),
         incoming_events=[{"type": "websocket.receive", "text": json.dumps({"type": "ping"})}],
     )
-    assert accepted_events[0]["type"] == "websocket.accept"
-    assert json.loads(accepted_events[1]["text"])["type"] == "pong"
+    assert [event["type"] for event in query_only_events] == ["websocket.close"]
+    assert query_only_events[0]["code"] == 1008
+
+    for auth_header in (
+        (b"x-api-key", secret.encode("ascii")),
+        (b"authorization", f"Bearer {secret}".encode("ascii")),
+    ):
+        accepted_events = _asgi_websocket_handshake(
+            "/ws",
+            headers=[auth_header],
+            incoming_events=[{"type": "websocket.receive", "text": json.dumps({"type": "ping"})}],
+        )
+        assert accepted_events[0]["type"] == "websocket.accept"
+        assert json.loads(accepted_events[1]["text"])["type"] == "pong"
 
 
 def test_websocket_max_connections_returns_1013_and_recovers_after_disconnect(

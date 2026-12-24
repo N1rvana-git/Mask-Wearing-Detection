@@ -44,7 +44,7 @@ docker compose build --no-cache backend
 
 可选安全与 WebSocket 边界环境变量（全部默认向后兼容）：
 
-- `MASK_API_KEY`（`docker-compose.yml` 已透传，默认空不启用鉴权）：开启后保护 `/api/detect`、`/api/detect_base64`、`/api/batch_detect`、`/api/model/info`（接受 `X-API-Key` 或 `Authorization: Bearer <key>`）与 `/ws`（接受 `X-API-Key`、`Authorization: Bearer <key>` 或 `?token=<key>`）；`/`、`/api/health` 与 `OPTIONS` 保持开放。
+- `MASK_API_KEY`（`docker-compose.yml` 已透传，默认空不启用鉴权）：开启后保护 `/api/detect`、`/api/detect_base64`、`/api/batch_detect`、`/api/model/info`（接受 `X-API-Key` 或 `Authorization: Bearer <key>`）与 `/ws`（仅接受 `X-API-Key` 或 `Authorization: Bearer <key>` 请求头；不支持查询参数，以免凭证进入访问日志）；`/`、`/api/health` 与 `OPTIONS` 保持开放。
 - `CORS_ORIGINS`（`docker-compose.yml` 已透传，逗号分隔白名单，默认仅本机 `localhost`/`127.0.0.1`）：同时作用于 HTTP CORS 与 WebSocket `Origin` 校验（防 CSWSH；不带 `Origin` 的微信小程序及脚本请求正常放行）。
 - `MASK_WS_MAX_CONNECTIONS`（默认 `32`，超限前拒返回 `1013`）与 `MASK_WS_IDLE_TIMEOUT_SECONDS`（默认 `300`，`0` 表示禁用，超时以 `1000` 关闭）：后端进程级环境变量，直接运行 `uvicorn` 时生效；`docker-compose.yml` 默认未透传这两项，容器内如需覆盖默认值，请按需添加至 `docker-compose.yml` 的 `backend.environment`。
 - 微信小程序端可在实时检测页点击「配置服务」填写 `ws://` / `wss://` 地址与可选 `apiKey`（自动以 `X-API-Key` 请求头对接 `MASK_API_KEY`）；Windows 环境下也可使用 `.\deployment\scripts\deploy.ps1 -Build` / `-Start` / `-Stop` / `-Clean` 一键管理 `edge-web/dist` 与 Compose 服务。

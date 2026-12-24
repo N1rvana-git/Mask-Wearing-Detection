@@ -244,10 +244,6 @@ def _extract_ws_api_key(websocket: WebSocket) -> Optional[str]:
     bearer = _extract_bearer_token(auth_header)
     if bearer:
         return bearer
-    query_params = getattr(websocket, "query_params", None)
-    token = _get_mapping_value_ci(query_params, "token")
-    if token and token.strip():
-        return token.strip()
     return None
 
 
