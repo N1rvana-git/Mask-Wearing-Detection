@@ -19,7 +19,7 @@ from typing import List, Optional, Tuple
 
 import cv2
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageOps
 from fastapi import (
     FastAPI,
     File,
@@ -684,21 +684,31 @@ def _validate_image_dimensions(width: int, height: int) -> None:
         raise ImageDecodeError("图像像素数超过限制")
 
 
-def _open_image(contents: bytes) -> np.ndarray:
-    """Decode uploaded bytes into a BGR array (CPU-bound; call in threadpool)."""
+def _decode_image_bytes(
+    contents: bytes, *, invalid_message: str, source: str
+) -> np.ndarray:
+    """Decode image bytes with Pillow, respecting the EXIF display orientation."""
     try:
         with Image.open(io.BytesIO(contents)) as pil_image:
             width, height = pil_image.size
             _validate_image_dimensions(width, height)
-            return _pil_to_bgr(pil_image)
+            oriented_image = ImageOps.exif_transpose(pil_image)
+            return _pil_to_bgr(oriented_image)
     except ImageDecodeError:
         raise
     except Image.DecompressionBombError as exc:
-        logger.warning("Rejected oversized uploaded image: %s", exc)
+        logger.warning("Rejected oversized %s image: %s", source, exc)
         raise ImageDecodeError("图像像素数超过限制") from exc
     except Exception as exc:  # noqa: BLE001
-        logger.warning("Failed to read uploaded image: %s", exc)
-        raise ImageDecodeError("无法读取图像") from exc
+        logger.warning("Failed to read %s image: %s", source, exc)
+        raise ImageDecodeError(invalid_message) from exc
+
+
+def _open_image(contents: bytes) -> np.ndarray:
+    """Decode uploaded bytes into a BGR array (CPU-bound; call in threadpool)."""
+    return _decode_image_bytes(
+        contents, invalid_message="无法读取图像", source="uploaded"
+    )
 
 
 def _decode_base64_image(image_data: str) -> np.ndarray:
@@ -720,31 +730,9 @@ def _decode_base64_image(image_data: str) -> np.ndarray:
     if not image_bytes:
         raise ImageDecodeError("无法解析图像数据")
 
-    # Inspect image header dimensions before full pixel decompression to block
-    # decompression bombs without allocating the decoded bitmap.
-    try:
-        with Image.open(io.BytesIO(image_bytes)) as pil_image:
-            width, height = pil_image.size
-            _validate_image_dimensions(width, height)
-    except ImageDecodeError:
-        raise
-    except Image.DecompressionBombError as exc:
-        logger.warning("Rejected oversized base64 image: %s", exc)
-        raise ImageDecodeError("图像像素数超过限制") from exc
-    except Exception as exc:  # noqa: BLE001
-        logger.warning("Failed to inspect base64 image header: %s", exc)
-        raise ImageDecodeError("无法解析图像数据") from exc
-
-    try:
-        np_array = np.frombuffer(image_bytes, np.uint8)
-        image = cv2.imdecode(np_array, cv2.IMREAD_COLOR)
-    except Exception as exc:  # noqa: BLE001
-        logger.warning("Failed to decode base64 image with OpenCV: %s", exc)
-        raise ImageDecodeError("无法解析图像数据") from exc
-    if image is None:
-        raise ImageDecodeError("无法解析图像数据")
-    _validate_image_dimensions(image.shape[1], image.shape[0])
-    return image
+    return _decode_image_bytes(
+        image_bytes, invalid_message="无法解析图像数据", source="base64"
+    )
 
 
 def _enforce_upload_size(size: int, max_bytes: Optional[int] = None) -> None:

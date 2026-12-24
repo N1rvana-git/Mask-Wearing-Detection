@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import asyncio
 import base64
+import io
 import json
 import sys
 import threading
@@ -25,6 +26,7 @@ import cv2
 import numpy as np
 import pytest
 from fastapi import HTTPException, WebSocketDisconnect
+from PIL import Image, ImageOps
 from starlette.middleware.cors import CORSMiddleware
 from starlette.websockets import WebSocketState
 
@@ -64,6 +66,23 @@ def _png_bytes(width: int = 8, height: int = 6) -> bytes:
 
 def _png_base64(width: int = 8, height: int = 6) -> str:
     return base64.b64encode(_png_bytes(width, height)).decode("ascii")
+
+
+def _jpeg_bytes(
+    width: int = 31, height: int = 17, *, orientation: int | None = None
+) -> bytes:
+    pixels = np.zeros((height, width, 3), dtype=np.uint8)
+    pixels[:, :, 0] = np.arange(width, dtype=np.uint8)[None, :] * 7
+    pixels[:, :, 1] = np.arange(height, dtype=np.uint8)[:, None] * 11
+    pixels[:, :, 2] = 128
+    save_options: Dict[str, Any] = {"format": "JPEG", "quality": 95}
+    if orientation is not None:
+        exif = Image.Exif()
+        exif[0x0112] = orientation
+        save_options["exif"] = exif
+    buffer = io.BytesIO()
+    Image.fromarray(pixels, mode="RGB").save(buffer, **save_options)
+    return buffer.getvalue()
 
 
 class _FakeOrtInput:
@@ -181,8 +200,38 @@ def test_decode_base64_image_accepts_data_url_and_bare_base64() -> None:
     ],
 )
 def test_decode_base64_image_rejects_invalid_data(bad_payload: str) -> None:
-    with pytest.raises(Exception):
+    with pytest.raises(app_module.ImageDecodeError):
         _decode_base64_image(bad_payload)
+
+
+@pytest.mark.parametrize(
+    "orientation",
+    [None, 1, 6],
+    ids=["no-exif", "orientation-1", "orientation-6"],
+)
+def test_multipart_and_base64_decode_share_exif_orientation(
+    orientation: int | None,
+) -> None:
+    jpeg = _jpeg_bytes(width=31, height=17, orientation=orientation)
+    with Image.open(io.BytesIO(jpeg)) as source:
+        expected_rgb = np.array(
+            ImageOps.exif_transpose(source).convert("RGB")
+        )
+    expected_bgr = cv2.cvtColor(expected_rgb, cv2.COLOR_RGB2BGR)
+    expected_shape = (31, 17, 3) if orientation == 6 else (17, 31, 3)
+    assert expected_bgr.shape == expected_shape
+
+    from_multipart = app_module._open_image(jpeg)
+    assert from_multipart.dtype == np.uint8
+    assert from_multipart.shape == expected_shape
+    assert np.array_equal(from_multipart, expected_bgr)
+
+    encoded = base64.b64encode(jpeg).decode("ascii")
+    for payload in (encoded, f"data:image/jpeg;base64,{encoded}"):
+        from_base64 = app_module._decode_base64_image(payload)
+        assert from_base64.dtype == np.uint8
+        assert from_base64.shape == expected_shape
+        assert np.array_equal(from_base64, from_multipart)
 
 
 # ---------------------------------------------------------------------------
@@ -1238,19 +1287,40 @@ def test_over_pixel_image_rejected_before_full_decode(
     bomb_png = _png_bytes(width=12, height=10)
     bomb_b64 = base64.b64encode(bomb_png).decode("ascii")
 
-    # Ensure cv2.imdecode is NOT called when header dimensions already exceed limit.
-    imdecode_called = False
-    orig_imdecode = cv2.imdecode
+    # Neither decoder may fully load pixels or apply EXIF orientation when the
+    # header dimensions already exceed the limit.
+    full_decode_calls = 0
+    exif_transpose_calls = 0
+    pil_to_bgr_calls = 0
+    orig_load = Image.Image.load
+    orig_exif_transpose = app_module.ImageOps.exif_transpose
+    orig_pil_to_bgr = app_module._pil_to_bgr
 
-    def spy_imdecode(*args: Any, **kwargs: Any) -> Any:
-        nonlocal imdecode_called
-        imdecode_called = True
-        return orig_imdecode(*args, **kwargs)
+    def spy_load(image_self: Any, *args: Any, **kwargs: Any) -> Any:
+        nonlocal full_decode_calls
+        full_decode_calls += 1
+        return orig_load(image_self, *args, **kwargs)
 
-    monkeypatch.setattr(app_module.cv2, "imdecode", spy_imdecode)
+    def spy_exif_transpose(*args: Any, **kwargs: Any) -> Any:
+        nonlocal exif_transpose_calls
+        exif_transpose_calls += 1
+        return orig_exif_transpose(*args, **kwargs)
+
+    def spy_pil_to_bgr(*args: Any, **kwargs: Any) -> Any:
+        nonlocal pil_to_bgr_calls
+        pil_to_bgr_calls += 1
+        return orig_pil_to_bgr(*args, **kwargs)
+
+    monkeypatch.setattr(Image.Image, "load", spy_load)
+    monkeypatch.setattr(app_module.ImageOps, "exif_transpose", spy_exif_transpose)
+    monkeypatch.setattr(app_module, "_pil_to_bgr", spy_pil_to_bgr)
+    with pytest.raises(app_module.ImageDecodeError):
+        app_module._open_image(bomb_png)
     with pytest.raises(app_module.ImageDecodeError):
         app_module._decode_base64_image(bomb_b64)
-    assert imdecode_called is False
+    assert full_decode_calls == 0
+    assert exif_transpose_calls == 0
+    assert pil_to_bgr_calls == 0
 
     # /api/detect via ASGI returns 400.
     mp_body, mp_ct = _build_multipart_body("image", "bomb.png", bomb_png)
@@ -1282,6 +1352,9 @@ def test_over_pixel_image_rejected_before_full_decode(
     websocket = _FakeWebSocket([json.dumps({"type": "frame", "payload": bomb_b64})])
     asyncio.run(app_module.websocket_inference(websocket))
     assert websocket.sent == [{"type": "error", "error": "INVALID_IMAGE"}]
+    assert full_decode_calls == 0
+    assert exif_transpose_calls == 0
+    assert pil_to_bgr_calls == 0
 
 
 def test_error_responses_do_not_expose_internal_exception_details(
