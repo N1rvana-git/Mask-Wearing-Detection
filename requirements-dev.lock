@@ -1,0 +1,54 @@
+# Exact test/tooling closure for Python 3.11. Generated from a from-scratch
+# Python 3.11 venv containing only requirements-dev.txt, then cross-checked
+# against a from-scratch Linux Python 3.11 venv.
+# Install with: python -m pip install --no-deps -r requirements-dev.lock
+# Versions are pinned without hashes.
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+black==26.12.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
+click==8.5.1
+colorama==0.4.6; sys_platform == "win32"
+fastapi==0.165.0
+flake8==7.5.0
+flatbuffers==26.12.11
+h11==0.16.0
+httpcore==1.0.9
+httptools==0.9.0
+httpx==0.29.0
+idna==3.22
+iniconfig==2.3.1
+mccabe==0.7.0
+mypy_extensions==1.2.0
+numpy==2.4.6
+onnxruntime==1.32.0
+opencv-python-headless==5.1.0.95
+opentelemetry-api==1.46.2
+packaging==26.4
+pathspec==1.1.1
+pillow==13.0.0
+platformdirs==4.16.0
+pluggy==1.7.0
+protobuf==7.37.1
+pycodestyle==2.15.0
+pydantic==2.14.4
+pydantic_core==2.50.5
+pyflakes==4.1.0
+Pygments==2.21.1
+pytest==9.0.2
+python-dotenv==1.2.4
+python-multipart==0.0.34
+pytokens==0.4.1
+PyYAML==6.0.5
+requests==2.34.2
+starlette==1.11.2
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+urllib3==2.8.1
+uvicorn==0.54.0
+# uvicorn[standard] selects uvloop on non-Windows platforms.
+uvloop==0.24.0; sys_platform != "win32"
+watchfiles==1.3.0
+websockets==17.4

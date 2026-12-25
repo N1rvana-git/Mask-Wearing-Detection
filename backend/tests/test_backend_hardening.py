@@ -2009,50 +2009,221 @@ def test_model_loader_never_forces_cuda_provider_when_ort_lacks_cuda(
 
 
 def test_inference_and_dev_requirements_are_pinned_and_slim() -> None:
-    project_root = Path(__file__).resolve().parents[2]
-    inference_path = project_root / "requirements-inference.txt"
-    dev_path = project_root / "requirements-dev.txt"
+    import re
 
-    forbidden_packages = {
+    import yaml
+    from packaging.requirements import Requirement
+    from packaging.utils import canonicalize_name
+
+    project_root = Path(__file__).resolve().parents[2]
+    files = {
+        "inference": project_root / "requirements-inference.txt",
+        "inference_lock": project_root / "requirements-inference.lock",
+        "dev": project_root / "requirements-dev.txt",
+        "dev_lock": project_root / "requirements-dev.lock",
+        "dockerfile": project_root / "Dockerfile",
+        "ci": project_root / ".github" / "workflows" / "ci.yml",
+    }
+
+    training_stack = {
         "torch",
         "torchvision",
         "torchaudio",
         "ultralytics",
         "onnxslim",
+    }
+    runtime_unneeded = {
+        "requests",
+        "pytest",
+        "httpx",
+        "black",
+        "flake8",
         "jinja2",
     }
+    forbidden_inference = training_stack | runtime_unneeded
 
-    def _parse_reqs(path: Path) -> List[str]:
-        lines: List[str] = []
+    def _require_exact_pin(requirement: Requirement, source: str) -> str:
+        specifiers = list(requirement.specifier)
+        assert len(specifiers) == 1, f"expected one exact pin in {source}: {requirement}"
+        specifier = specifiers[0]
+        assert specifier.operator == "==", (
+            f"expected an exact == pin in {source}: {requirement}"
+        )
+        assert "*" not in specifier.version, (
+            f"wildcard pins are not reproducible in {source}: {requirement}"
+        )
+        return specifier.version
+
+    def _parse_manifest(path: Path) -> Tuple[Dict[str, str], List[str]]:
+        pinned: Dict[str, str] = {}
+        includes: List[str] = []
         for raw in path.read_text(encoding="utf-8").splitlines():
             stripped = raw.split("#", 1)[0].strip()
-            if not stripped or stripped.startswith("-"):
+            if not stripped:
                 continue
-            lines.append(stripped)
-        return lines
+            if stripped.startswith("-r "):
+                includes.append(stripped[3:].strip())
+                continue
+            assert not stripped.startswith("-"), (
+                f"unexpected requirement option in {path.name}: {stripped}"
+            )
+            requirement = Requirement(stripped)
+            assert requirement.url is None, f"URL requirement in {path.name}: {stripped}"
+            assert requirement.marker is None, f"unexpected marker in {path.name}: {stripped}"
+            version = _require_exact_pin(requirement, path.name)
+            name = canonicalize_name(requirement.name)
+            assert name not in pinned, f"duplicate direct requirement in {path.name}: {name}"
+            pinned[name] = version
+        assert pinned, f"{path.name} must not be empty"
+        return pinned, includes
 
-    inference_reqs = _parse_reqs(inference_path)
-    dev_reqs = _parse_reqs(dev_path)
-    assert inference_reqs, "requirements-inference.txt must not be empty"
-    assert dev_reqs, "requirements-dev.txt must not be empty"
+    def _parse_lock(path: Path) -> Dict[str, str]:
+        pinned: Dict[str, str] = {}
+        for raw in path.read_text(encoding="utf-8").splitlines():
+            stripped = raw.split("#", 1)[0].strip()
+            if not stripped:
+                continue
+            requirement = Requirement(stripped)
+            assert requirement.url is None, f"URL requirement in {path.name}: {stripped}"
+            assert not requirement.extras, f"extra in a closure lock is ambiguous: {stripped}"
+            name = canonicalize_name(requirement.name)
+            if requirement.marker is not None:
+                assert name in {"uvloop", "colorama"}, (
+                    f"unexpected environment marker in {path.name}: {stripped}"
+                )
+            version = _require_exact_pin(requirement, path.name)
+            assert name not in pinned, f"duplicate lock entry in {path.name}: {name}"
+            pinned[name] = version
+        assert pinned, f"{path.name} must not be empty"
+        return pinned
 
-    for req in inference_reqs:
-        pkg_name = (
-            req.split("[", 1)[0]
-            .split(">", 1)[0]
-            .split("<", 1)[0]
-            .split("=", 1)[0]
-            .split("~", 1)[0]
-            .strip()
-            .lower()
+    inference_direct, inference_includes = _parse_manifest(files["inference"])
+    dev_direct, dev_includes = _parse_manifest(files["dev"])
+    inference_lock = _parse_lock(files["inference_lock"])
+    dev_lock = _parse_lock(files["dev_lock"])
+
+    assert not inference_includes
+    assert dev_includes == ["requirements-inference.txt"]
+    assert set(inference_direct) == {
+        "fastapi",
+        "uvicorn",
+        "python-multipart",
+        "pydantic",
+        "onnxruntime",
+        "numpy",
+        "opencv-python-headless",
+        "pillow",
+    }
+    assert set(dev_direct) == {"pytest", "httpx", "black", "flake8", "requests"}
+    assert set(inference_direct).isdisjoint(forbidden_inference)
+    assert set(inference_lock).isdisjoint(forbidden_inference)
+    assert set(dev_direct).isdisjoint(training_stack)
+    assert set(dev_lock).isdisjoint(training_stack)
+
+    # Both manifests must remain the human-readable direct-dependency entry
+    # points for the exact versions in their generated closures.
+    for name, version in inference_direct.items():
+        assert inference_lock.get(name) == version, (
+            f"{name} in requirements-inference.lock drifted from the manifest"
         )
-        assert pkg_name not in forbidden_packages, (
-            f"forbidden package in requirements-inference.txt: {req}"
+    for name, version in dev_direct.items():
+        assert dev_lock.get(name) == version, (
+            f"{name} in requirements-dev.lock drifted from the manifest"
         )
 
-    for req in inference_reqs + dev_reqs:
-        has_upper_bound = ("==" in req) or ("~=" in req) or ("<" in req)
-        assert has_upper_bound, f"requirement is missing an explicit upper bound: {req}"
+    # The production lock is a full closure, not just the eight direct packages.
+    # The dev closure must contain that same runtime closure with identical
+    # versions, plus the test/tooling packages that must never enter production.
+    inference_transitive = {
+        "annotated-doc",
+        "annotated-types",
+        "anyio",
+        "click",
+        "flatbuffers",
+        "h11",
+        "httptools",
+        "idna",
+        "opentelemetry-api",
+        "packaging",
+        "protobuf",
+        "pydantic-core",
+        "python-dotenv",
+        "pyyaml",
+        "starlette",
+        "typing-inspection",
+        "typing-extensions",
+        "uvloop",
+        "watchfiles",
+        "websockets",
+    }
+    assert inference_transitive <= set(inference_lock)
+    for name, version in inference_lock.items():
+        assert dev_lock.get(name) == version, (
+            f"{name} is missing or differs between the production and dev locks"
+        )
+    assert {"requests", "pytest", "httpx", "black", "flake8"} <= set(dev_lock)
+
+    dockerfile_text = files["dockerfile"].read_text(encoding="utf-8")
+    active_dockerfile = [
+        line.split("#", 1)[0].strip()
+        for line in dockerfile_text.splitlines()
+        if line.split("#", 1)[0].strip()
+    ]
+    assert any(
+        re.fullmatch(r"COPY\s+requirements-inference\.lock\s+\./", line)
+        for line in active_dockerfile
+    ), "Dockerfile must copy the inference lock"
+    assert any(
+        re.search(
+            r"^RUN\s+python -m pip install\b.*--no-deps\b.*"
+            r"-r\s+requirements-inference\.lock\b",
+            line,
+        )
+        for line in active_dockerfile
+    ), "Dockerfile must install the inference lock with --no-deps"
+    assert not any(
+        re.search(r"requirements-inference\.txt", line) for line in active_dockerfile
+    ), "Dockerfile must not install the unpinned inference manifest"
+
+    workflow = yaml.safe_load(files["ci"].read_text(encoding="utf-8"))
+    assert set(workflow["jobs"]) == {"verify", "backend-verify", "deploy-verify"}
+    backend_steps = workflow["jobs"]["backend-verify"]["steps"]
+    setup_python = next(
+        step
+        for step in backend_steps
+        if str(step.get("uses", "")).startswith("actions/setup-python@")
+    )
+    assert setup_python["with"]["cache"] == "pip"
+    assert setup_python["with"]["cache-dependency-path"] == "requirements-dev.lock"
+    install_steps = [
+        step for step in backend_steps if step.get("name") == "Install backend dev dependencies"
+    ]
+    assert len(install_steps) == 1
+    install_command = install_steps[0]["run"]
+    assert "python -m pip install" in install_command
+    assert "--no-deps" in install_command
+    assert "-r requirements-dev.lock" in install_command
+    assert "requirements-dev.txt" not in install_command
+    backend_commands = "\n".join(
+        str(step.get("run", "")) for step in backend_steps
+    )
+    assert "python -m pytest backend/tests -q" in backend_commands
+    verify_commands = "\n".join(
+        str(step.get("run", "")) for step in workflow["jobs"]["verify"]["steps"]
+    )
+    for command in (
+        "npm ci",
+        "npx tsc --noEmit",
+        "npx vitest run",
+        "npx vite build",
+        "node --test Web/tests/*.test.mjs",
+    ):
+        assert command in verify_commands, f"CI browser/Mini Program check removed: {command}"
+    deploy_commands = "\n".join(
+        str(step.get("run", "")) for step in workflow["jobs"]["deploy-verify"]["steps"]
+    )
+    for command in ("docker compose config --quiet", "nginx -t", "Content-Security-Policy"):
+        assert command in deploy_commands, f"CI deploy check removed: {command}"
 
 
 # ---------------------------------------------------------------------------

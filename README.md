@@ -69,7 +69,7 @@ Requirements: Python 3.11 and an ONNX model compatible with this project.
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements-inference.txt
+pip install --no-deps -r requirements-inference.lock
 $env:MASK_MODEL_PATH = "C:\models\yolo11n_mask_fp32_sim.onnx"
 uvicorn backend.app:app --host 127.0.0.1 --port 5000
 ```

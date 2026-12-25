@@ -1,7 +1,7 @@
 # Phase 5 - slim inference-only image for the mini-program cloud fallback.
 #
 # Two stages:
-#   builder  installs requirements-inference.txt into /install (no torch,
+#   builder  installs requirements-inference.lock into /install (no torch,
 #            no torchvision, no ultralytics, no onnxslim);
 #   runtime  python:3.11.11-slim-bookworm + the runtime shared libraries + app code only.
 #
@@ -19,8 +19,8 @@ ENV PIP_INDEX_URL=${PIP_INDEX_URL} \
     PIP_DISABLE_PIP_VERSION_CHECK=1
 
 WORKDIR /build
-COPY requirements-inference.txt ./
-RUN python -m pip install --prefix=/install -r requirements-inference.txt
+COPY requirements-inference.lock ./
+RUN python -m pip install --prefix=/install --no-deps -r requirements-inference.lock
 
 
 FROM python:${PYTHON_VERSION}-slim-bookworm AS runtime

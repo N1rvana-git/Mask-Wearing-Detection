@@ -7,16 +7,15 @@
 #
 # The backend degrades gracefully when torch is absent: ModelLoader keeps an
 # ONNX-only path (see backend/utils/model_loader.py) using NumPy/OpenCV.
-fastapi>=0.110.0,<1.0.0
-uvicorn[standard]>=0.23.0,<1.0.0
-python-multipart>=0.0.7,<1.0.0
-requests>=2.25.0,<3.0.0
-pydantic>=2.0.0,<3.0.0
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+python-multipart==0.0.34
+pydantic==2.14.4
 
 # Inference runtime: ONNX only (CPU wheels; swap for onnxruntime-gpu on a GPU host).
-onnxruntime>=1.15.0,<2.0.0
+onnxruntime==1.32.0
 
 # Image decoding / NMS. Headless OpenCV avoids libGL/X11 in the container.
-numpy>=1.21.0,<3.0.0
-opencv-python-headless>=4.8.0,<6.0.0
-Pillow>=8.0.0,<14.0.0
+numpy==2.4.6
+opencv-python-headless==5.1.0.95
+Pillow==13.0.0
