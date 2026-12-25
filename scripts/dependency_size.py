@@ -5,7 +5,7 @@ Reads `*.dist-info/RECORD` through `importlib.metadata`, so the numbers are the
 actual installed bytes (not wheel download sizes) for each virtualenv.
 
 Usage:
-  python scripts/phase5_dep_size.py --venv .venv-inference --venv .venv \
+  python scripts/dependency_size.py --venv .venv-inference --venv .venv \
       --out edge-web/results/phase5/dependency-size.json
 """
 from __future__ import annotations

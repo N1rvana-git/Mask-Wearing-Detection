@@ -3,13 +3,13 @@
  * Render the Phase 4 E2E JSON (`results/phase4-e2e-*.json`) into report tables.
  *
  * Usage:
- *   node scripts/summarize-phase4.mjs results/phase4-e2e-headful-<stamp>.json
+ *   node scripts/summarize-e2e.mjs results/phase4-e2e-headful-<stamp>.json
  */
 import { readFileSync } from 'node:fs';
 
 const path = process.argv[2];
 if (!path) {
-  console.error('usage: node scripts/summarize-phase4.mjs <phase4-e2e-json>');
+  console.error('usage: node scripts/summarize-e2e.mjs <phase4-e2e-json>');
   process.exit(1);
 }
 

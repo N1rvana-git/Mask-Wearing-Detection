@@ -15,8 +15,8 @@ slim inference environment (no pytest/httpx required). It:
      `edge-web/results/phase5/`.
 
 Usage:
-  python scripts/phase5_inference_smoke.py --expect-no-torch
-  python scripts/phase5_inference_smoke.py --python .venv-inference/Scripts/python.exe
+  python scripts/inference_smoke.py --expect-no-torch
+  python scripts/inference_smoke.py --python .venv-inference/Scripts/python.exe
 """
 from __future__ import annotations
 

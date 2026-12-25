@@ -11,7 +11,7 @@
  * no extra dependency is required.
  *
  * Usage:
- *   node scripts/phase5_ws_smoke.mjs [--url ws://127.0.0.1:18080/ws]
+ *   node scripts/ws_smoke.mjs [--url ws://127.0.0.1:18080/ws]
  */
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';

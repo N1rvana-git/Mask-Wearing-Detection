@@ -59,7 +59,7 @@
 | M1 | `main.ts:247-313, 579-690` | stop 窗口期 busy 未置位，重复点击/停止期 start 会锁死按钮 | `stopPromise` 单例 + `runStopDetection()` 入口立刻 `busy=true`，`finally` 复位 | 关卡 1 的 25 轮 + final buttons |
 | M2 | `main.ts:540-557` | 生产路径 `await sleep(400)`；静态图 30 Hz 空转 | 删除生产 sleep；`image-file` 源只推 1 帧 | 生产静态冒烟 1 sent / 1 closed |
 | M3 | `main.ts:301-313, 429-488, 1074-1132` | 运行期可切输入源；pagehide 后按钮保持 disabled；init 中 stop 无效 | 运行期禁用源按钮；`pagehide` 复位 UI；`startEpoch` + `pendingStart` 让 stop 真正取消 init；`pageshow`/`visibilitychange` 恢复 | 关卡 1、关卡 4 |
-| M4 | `main.ts:1193-1195` | `window.__PHASE4__` 在生产泄露 | 仅在 `import.meta.env.DEV || ?e2e=1` 时暴露；E2E/smoke 脚本补 `?e2e=1` | `run-phase4-e2e.mjs`、`run-static-smoke.mjs` |
+| M4 | `main.ts:1193-1195` | `window.__PHASE4__` 在生产泄露 | 仅在 `import.meta.env.DEV || ?e2e=1` 时暴露；E2E/smoke 脚本补 `?e2e=1` | `run-edge-e2e.mjs`、`run-static-smoke.mjs` |
 | M5 | `main.ts:867-966` | 缺少任意分辨率/畸形帧的可重复注入路径 | E2E-only `runFrameBatch()`：真实 canvas → `createImageBitmap` → Worker → 逐帧等待 result | 关卡 3 |
 | M6 | `sources.ts:323-407, main.ts:379-387, 1124-1132` | 长跑使用合成火柴人，不是真实人脸；后台节流会在唤醒后堆积 | 新增 `FaceStreamSource`（真实 `sample.jpg` 平移/缩放 30 Hz）；隐藏时暂停 capture，可见时重启 | 关卡 4 |
 | M7 | `modelCache.ts:191-225` | `cache.put()` 失败仍返回 `cached: true`；未验字节可能写缓存 | `storedInCache` 仅在 put 成功后置 true；`verifySha256 && digest===null` 时禁止写 Cache API | `modelCache.test.ts` 5 个用例；关卡 2 脏缓存驱逐 |
@@ -490,7 +490,7 @@ server uncaught traceback lines: 0
 | 后端编译 | `.venv\Scripts\python.exe -m compileall -q backend` | OK |
 | 生产构建 + 静态冒烟 | `cd edge-web && npm run verify:prod` | 21/21 PASS；22 files / 73.98 MiB |
 | Phase 3 黄金 | `cd edge-web && node scripts/run-harness.mjs` | 3/3 combos ok |
-| Phase 4 E2E | `cd edge-web && node scripts/run-phase4-e2e.mjs --duration=6000` | 32/32 checks PASS |
+| Phase 4 E2E | `cd edge-web && node scripts/run-edge-e2e.mjs --duration=6000` | 32/32 checks PASS |
 | Python 黄金向量 | `.venv\Scripts\python.exe scripts/verify_golden.py` | PASS |
 | Track A dry-run | `.venv\Scripts\python.exe scripts/run_trackA_ablations.py --exp 1 --dry-run --device cpu --imgsz 320 --dry-batch 1` | `WIoU_bbox=1, BboxLoss=0, nan=False` |
 
@@ -577,9 +577,9 @@ R  deployment/docker/docker-compose.yml -> archive/phase1_deprecated/deployment/
 ?? scripts/eval_edge_models.py
 ?? scripts/export_edge_onnx.py
 ?? scripts/hell_backend_chaos.py
-?? scripts/phase5_dep_size.py
-?? scripts/phase5_inference_smoke.py
-?? scripts/phase5_ws_smoke.mjs
+?? scripts/dependency_size.py
+?? scripts/inference_smoke.py
+?? scripts/ws_smoke.mjs
 ?? scripts/run_trackA_ablations.py
 ?? scripts/verify_golden.py
 ?? "可能会提问.md"
@@ -618,7 +618,7 @@ npm run verify:prod
 
 # 7. Phase 3 / Phase 4
 node scripts/run-harness.mjs
-node scripts/run-phase4-e2e.mjs --duration=6000
+node scripts/run-edge-e2e.mjs --duration=6000
 
 # 8. Track A 探针
 cd ..

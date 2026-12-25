@@ -24,11 +24,11 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "harness": "node scripts/run-harness.mjs",
-    "e2e": "node scripts/run-phase4-e2e.mjs",
-    "e2e:headful": "node scripts/run-phase4-e2e.mjs --headful",
-    "e2e:preview": "node scripts/run-phase4-e2e.mjs --preview",
-    "e2e:switch": "node scripts/run-phase4-e2e.mjs --only=webgpu --duration=2000 --switch",
-    "summarize:phase4": "node scripts/summarize-phase4.mjs"
+    "e2e": "node scripts/run-edge-e2e.mjs",
+    "e2e:headful": "node scripts/run-edge-e2e.mjs --headful",
+    "e2e:preview": "node scripts/run-edge-e2e.mjs --preview",
+    "e2e:switch": "node scripts/run-edge-e2e.mjs --only=webgpu --duration=2000 --switch",
+    "summarize:e2e": "node scripts/summarize-e2e.mjs"
   },
   "dependencies": {
     "onnxruntime-web": "1.23.2"

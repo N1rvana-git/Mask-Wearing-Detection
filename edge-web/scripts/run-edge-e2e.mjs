@@ -16,11 +16,11 @@
  * so a failure here is attributable to the Phase 4 pipeline.
  *
  * Usage:
- *   node scripts/run-phase4-e2e.mjs                  # headless, auto-fallback to headful
- *   node scripts/run-phase4-e2e.mjs --headful        # discrete GPU + vsynced rAF
- *   node scripts/run-phase4-e2e.mjs --only=wasm      # iterate on one backend
- *   node scripts/run-phase4-e2e.mjs --duration=10000 --fps=30
- *   node scripts/run-phase4-e2e.mjs --preview        # same checks against `vite preview`
+ *   node scripts/run-edge-e2e.mjs                  # headless, auto-fallback to headful
+ *   node scripts/run-edge-e2e.mjs --headful        # discrete GPU + vsynced rAF
+ *   node scripts/run-edge-e2e.mjs --only=wasm      # iterate on one backend
+ *   node scripts/run-edge-e2e.mjs --duration=10000 --fps=30
+ *   node scripts/run-edge-e2e.mjs --preview        # same checks against `vite preview`
  */
 import { spawn, spawnSync } from 'node:child_process';
 import { createWriteStream } from 'node:fs';

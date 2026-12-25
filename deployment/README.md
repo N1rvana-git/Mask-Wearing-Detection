@@ -124,7 +124,7 @@ node scripts/run-static-smoke.mjs --base-url=http://127.0.0.1:8080
 
 # WebSocket 端到端（ping/pong + 一帧检测）
 cd ..
-node scripts/phase5_ws_smoke.mjs --url=ws://127.0.0.1:8080/ws
+node scripts/ws_smoke.mjs --url=ws://127.0.0.1:8080/ws
 ```
 
 部署验证：`nginx -t` exit 0；静态冒烟 **21/21 PASS**；WS 冒烟 **4/4 PASS**；镜像健康检查 `model_loaded: true`，黄金样本 5 个检测框。
