@@ -6,7 +6,7 @@
 
 YOLO11n · WebGPU · WebAssembly · ONNX Runtime · FastAPI
 
-[![CI](https://github.com/N1rvana-git/Mask-Wearing-Detect/actions/workflows/ci.yml/badge.svg)](https://github.com/N1rvana-git/Mask-Wearing-Detect/actions/workflows/ci.yml)
+[![CI](https://github.com/N1rvana-git/Mask-Wearing-Detection/actions/workflows/ci.yml/badge.svg)](https://github.com/N1rvana-git/Mask-Wearing-Detection/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Node.js](https://img.shields.io/badge/Node.js-22%2B-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
@@ -74,6 +74,8 @@ $env:MASK_MODEL_PATH = "C:\models\yolo11n_mask_fp32_sim.onnx"
 uvicorn backend.app:app --host 127.0.0.1 --port 5000
 ```
 
+For production/runtime, install `requirements-inference.lock` as shown above. For development and tests, install the complete dev closure with `pip install --no-deps -r requirements-dev.lock`; it contains the runtime closure plus `pytest`, `httpx`, `black`, `flake8`, and `requests` for maintenance scripts. Both locks pin exact versions and do not use hashes; the `requirements-*.txt` files remain the human-readable direct-dependency manifests.
+
 On macOS or Linux, activate the environment with:
 
 ```bash
@@ -109,7 +111,12 @@ These are measurements on this project's dataset and do not guarantee performanc
 
 ## Deployment
 
-Model files and the complete dataset are not distributed with this repository. For a production build, provide the browser ONNX models under `artifacts/edge_v2/`, then assemble the static client and start the services:
+Model files and the complete dataset are not distributed with this repository. Before a production build, provide these two authorized, frozen production ONNX files under `artifacts/edge_v2/`:
+
+- `yolo11n_mask_fp16.onnx` — 5,336,328 bytes, SHA-256 `37299c242cf53a9d466f5737ea0077abb33c66f622342d216b2819af9e0fd5e9`
+- `yolo11n_mask_fp32_sim.onnx` — 10,605,649 bytes, SHA-256 `61aa6ac5b76fcde222129cec095087e61f5edea02ad9346563d1887afa16fb73`
+
+The expected byte counts and SHA-256 values are recorded in [`artifacts/golden_v2/expected.json`](artifacts/golden_v2/expected.json). `npm run build:prod` runs `edge-web/scripts/bundle-dist.mjs`, which requires both files; the backend `Dockerfile` bakes only `yolo11n_mask_fp32_sim.onnx` into the runtime image by default. No model download URL is provided; supply files you are authorized to use. Once both files are in place, assemble the static client and start the services:
 
 ```powershell
 cd edge-web
@@ -133,10 +140,10 @@ npm run typecheck
 npm test
 npx vite build
 cd ..
-node --test Web/tests/backpressure.test.mjs
+node --test Web/tests/*.test.mjs
 ```
 
-The CI workflow runs the browser-client checks and Mini Program backpressure tests on GitHub Actions.
+The CI workflow runs the browser-client typecheck, Vitest tests, and Vite build; the full Mini Program unit test suite; backend pytest; and the `deploy-verify` checks for Docker Compose config, Nginx HTTP and HTTPS configuration (`nginx -t`), and strict CSP headers.
 
 ## Repository layout
 

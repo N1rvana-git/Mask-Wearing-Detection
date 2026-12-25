@@ -534,6 +534,27 @@ def test_cors_middleware_is_not_wildcard_with_credentials() -> None:
     assert all(
         "localhost" in origin or "127.0.0.1" in origin for origin in default_origins
     )
+    # Vite dev (5273) and preview (4273) must be allowed by the defaults,
+    # while existing local development origins stay available.
+    assert {
+        "http://localhost:5273",
+        "http://127.0.0.1:5273",
+        "http://localhost:4273",
+        "http://127.0.0.1:4273",
+    } <= set(default_origins)
+    assert {
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+        "http://localhost:5000",
+        "http://127.0.0.1:5000",
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "http://localhost:8000",
+        "http://127.0.0.1:8000",
+        "http://localhost:8080",
+        "http://127.0.0.1:8080",
+    } <= set(default_origins)
+    assert "*" not in default_origins
 
 
 def test_ws_message_size_helper_enforces_limit() -> None:
