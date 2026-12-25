@@ -1206,7 +1206,6 @@ async def websocket_inference(websocket: WebSocket):
                 "detections": detections,
                 "detection_count": detection_count,
                 "inference_time": inference_time,
-                "fps": (1.0 / inference_time) if inference_time else None,
                 # The mini-program overlay needs H, W (C optional) to scale boxes.
                 "image_shape": list(image_shape),
             }

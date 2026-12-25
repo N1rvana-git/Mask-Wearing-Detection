@@ -783,6 +783,7 @@ def test_websocket_result_includes_image_shape_and_disconnect_is_clean(
                 ],
                 "image_shape": frame.shape,
                 "detection_count": 1,
+                "inference_time": 0.125,
             }
 
     monkeypatch.setattr(app_module, "detection_api", _FakeAPI())
@@ -798,6 +799,17 @@ def test_websocket_result_includes_image_shape_and_disconnect_is_clean(
     assert result["type"] == "result"
     assert result["image_shape"] == [6, 8, 3]
     assert isinstance(result["image_shape"], list)
+    assert result["inference_time"] == 0.125
+    assert "fps" not in result
+    assert set(result) == {
+        "type",
+        "success",
+        "timestamp",
+        "detections",
+        "detection_count",
+        "inference_time",
+        "image_shape",
+    }
     # Client disconnected: the handler must not try to close it again.
     assert websocket.closed == []
 
@@ -2271,6 +2283,65 @@ def _asgi_websocket_handshake(
         return sent_events
 
     return asyncio.run(_run())
+
+
+def test_asgi_websocket_ping_and_result_report_inference_time_without_fps(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    metadata = {
+        "bbox": [1, 1, 7, 5],
+        "confidence": 0.9,
+        "class_id": 0,
+        "class_name": "R_mask",
+        "center": [4, 3],
+        "area": 24,
+    }
+
+    class _TimedAPI:
+        def detect_image(
+            self, frame: np.ndarray, return_annotated: bool = False
+        ) -> Dict[str, Any]:
+            return {
+                "success": True,
+                "detections": [metadata],
+                "image_shape": frame.shape,
+                "detection_count": 1,
+                "inference_time": 0.125,
+            }
+
+    monkeypatch.delenv("MASK_API_KEY", raising=False)
+    monkeypatch.setattr(app_module, "detection_api", _TimedAPI())
+    incoming_events = [
+        {"type": "websocket.receive", "text": json.dumps({"type": "ping"})},
+        {
+            "type": "websocket.receive",
+            "text": json.dumps(
+                {
+                    "type": "frame",
+                    "payload": _png_base64(width=8, height=6),
+                }
+            ),
+        },
+    ]
+
+    events = _asgi_websocket_handshake("/ws", incoming_events=incoming_events)
+    assert events[0]["type"] == "websocket.accept"
+    messages = [
+        json.loads(event["text"])
+        for event in events
+        if event["type"] == "websocket.send" and "text" in event
+    ]
+    assert [message["type"] for message in messages] == ["pong", "result"]
+
+    result = messages[1]
+    assert isinstance(result["timestamp"], str)
+    assert result["timestamp"]
+    assert result["success"] is True
+    assert result["detections"] == [metadata]
+    assert result["detection_count"] == 1
+    assert result["image_shape"] == [6, 8, 3]
+    assert result["inference_time"] == 0.125
+    assert "fps" not in result
 
 
 class _RichFakeWebSocket(_FakeWebSocket):

@@ -716,10 +716,57 @@ test('SocketTask without readyState sends frames after onOpen via _isSocketOpen(
   assert.equal(h.page._isSocketOpen(), false);
 });
 
-test('error frames keep the last valid count and boxes; a normal empty result resets count to zero', () => {
+test('completed-result FPS uses a real 1s arrival window, not inference_time or payload fps', () => {
   const h = createRealtimeHarness({
     storage: { apiBaseUrl: 'ws://example.local:5000/ws' }
   });
+  let now = 0;
+  h.page._clock = () => now;
+
+  h.page.onReady();
+  assert.equal(h.timers.fireOldest(), true, 'readyTimer should fire');
+  const sock = h.sockets[0];
+  sock.emitOpen();
+  const gate = h.page.backpressureGate;
+  assert.ok(gate);
+  assert.equal(h.page.data.stats.fps, 0);
+
+  function completeAt(at, inferenceTime) {
+    now = at;
+    assert.equal(gate.tryAcquire(), true);
+    sock.emitMessage({
+      type: 'result',
+      fps: 999,
+      inference_time: inferenceTime,
+      image_shape: [100, 200],
+      detections: []
+    });
+    assert.equal(gate.snapshot().inFlight, false);
+    return h.page.data.stats.fps;
+  }
+
+  // Client-side completion counts: every result is one completion, even when
+  // the server reports very different per-inference timings (and stale fps).
+  assert.equal(completeAt(0, 0.01), 1); // 1 / 0.01 = 100, not client FPS
+  assert.equal(completeAt(250, 0.2), 2); // 1 / 0.2 = 5
+  assert.equal(completeAt(500, 0.5), 3); // 1 / 0.5 = 2
+  // Window is inclusive at both ends: t=0 is exactly 1000ms old at t=1000.
+  assert.equal(completeAt(1000, 0.001), 4);
+  // At t=1501 the entries at 0, 250 and 500ms have expired.
+  assert.equal(completeAt(1501, 0.04), 2);
+  // At t=2001 the t=1000 entry is 1001ms old and has expired too.
+  assert.equal(completeAt(2001, 0.123), 2);
+  assert.equal(completeAt(2250, 0.33), 3);
+  // A gap longer than the window drops the count to just this completion.
+  assert.equal(completeAt(3502, 0.01), 1);
+});
+
+test('error frames preserve FPS, count and boxes; normal empty results still advance FPS', () => {
+  const h = createRealtimeHarness({
+    storage: { apiBaseUrl: 'ws://example.local:5000/ws' }
+  });
+  let now = 5000;
+  h.page._clock = () => now;
 
   h.page.onReady();
   assert.equal(h.timers.fireOldest(), true, 'readyTimer should fire');
@@ -728,12 +775,14 @@ test('error frames keep the last valid count and boxes; a normal empty result re
   h.page.overlayReady = true;
   const gate = h.page.backpressureGate;
   assert.ok(gate);
+  assert.equal(h.page.data.stats.fps, 0);
 
   // A frame is in flight when the first non-empty result arrives.
   assert.equal(gate.tryAcquire(), true);
   sock.emitMessage({
     type: 'result',
     fps: 12,
+    inference_time: 0.05,
     image_shape: [100, 200],
     detections: [
       { bbox: [20, 40, 80, 90], class_name: 'R_mask', confidence: 0.91 },
@@ -742,7 +791,7 @@ test('error frames keep the last valid count and boxes; a normal empty result re
   });
 
   assert.equal(h.page.data.stats.detectionCount, 2);
-  assert.equal(h.page.data.stats.fps, 12);
+  assert.equal(h.page.data.stats.fps, 1);
   assert.equal(gate.snapshot().inFlight, false);
   assert.equal(h.drawCalls.clearRect.length, 1);
   assert.equal(h.drawCalls.strokeRect.length, 2);
@@ -751,25 +800,28 @@ test('error frames keep the last valid count and boxes; a normal empty result re
 
   // Another frame is in flight when an error without detections arrives.
   assert.equal(gate.tryAcquire(), true);
+  now = 5250;
   const drawCallsBeforeError = JSON.stringify(h.drawCalls);
-  sock.emitMessage({ type: 'error', error: 'DETECTION_FAILED' });
+  sock.emitMessage({ type: 'error', error: 'DETECTION_FAILED', fps: 99, inference_time: 0.001 });
 
   assert.equal(h.page.data.stats.detectionCount, 2);
-  assert.equal(h.page.data.stats.fps, 12);
+  assert.equal(h.page.data.stats.fps, 1);
   assert.equal(JSON.stringify(h.drawCalls), drawCallsBeforeError);
   assert.equal(gate.snapshot().inFlight, false);
   assert.equal(gate.tryAcquire(), true, 'error must release the frame lock');
 
   // A normal result with no detections must still be allowed to reset the HUD.
+  now = 5500;
   sock.emitMessage({
     type: 'result',
     fps: 15,
+    inference_time: 0.2,
     image_shape: [100, 200],
     detections: []
   });
 
   assert.equal(h.page.data.stats.detectionCount, 0);
-  assert.equal(h.page.data.stats.fps, 15);
+  assert.equal(h.page.data.stats.fps, 2);
   assert.equal(gate.snapshot().inFlight, false);
   assert.equal(h.drawCalls.clearRect.length, 2);
   assert.equal(h.drawCalls.strokeRect.length, 2);
@@ -837,22 +889,118 @@ test('_renderDetections leaves the label unchanged when the scaled y1 is at leas
   assert.equal(text[2], 34);
 });
 
-test('malformed messages still release the in-flight gate without introducing an error', () => {
+test('malformed messages still release the gate and unknown types never add FPS completions', () => {
   const h = createRealtimeHarness({
     storage: { apiBaseUrl: 'ws://example.local:5000/ws' }
   });
+  let now = 0;
+  h.page._clock = () => now;
   h.page.onReady();
   h.timers.fireOldest();
   const sock = h.sockets[0];
   sock.emitOpen();
   const gate = h.page.backpressureGate;
 
+  // Establish a non-zero prior FPS so preservation is distinguishable from 0.
+  assert.equal(gate.tryAcquire(), true);
+  sock.emitMessage({
+    type: 'result',
+    fps: 3,
+    inference_time: 0.01,
+    image_shape: [100, 200],
+    detections: []
+  });
+  assert.equal(h.page.data.stats.fps, 1);
+
   assert.equal(gate.tryAcquire(), true);
   assert.doesNotThrow(() => sock.emitMessage('{not valid json'));
   assert.equal(gate.snapshot().inFlight, false);
   assert.ok(h.warnings.some(message => message.includes('Invalid detection payload')));
+  assert.equal(h.page.data.stats.fps, 1);
 
   assert.equal(gate.tryAcquire(), true);
-  assert.doesNotThrow(() => sock.emitMessage({ type: 'unexpected', fps: 3 }));
-  assert.equal(h.page.data.stats.fps, 3);
+  now = 250;
+  assert.doesNotThrow(() => sock.emitMessage({ type: 'unexpected', fps: 42, inference_time: 0.001 }));
+  assert.equal(h.page.data.stats.fps, 1);
+  assert.equal(gate.snapshot().inFlight, true, 'only result/error complete and release a frame');
+});
+
+test('stopping, socket loss, reconnect and close clear completed-result FPS history', () => {
+  function connectedHarness() {
+    const h = createRealtimeHarness({
+      storage: { apiBaseUrl: 'ws://example.local:5000/ws' }
+    });
+    let now = 0;
+    h.page._clock = () => now;
+    h.page.onReady();
+    assert.equal(h.timers.fireOldest(), true);
+    const sock = h.sockets[0];
+    sock.emitOpen();
+    const gate = h.page.backpressureGate;
+    assert.ok(gate);
+
+    function emitResult(socket, at) {
+      now = at;
+      assert.equal(gate.tryAcquire(), true);
+      socket.emitMessage({
+        type: 'result',
+        fps: 77,
+        inference_time: 0.05,
+        image_shape: [100, 200],
+        detections: []
+      });
+      assert.equal(gate.snapshot().inFlight, false);
+      return h.page.data.stats.fps;
+    }
+
+    return { h, sock, gate, emitResult };
+  }
+
+  // Stopping the stream clears the old window even before closing the socket.
+  {
+    const { h, sock, emitResult } = connectedHarness();
+    assert.equal(emitResult(sock, 0), 1);
+    assert.equal(emitResult(sock, 100), 2);
+    assert.equal(emitResult(sock, 200), 3);
+
+    h.page._stopStreaming();
+    assert.equal(h.page.data.stats.fps, 0);
+    assert.equal(h.page._completedResultTimestamps.length, 0);
+    assert.equal(emitResult(sock, 250), 1, 'old timestamps must not inflate FPS after stop');
+  }
+
+  // A disconnect clears immediately and leaves reconnect scheduling intact.
+  // Reconnecting starts a fresh window even when the first new result arrives
+  // within 1s of the previous session's completions.
+  {
+    const { h, sock, emitResult } = connectedHarness();
+    assert.equal(emitResult(sock, 0), 1);
+    assert.equal(emitResult(sock, 100), 2);
+
+    sock.emitClose();
+    assert.equal(h.page.data.stats.fps, 0);
+    assert.equal(h.page._completedResultTimestamps.length, 0);
+    assert.equal(h.page.socket, null);
+    assert.deepEqual(h.timers.pendingDelays(), [1000]);
+
+    assert.equal(h.timers.fireOldest(), true, 'reconnect timer should still fire');
+    assert.equal(h.sockets.length, 2);
+    assert.equal(h.page.data.stats.fps, 0);
+    const reconnected = h.sockets[1];
+    reconnected.emitOpen();
+    assert.equal(h.page.data.connected, true);
+    assert.equal(emitResult(reconnected, 150), 1);
+    assert.equal(h.timers.pendingCount(), 0);
+  }
+
+  // An explicit close (also used by hide/unload) clears the window and FPS.
+  {
+    const { h, sock, emitResult } = connectedHarness();
+    assert.equal(emitResult(sock, 0), 1);
+    assert.equal(emitResult(sock, 100), 2);
+
+    h.page._closeSocket();
+    assert.equal(h.page.data.stats.fps, 0);
+    assert.equal(h.page._completedResultTimestamps.length, 0);
+  }
 });

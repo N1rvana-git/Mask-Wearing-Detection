@@ -11,6 +11,9 @@ const {
 // 单帧在途超时：超时未收到服务端 result/error 时自动熔断，避免死锁
 const FRAME_IN_FLIGHT_TIMEOUT_MS = 3000;
 
+// 完成帧率口径：最近 1000ms 内成功 result 回包的本地到达条数（帧/秒）。
+const COMPLETED_RESULT_WINDOW_MS = 1000;
+
 // WebSocket 断连后的指数退避重连参数（1s -> 2s -> 4s -> 8s -> 15s 上限）
 const RECONNECT_BASE_DELAY_MS = DEFAULT_RECONNECT_BASE_DELAY_MS;
 const RECONNECT_MAX_DELAY_MS = DEFAULT_RECONNECT_MAX_DELAY_MS;
@@ -392,6 +395,7 @@ Page({
     this._clearReconnectTimer();
     // 重连从干净的背压状态开始
     this._resetBackpressure('connect');
+    this._resetFpsWindow();
     const target = _resolveSocketTarget();
     if (target.source === 'placeholder') {
       console.warn(
@@ -422,6 +426,7 @@ Page({
       if (this.socket !== socket) return;
       this._socketOpen = false;
       this._resetBackpressure('socket-close');
+      this._resetFpsWindow();
       this.setData({ connected: false });
       this.socket = null;
       this._scheduleReconnect('socket-close');
@@ -430,6 +435,7 @@ Page({
       if (this.socket !== socket) return;
       this._socketOpen = false;
       this._resetBackpressure('socket-error');
+      this._resetFpsWindow();
       this.setData({ connected: false });
       // socket 已不可用：清空引用，避免 _sendFrame 继续向坏连接发送。
       this.socket = null;
@@ -453,9 +459,12 @@ Page({
         const detectionCount = responseType === 'error'
           ? this.data.stats.detectionCount
           : (payload.detections || []).length;
+        const fps = responseType === 'result'
+          ? this._recordCompletedResult()
+          : this.data.stats.fps;
         this.setData({
           stats: {
-            fps: payload.fps || this.data.stats.fps,
+            fps,
             detectionCount,
             droppedFrames: snapshot
               ? snapshot.droppedFrames
@@ -475,6 +484,7 @@ Page({
   _closeSocket() {
     this._resetReconnectBackoff();
     this._resetBackpressure('close-socket');
+    this._resetFpsWindow();
     this._socketOpen = false;
     if (this.socket) {
       const socket = this.socket;
@@ -634,11 +644,34 @@ Page({
   },
   _stopStreaming() {
     this._resetBackpressure('stop-streaming');
+    this._resetFpsWindow();
     if (this.listener) {
       this.listener.stop();
       this.listener = null;
     }
     this.setData({ streaming: false });
+  },
+  // 记录一次成功 result 的本地到达时间，返回 [now - 1000ms, now] 闭区间
+  // 内的完成次数，作为 stats.fps（每秒完成帧数）。不使用推理耗时或 payload.fps。
+  _recordCompletedResult() {
+    const now = typeof this._clock === 'function' ? this._clock() : Date.now();
+    const windowStart = now - COMPLETED_RESULT_WINDOW_MS;
+    const recent = Array.isArray(this._completedResultTimestamps)
+      ? this._completedResultTimestamps
+      : [];
+    const withinWindow = recent.filter(timestamp => timestamp >= windowStart && timestamp <= now);
+    withinWindow.push(now);
+    this._completedResultTimestamps = withinWindow;
+    return withinWindow.length;
+  },
+  // 新会话或停止流时丢弃旧完成时间戳，并把旧会话 FPS 归零。
+  _resetFpsWindow() {
+    this._completedResultTimestamps = [];
+    if (this.data.stats.fps !== 0) {
+      this.setData({
+        stats: Object.assign({}, this.data.stats, { fps: 0 })
+      });
+    }
   },
   // 清理当前在途帧的 watchdog 定时器
   _clearFrameWatchdog() {
@@ -791,6 +824,5 @@ Page({
     this._stopStreaming();
   }
 });
-
 
 
