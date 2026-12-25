@@ -69,12 +69,12 @@ Requirements: Python 3.11 and an ONNX model compatible with this project.
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install --no-deps -r requirements-inference.lock
+pip install --require-hashes --no-deps -r requirements-inference.lock
 $env:MASK_MODEL_PATH = "C:\models\yolo11n_mask_fp32_sim.onnx"
 uvicorn backend.app:app --host 127.0.0.1 --port 5000
 ```
 
-For production/runtime, install `requirements-inference.lock` as shown above. For development and tests, install the complete dev closure with `pip install --no-deps -r requirements-dev.lock`; it contains the runtime closure plus `pytest`, `httpx`, `black`, `flake8`, and `requests` for maintenance scripts. Both locks pin exact versions and do not use hashes; the `requirements-*.txt` files remain the human-readable direct-dependency manifests.
+For production/runtime, install `requirements-inference.lock` as shown above. For development and tests, install the complete dev closure with `pip install --require-hashes --no-deps -r requirements-dev.lock`; it contains the runtime closure plus `pytest`, `httpx`, `black`, `flake8`, and `requests` for maintenance scripts. Both locks pin exact versions and contain SHA-256 hashes for the published distributions, which pip enforces with `--require-hashes`; the `requirements-*.txt` files remain the human-readable direct-dependency manifests.
 
 On macOS or Linux, activate the environment with:
 
@@ -143,7 +143,7 @@ cd ..
 node --test Web/tests/*.test.mjs
 ```
 
-The CI workflow runs the browser-client typecheck, Vitest tests, and Vite build; the full Mini Program unit test suite; backend pytest; and the `deploy-verify` checks for Docker Compose config, Nginx HTTP and HTTPS configuration (`nginx -t`), and strict CSP headers.
+The CI workflow runs the browser-client typecheck, Vitest tests, and Vite build; the full Mini Program unit test suite; backend pytest; and the `deploy-verify` checks for the hashed production dependency builder stage, Docker Compose config, Nginx HTTP and HTTPS configuration (`nginx -t`), and strict CSP headers.
 
 ## Repository layout
 

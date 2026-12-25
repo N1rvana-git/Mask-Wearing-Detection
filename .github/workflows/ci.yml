@@ -32,7 +32,7 @@ jobs:
           cache: pip
           cache-dependency-path: requirements-dev.lock
       - name: Install backend dev dependencies
-        run: python -m pip install --no-deps -r requirements-dev.lock
+        run: python -m pip install --require-hashes --no-deps -r requirements-dev.lock
       - name: Verify backend unit tests
         run: python -m pytest backend/tests -q
 
@@ -40,6 +40,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate backend dependency builder
+        run: docker build --target builder -t mask-detection-backend:deps-check .
       - name: Validate docker-compose.yml
         run: docker compose config --quiet
       - name: Validate Nginx HTTP config (nginx -t)

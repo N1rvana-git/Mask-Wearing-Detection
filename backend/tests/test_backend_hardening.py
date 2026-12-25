@@ -15,6 +15,7 @@ import asyncio
 import base64
 import io
 import json
+import re
 import sys
 import threading
 import time
@@ -2041,9 +2042,108 @@ def test_model_loader_never_forces_cuda_provider_when_ort_lacks_cuda(
     assert info_torch_cuda["onnx_providers"] == ["CPUExecutionProvider"]
 
 
-def test_inference_and_dev_requirements_are_pinned_and_slim() -> None:
-    import re
+_LOCK_HASH_OPTION_RE = re.compile(r"\s+--hash(?:=|\s+)(?P<value>\S+)")
+_LOCK_SHA256_RE = re.compile(r"[0-9a-fA-F]{64}")
 
+
+def _require_exact_pin(requirement: Any, source: str) -> str:
+    specifiers = list(requirement.specifier)
+    assert len(specifiers) == 1, f"expected one exact pin in {source}: {requirement}"
+    specifier = specifiers[0]
+    assert specifier.operator == "==", (
+        f"expected an exact == pin in {source}: {requirement}"
+    )
+    assert "*" not in specifier.version, (
+        f"wildcard pins are not reproducible in {source}: {requirement}"
+    )
+    return specifier.version
+
+
+def _parse_hashed_lock(
+    text: str, source: str
+) -> Dict[str, Tuple[str, frozenset[str]]]:
+    """Parse pip-compile style entries with continued SHA-256 hash options."""
+    from packaging.requirements import Requirement
+    from packaging.utils import canonicalize_name
+
+    pinned: Dict[str, Tuple[str, frozenset[str]]] = {}
+    logical_lines: List[str] = []
+    pending = ""
+    for raw in text.splitlines():
+        content = raw.split("#", 1)[0].rstrip()
+        if not content.strip():
+            continue
+        if content.endswith("\\"):
+            pending += content[:-1].rstrip() + " "
+            continue
+        logical_lines.append((pending + content.strip()).strip())
+        pending = ""
+    assert not pending, f"dangling line continuation in {source}"
+    assert logical_lines, f"{source} must not be empty"
+
+    for logical in logical_lines:
+        first_hash = _LOCK_HASH_OPTION_RE.search(logical)
+        assert first_hash is not None, (
+            f"missing SHA-256 hashes for lock entry in {source}: {logical}"
+        )
+        requirement_text = logical[: first_hash.start()].strip()
+        hashes: set[str] = set()
+        option_pos = first_hash.start()
+        while True:
+            option = _LOCK_HASH_OPTION_RE.match(logical, option_pos)
+            if option is None:
+                break
+            value = option.group("value")
+            algorithm, separator, digest = value.partition(":")
+            assert (
+                separator
+                and algorithm.lower() == "sha256"
+                and _LOCK_SHA256_RE.fullmatch(digest)
+            ), f"expected --hash=sha256:<64 hex> in {source}: {value!r}"
+            hashes.add(digest.lower())
+            option_pos = option.end()
+        assert not logical[option_pos:].strip(), (
+            f"unexpected lock option in {source}: {logical[option_pos:].strip()!r}"
+        )
+        assert hashes, f"lock entry in {source} has no SHA-256 hashes: {logical}"
+
+        requirement = Requirement(requirement_text)
+        assert requirement.url is None, f"URL requirement in {source}: {requirement_text}"
+        assert not requirement.extras, (
+            f"extra in a closure lock is ambiguous: {requirement_text}"
+        )
+        name = canonicalize_name(requirement.name)
+        if requirement.marker is not None:
+            assert name in {"uvloop", "colorama"}, (
+                f"unexpected environment marker in {source}: {requirement_text}"
+            )
+        version = _require_exact_pin(requirement, source)
+        assert name not in pinned, f"duplicate lock entry in {source}: {name}"
+        pinned[name] = (version, frozenset(hashes))
+
+    assert pinned, f"{source} must not be empty"
+    return pinned
+
+
+def _assert_dev_lock_covers_inference(
+    inference_lock: Dict[str, Tuple[str, frozenset[str]]],
+    dev_lock: Dict[str, Tuple[str, frozenset[str]]],
+) -> None:
+    for name, (version, hashes) in inference_lock.items():
+        dev_pin = dev_lock.get(name)
+        assert dev_pin is not None, (
+            f"{name} is missing from requirements-dev.lock"
+        )
+        dev_version, dev_hashes = dev_pin
+        assert dev_version == version, (
+            f"{name} differs between the production and dev locks"
+        )
+        assert hashes <= dev_hashes, (
+            f"requirements-dev.lock does not cover all SHA-256 hashes for {name}"
+        )
+
+
+def test_inference_and_dev_requirements_are_pinned_and_slim() -> None:
     import yaml
     from packaging.requirements import Requirement
     from packaging.utils import canonicalize_name
@@ -2056,6 +2156,7 @@ def test_inference_and_dev_requirements_are_pinned_and_slim() -> None:
         "dev_lock": project_root / "requirements-dev.lock",
         "dockerfile": project_root / "Dockerfile",
         "ci": project_root / ".github" / "workflows" / "ci.yml",
+        "readme": project_root / "README.md",
     }
 
     training_stack = {
@@ -2074,18 +2175,6 @@ def test_inference_and_dev_requirements_are_pinned_and_slim() -> None:
         "jinja2",
     }
     forbidden_inference = training_stack | runtime_unneeded
-
-    def _require_exact_pin(requirement: Requirement, source: str) -> str:
-        specifiers = list(requirement.specifier)
-        assert len(specifiers) == 1, f"expected one exact pin in {source}: {requirement}"
-        specifier = specifiers[0]
-        assert specifier.operator == "==", (
-            f"expected an exact == pin in {source}: {requirement}"
-        )
-        assert "*" not in specifier.version, (
-            f"wildcard pins are not reproducible in {source}: {requirement}"
-        )
-        return specifier.version
 
     def _parse_manifest(path: Path) -> Tuple[Dict[str, str], List[str]]:
         pinned: Dict[str, str] = {}
@@ -2110,30 +2199,16 @@ def test_inference_and_dev_requirements_are_pinned_and_slim() -> None:
         assert pinned, f"{path.name} must not be empty"
         return pinned, includes
 
-    def _parse_lock(path: Path) -> Dict[str, str]:
-        pinned: Dict[str, str] = {}
-        for raw in path.read_text(encoding="utf-8").splitlines():
-            stripped = raw.split("#", 1)[0].strip()
-            if not stripped:
-                continue
-            requirement = Requirement(stripped)
-            assert requirement.url is None, f"URL requirement in {path.name}: {stripped}"
-            assert not requirement.extras, f"extra in a closure lock is ambiguous: {stripped}"
-            name = canonicalize_name(requirement.name)
-            if requirement.marker is not None:
-                assert name in {"uvloop", "colorama"}, (
-                    f"unexpected environment marker in {path.name}: {stripped}"
-                )
-            version = _require_exact_pin(requirement, path.name)
-            assert name not in pinned, f"duplicate lock entry in {path.name}: {name}"
-            pinned[name] = version
-        assert pinned, f"{path.name} must not be empty"
-        return pinned
-
     inference_direct, inference_includes = _parse_manifest(files["inference"])
     dev_direct, dev_includes = _parse_manifest(files["dev"])
-    inference_lock = _parse_lock(files["inference_lock"])
-    dev_lock = _parse_lock(files["dev_lock"])
+    inference_lock = _parse_hashed_lock(
+        files["inference_lock"].read_text(encoding="utf-8"),
+        "requirements-inference.lock",
+    )
+    dev_lock = _parse_hashed_lock(
+        files["dev_lock"].read_text(encoding="utf-8"),
+        "requirements-dev.lock",
+    )
 
     assert not inference_includes
     assert dev_includes == ["requirements-inference.txt"]
@@ -2156,11 +2231,13 @@ def test_inference_and_dev_requirements_are_pinned_and_slim() -> None:
     # Both manifests must remain the human-readable direct-dependency entry
     # points for the exact versions in their generated closures.
     for name, version in inference_direct.items():
-        assert inference_lock.get(name) == version, (
+        pin = inference_lock.get(name)
+        assert pin is not None and pin[0] == version, (
             f"{name} in requirements-inference.lock drifted from the manifest"
         )
     for name, version in dev_direct.items():
-        assert dev_lock.get(name) == version, (
+        pin = dev_lock.get(name)
+        assert pin is not None and pin[0] == version, (
             f"{name} in requirements-dev.lock drifted from the manifest"
         )
 
@@ -2190,10 +2267,7 @@ def test_inference_and_dev_requirements_are_pinned_and_slim() -> None:
         "websockets",
     }
     assert inference_transitive <= set(inference_lock)
-    for name, version in inference_lock.items():
-        assert dev_lock.get(name) == version, (
-            f"{name} is missing or differs between the production and dev locks"
-        )
+    _assert_dev_lock_covers_inference(inference_lock, dev_lock)
     assert {"requests", "pytest", "httpx", "black", "flake8"} <= set(dev_lock)
 
     dockerfile_text = files["dockerfile"].read_text(encoding="utf-8")
@@ -2206,14 +2280,20 @@ def test_inference_and_dev_requirements_are_pinned_and_slim() -> None:
         re.fullmatch(r"COPY\s+requirements-inference\.lock\s+\./", line)
         for line in active_dockerfile
     ), "Dockerfile must copy the inference lock"
-    assert any(
-        re.search(
-            r"^RUN\s+python -m pip install\b.*--no-deps\b.*"
-            r"-r\s+requirements-inference\.lock\b",
-            line,
-        )
+    docker_install_lines = [
+        line
         for line in active_dockerfile
-    ), "Dockerfile must install the inference lock with --no-deps"
+        if re.search(r"^RUN\s+python -m pip install\b", line)
+    ]
+    assert len(docker_install_lines) == 1, (
+        "Dockerfile must have exactly one reviewed pip install command"
+    )
+    docker_install = docker_install_lines[0]
+    assert "--require-hashes" in docker_install.split()
+    assert "--no-deps" in docker_install.split()
+    assert re.search(
+        r"(?:^|\s)-r\s+requirements-inference\.lock(?:\s|$)", docker_install
+    ), "Dockerfile must install the inference lock"
     assert not any(
         re.search(r"requirements-inference\.txt", line) for line in active_dockerfile
     ), "Dockerfile must not install the unpinned inference manifest"
@@ -2234,9 +2314,11 @@ def test_inference_and_dev_requirements_are_pinned_and_slim() -> None:
     assert len(install_steps) == 1
     install_command = install_steps[0]["run"]
     assert "python -m pip install" in install_command
-    assert "--no-deps" in install_command
+    assert "--require-hashes" in install_command.split()
+    assert "--no-deps" in install_command.split()
     assert "-r requirements-dev.lock" in install_command
     assert "requirements-dev.txt" not in install_command
+    assert "--trusted-host" not in install_command
     backend_commands = "\n".join(
         str(step.get("run", "")) for step in backend_steps
     )
@@ -2257,6 +2339,123 @@ def test_inference_and_dev_requirements_are_pinned_and_slim() -> None:
     )
     for command in ("docker compose config --quiet", "nginx -t", "Content-Security-Policy"):
         assert command in deploy_commands, f"CI deploy check removed: {command}"
+
+    builder_steps = [
+        step
+        for step in workflow["jobs"]["deploy-verify"]["steps"]
+        if step.get("name") == "Validate backend dependency builder"
+    ]
+    assert len(builder_steps) == 1, (
+        "CI must build the builder stage to install the production lock on Linux"
+    )
+    builder_command = builder_steps[0].get("run", "")
+    assert re.search(r"\bdocker build\b", builder_command)
+    assert re.search(r"--target(?:=|\s+)builder\b", builder_command)
+    assert "-t mask-detection-backend:deps-check" in builder_command
+    assert builder_command.strip().endswith(" .")
+    assert any(
+        re.search(r"\bAS\s+builder\s*$", line) for line in active_dockerfile
+    ), "Dockerfile must keep the builder target used by CI"
+
+    readme_text = files["readme"].read_text(encoding="utf-8")
+    assert "do not use hashes" not in readme_text
+    assert "SHA-256 hashes" in readme_text
+    readme_install_commands = [
+        line.strip() for line in readme_text.splitlines() if "pip install " in line
+    ]
+    assert len(readme_install_commands) == 2
+    for command in readme_install_commands:
+        assert "--require-hashes" in command
+        assert "--no-deps" in command
+    assert (
+        "pip install --require-hashes --no-deps -r requirements-inference.lock"
+        in readme_text
+    )
+    assert (
+        "pip install --require-hashes --no-deps -r requirements-dev.lock"
+        in readme_text
+    )
+
+
+def _remove_hashed_lock_entry(text: str, package: str) -> str:
+    pattern = re.compile(
+        rf"^{re.escape(package)}==[^\n]*\n(?:[ \t]+--hash=[^\n]*\n)+",
+        re.MULTILINE,
+    )
+    mutated, count = pattern.subn("", text, count=1)
+    assert count == 1, f"expected one entry for {package}"
+    return mutated
+
+
+def _strip_hashes_from_lock_entry(text: str, package: str) -> str:
+    pattern = re.compile(
+        rf"^(?P<requirement>{re.escape(package)}==[^\n]*?)[ \t]+\\\n"
+        r"(?:[ \t]+--hash=[^\n]*\n)+",
+        re.MULTILINE,
+    )
+    mutated, count = pattern.subn(
+        lambda match: match.group("requirement") + "\n", text, count=1
+    )
+    assert count == 1, f"expected one hashed entry for {package}"
+    return mutated
+
+
+def _replace_first_lock_hash(text: str, digest: str) -> str:
+    pattern = re.compile(r"--hash=sha256:[0-9a-f]{64}")
+    mutated, count = pattern.subn(f"--hash=sha256:{digest}", text, count=1)
+    assert count == 1, "expected at least one SHA-256 hash"
+    return mutated
+
+
+def test_dependency_lock_guard_rejects_in_memory_tampering() -> None:
+    project_root = Path(__file__).resolve().parents[2]
+    inference_text = (project_root / "requirements-inference.lock").read_text(
+        encoding="utf-8"
+    )
+    dev_text = (project_root / "requirements-dev.lock").read_text(encoding="utf-8")
+    inference_lock = _parse_hashed_lock(inference_text, "requirements-inference.lock")
+    dev_lock = _parse_hashed_lock(dev_text, "requirements-dev.lock")
+    _assert_dev_lock_covers_inference(inference_lock, dev_lock)
+    assert {"anyio", "pytest"} <= set(dev_lock)
+
+    # Dropping one package from the dev closure must fail the cross-lock guard.
+    missing_package_dev = _parse_hashed_lock(
+        _remove_hashed_lock_entry(dev_text, "anyio"),
+        "mutated-dev-missing-package.lock",
+    )
+    with pytest.raises(AssertionError, match=r"missing from requirements-dev\.lock"):
+        _assert_dev_lock_covers_inference(inference_lock, missing_package_dev)
+
+    # Removing every hash from one entry must fail parsing.
+    no_hash_inference = _strip_hashes_from_lock_entry(inference_text, "anyio")
+    with pytest.raises(AssertionError, match="missing SHA-256 hashes"):
+        _parse_hashed_lock(no_hash_inference, "mutated-no-hashes.lock")
+
+    # A truncated digest is not a valid 64-character SHA-256 value.
+    malformed_hash = _replace_first_lock_hash(inference_text, "0" * 63)
+    with pytest.raises(AssertionError, match=r"expected --hash=sha256:<64 hex>"):
+        _parse_hashed_lock(malformed_hash, "mutated-short-hash.lock")
+
+    # A syntactically valid but different digest must fail the coverage guard.
+    first_digest = re.search(r"--hash=sha256:([0-9a-f]{64})", inference_text)
+    assert first_digest is not None
+    wrong_digest = "0" * 64 if first_digest.group(1) != "0" * 64 else "1" * 64
+    wrong_hash_lock = _parse_hashed_lock(
+        _replace_first_lock_hash(inference_text, wrong_digest),
+        "mutated-wrong-hash.lock",
+    )
+    with pytest.raises(AssertionError, match="does not cover all SHA-256 hashes"):
+        _assert_dev_lock_covers_inference(wrong_hash_lock, dev_lock)
+
+    duplicate_entry = re.search(
+        r"(?m)^anyio==[^\n]*\n(?:[ \t]+--hash=[^\n]*\n)+", dev_text
+    )
+    assert duplicate_entry is not None
+    with pytest.raises(AssertionError, match="duplicate lock entry"):
+        _parse_hashed_lock(
+            dev_text + "\n" + duplicate_entry.group(0),
+            "mutated-duplicate.lock",
+        )
 
 
 # ---------------------------------------------------------------------------

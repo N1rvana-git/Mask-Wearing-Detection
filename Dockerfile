@@ -20,7 +20,7 @@ ENV PIP_INDEX_URL=${PIP_INDEX_URL} \
 
 WORKDIR /build
 COPY requirements-inference.lock ./
-RUN python -m pip install --prefix=/install --no-deps -r requirements-inference.lock
+RUN python -m pip install --prefix=/install --require-hashes --no-deps -r requirements-inference.lock
 
 
 FROM python:${PYTHON_VERSION}-slim-bookworm AS runtime
